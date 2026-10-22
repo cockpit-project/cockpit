@@ -2003,21 +2003,23 @@ class MachineCase(unittest.TestCase):
         m.execute("systemctl stop systemd-logind; cd /run/systemd/users/; "
                   "for f in $(ls); do [ $f -le 500 ] || rm $f; done")
 
+    def _save_debug_artifacts(self, error: object) -> None:
+        print(error, file=sys.stderr)
+        try:
+            self.snapshot("FAIL")
+            self.copy_js_log("FAIL")
+            self.copy_journal("FAIL")
+            self.copy_cores("FAIL")
+        except (OSError, RuntimeError):
+            # failures in these debug artifacts should not skip cleanup actions
+            sys.stderr.write("Failed to generate debug artifact:\n")
+            traceback.print_exc(file=sys.stderr)
+
     def tearDown(self) -> None:
         error = self.getError()
 
         if error:
-            print(error, file=sys.stderr)
-            try:
-                self.snapshot("FAIL")
-                self.copy_js_log("FAIL")
-                self.copy_journal("FAIL")
-                self.copy_cores("FAIL")
-            except (OSError, RuntimeError):
-                # failures in these debug artifacts should not skip cleanup actions
-                sys.stderr.write("Failed to generate debug artifact:\n")
-                traceback.print_exc(file=sys.stderr)
-
+            self._save_debug_artifacts(error)
             if opts.sit:
                 sit(self.machines)
 
@@ -2027,7 +2029,11 @@ class MachineCase(unittest.TestCase):
         if self.machine.ssh_reachable:
             self.check_journal_messages()
             if not error:
-                self.check_browser_errors()
+                try:
+                    self.check_browser_errors()
+                except Exception as err:
+                    self._save_debug_artifacts(err)
+                    raise
                 self.check_pixel_tests()
 
         if self.is_nondestructive():

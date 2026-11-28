@@ -420,7 +420,7 @@ export const NetworkInterfacePage = ({
             if (gateway && gateway !== "0.0.0.0" && gateway !== "::")
                 parts.push(cockpit.format(_("Gateway $gateway"), { gateway }));
 
-            const dns_is_extra = (!params["ignore-auto-dns"] && params.method !== "manual");
+            const dns_is_extra = (!params.ignore_auto_dns && params.method !== "manual");
             if (params.dns_data?.length > 0)
                 parts.push(cockpit.format(dns_is_extra ? _("Additional DNS $val") : _("DNS $val"),
                                           { val: params.dns_data.join(", ") }));

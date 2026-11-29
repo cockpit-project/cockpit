@@ -369,7 +369,7 @@ class ChromiumBidi(WebdriverBidi):
         [webdriver_port] = pick_ports(1)
         driver = await asyncio.create_subprocess_exec(
                 "chromedriver", "--port=" + str(webdriver_port),
-                env=dict(os.environ, HOME=str(self.homedir)))
+                env=dict(os.environ, HOME=str(self.homedir), TMPDIR=str(self.homedir)))
 
         wd_url = f"http://localhost:{webdriver_port}"
 

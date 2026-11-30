@@ -180,8 +180,12 @@ class TestSelinux(testlib.MachineCase):
             wait_for_alert("read access on the file /root/.ssh/authorized_keys")
             b.wait_js_cond("ph_count('#selinux-alerts tbody') >= 2")
             num_alerts = b.count("#selinux-alerts tbody")
+            # partial selection shows indeterminate select-all, then select-all fills the rest
+            b.click("#selinux-alerts tbody:first-of-type input[type=checkbox]")
+            b.wait_js_cond("ph_find('#selinux-alerts-select-all').indeterminate")
             b.click("#selinux-alerts-select-all")
             b.wait_in_text(dismiss_sel, f"Dismiss {num_alerts} alerts")
+            b.wait_js_cond("!ph_find('#selinux-alerts-select-all').indeterminate && ph_find('#selinux-alerts-select-all').checked")
             # deselect all
             b.click("#selinux-alerts-select-all")
             b.wait_visible(dismiss_sel + "[disabled]")

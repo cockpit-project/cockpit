@@ -317,9 +317,7 @@ export class SETroubleshootPage extends React.Component {
         }
         const selected = {};
         (this.props.entries || []).forEach(itm => {
-            // Only alerts with details can be dismissed (same as row selection)
-            if (itm.details)
-                selected[itm.key] = true;
+            selected[itm.key] = true;
         });
         this.setState({ selected });
     }
@@ -343,7 +341,7 @@ export class SETroubleshootPage extends React.Component {
                                               paragraph={_("Install setroubleshoot-server to troubleshoot SELinux events.")} />;
             }
         } else {
-            entries = this.props.entries.map(function(itm, index) {
+            entries = this.props.entries.map(function(itm) {
                 itm.runFix = self.props.runFix;
                 let listingDetail;
                 if (itm.details && 'firstSeen' in itm.details) {
@@ -381,27 +379,29 @@ export class SETroubleshootPage extends React.Component {
                 } else {
                     columns.push({ title: <span />, props: { className: "pf-v6-c-table__action" } });
                 }
-                const rowId = itm.details ? itm.details.localId : index;
                 return ({
-                    props: { key: rowId, "data-row-id": rowId },
-                    selected: self.state.selected[itm.details ? itm.details.localId : index],
-                    disableSelection: !itm.details,
+                    props: { key: itm.key, "data-row-id": itm.key },
+                    selected: !!self.state.selected[itm.key],
                     columns,
                     expandedContent: <ListingPanel tabRenderers={tabRenderers}
                                                    listingDetail={listingDetail} />
                 });
             });
         }
+        const entriesList = this.props.entries || [];
         let selectedCnt = 0;
         for (const k in this.state.selected) if (this.state.selected[k]) selectedCnt++;
-        const selectableEntries = (this.props.entries || []).filter(itm => itm.details);
-        const selectedSelectableCnt = selectableEntries.filter(itm => this.state.selected[itm.key]).length;
-        const allSelected = selectableEntries.length > 0 && selectedSelectableCnt === selectableEntries.length;
-        const someSelected = selectedSelectableCnt > 0;
+        const selectedEntryCnt = entriesList.filter(itm => this.state.selected[itm.key]).length;
+        const allSelected = entriesList.length > 0 && selectedEntryCnt === entriesList.length;
+        const someSelected = selectedEntryCnt > 0;
         const onDeleteClick = () => {
             for (const k in this.state.selected)
                 if (this.state.selected[k])
-                    this.props.deleteAlert(k).then(() => this.setState(prevState => ({ selected: { ...prevState.selected, [k]: false } })));
+                    this.props.deleteAlert(k).then(() => this.setState(prevState => {
+                        const selected = { ...prevState.selected };
+                        delete selected[k];
+                        return { selected };
+                    }));
         };
         const actions = (
             !emptyState
@@ -409,7 +409,7 @@ export class SETroubleshootPage extends React.Component {
                     <Checkbox id="selinux-alerts-select-all"
                         className="selinux-alert-select-all"
                         isChecked={someSelected && !allSelected ? null : allSelected}
-                        isDisabled={!selectableEntries.length}
+                        isDisabled={!entriesList.length}
                         onChange={this.onSelectAll}
                         label={_("Select all")} />
                     <Button className="selinux-alert-dismiss"

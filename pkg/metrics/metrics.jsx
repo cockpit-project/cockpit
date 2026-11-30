@@ -1945,7 +1945,8 @@ class MetricsHistory extends React.Component {
                             <CardBody className="metrics-history">
                                 { this.state.hours.map((time, i) => {
                                     const date_time = new Date(time);
-                                    const boot_minutes = this.state.boots.filter(reboot => reboot.started.getDay() === date_time.getDay() &&
+                                    const boot_minutes = this.state.boots.filter(reboot => reboot.started.getDate() === date_time.getDate() &&
+                                                                                           reboot.started.getMonth() === date_time.getMonth() &&
                                                                                            reboot.started.getYear() === date_time.getYear() &&
                                                                                            reboot.started.getHours() === date_time.getHours())
                                             .map(reboot => reboot.started.getMinutes());

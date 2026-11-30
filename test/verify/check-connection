@@ -1303,7 +1303,7 @@ until pgrep -f '^(/usr/[^ ]+/[^ /]*python[^ /]* )?/usr/bin/cockpit-bridge'; do s
             find_broken = f'find {branddir} -xtype l'
             # anaconda branding symlinks dangle when the logos package
             # does not ship the target files
-            if m.image in ["fedora-43", "fedora-44", "fedora-45"] or m.image.startswith("rhel-") or m.image.startswith("centos-"):
+            if m.image in ["fedora-44", "fedora-45"] or m.image.startswith("rhel-") or m.image.startswith("centos-"):
                 find_broken += ' -not -name "anaconda-branding*" -not -name "webui-header-logo.png"'
             self.assertEqual(m.execute(find_broken), '')
 

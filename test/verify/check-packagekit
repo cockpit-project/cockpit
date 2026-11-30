@@ -1982,8 +1982,7 @@ class TestInstallDialog(NoSubManCase):
         self.install_packages()
 
         # Verify transaction comment appears in dnf5
-        # HACK: fedora-43 has no --json
-        if m.image.startswith(("fedora-")) and m.image != "fedora-43":
+        if m.image.startswith(("fedora-")):
             transactions = json.loads(m.execute("dnf history list --json"))
             dnf5daemon_transaction = [t for t in transactions if t["command_line"] == "dnf5daemon-server"]
             # A non-destructive tests may have run before us, we are only interested in the last id

@@ -83,10 +83,11 @@ export async function getPackageManager(force_packagekit: boolean = false): Prom
     if (package_manager !== null)
         return Promise.resolve(package_manager);
 
-    const [unsupported, has_dnf5daemon, has_packagekit] = await Promise.all([is_immutable_os(), detect_dnf5daemon(), detect_packagekit()]);
-
-    if (unsupported)
+    // Avoid (25 second) DBus timeout when PackageKit is accidentally installed on an immutable OS.
+    if (await is_immutable_os())
         throw new UnsupportedError("Cockpit does not support installing additional packages on immutable operating systems");
+
+    const [has_dnf5daemon, has_packagekit] = await Promise.all([detect_dnf5daemon(), detect_packagekit()]);
 
     if (has_dnf5daemon && !force_packagekit) {
         debug("constructing dnf5daemon");

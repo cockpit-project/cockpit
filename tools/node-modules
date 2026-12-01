@@ -1,7 +1,7 @@
 #!/bin/sh
 
 # shellcheck disable=SC3043         # local is not POSIX, but every shell has it
-# shellcheck disable=SC3013,SC3045  # ditto for test {-nt,-t}
+# shellcheck disable=SC3013         # ditto for test -nt
 
 GITHUB_REPO='node-cache'
 SUBDIR='node_modules'
@@ -249,7 +249,7 @@ main() {
 
     local fname
     fname="$(printf 'cmd_%s' "$1" | tr '-' '_')"
-    if ! type -t "${fname}" | grep -q function; then
+    if ! type "${fname}" 2>/dev/null | grep -q function; then
         echo "Unknown subcommand '$1'"
         exit 1
     fi

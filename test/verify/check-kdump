@@ -59,7 +59,7 @@ class KdumpHelpers(testlib.MachineCase):
         machine = machine or self.machine
         # set up NFS server
         self.machines["nfs"].write("/etc/exports", "/srv/kdump 10.111.113.0/24(rw,no_root_squash)\n")
-        self.machines["nfs"].execute("mkdir -p /srv/kdump/var/crash; firewall-cmd --add-service nfs; systemctl restart nfs-server")
+        self.machines["nfs"].execute("mkdir -p /srv/kdump/var/crash; firewall-cmd --add-service nfs; exportfs -ra; systemctl restart nfs-server")
 
         # there shouldn't be any crash reports in the target directory
         self.assertEqual(machine.execute("find /var/crash -maxdepth 1 -mindepth 1 -type d"), "")

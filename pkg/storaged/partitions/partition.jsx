@@ -120,11 +120,31 @@ const mbr_type_names = {
     "8e": _("Logical Volume Manager partition"),
 };
 
+/* Types of other operating systems. We show their names, since such
+   disks can be attached to any machine, but we don't offer them in
+   the "Set partition type" dialog.
+*/
+
+const gpt_other_type_names = {
+    "ebd0a0a2-b9e5-4433-87c0-68b6b72699c7": _("Microsoft basic data"),
+    "7c3457ef-0000-11aa-aa11-00306543ecac": _("Apple APFS container"),
+    "69646961-6700-11aa-aa11-00306543ecac": _("Apple APFS boot system container"),
+    "52637672-7900-11aa-aa11-00306543ecac": _("Apple APFS recovery container"),
+    "48465300-0000-11aa-aa11-00306543ecac": _("Apple HFS+"),
+};
+
+const mbr_other_type_names = {
+    "07": _("NTFS or exFAT"),
+    "0b": _("FAT32 (CHS)"),
+    "0c": _("FAT32 (LBA)"),
+};
+
 const PartitionCard = ({ card, block, unused_space_warning, resize_info }) => {
     const block_part = client.blocks_part[block.path];
     const unused_space = !!unused_space_warning;
     const block_ptable = client.blocks_ptable[block_part.Table];
     const type_names = block_ptable?.Type === "dos" ? mbr_type_names : gpt_type_names;
+    const other_type_names = block_ptable?.Type === "dos" ? mbr_other_type_names : gpt_other_type_names;
     const type = block_part.Type.replace(/^0x/, "").toLowerCase();
 
     function shrink_to_fit() {
@@ -213,7 +233,7 @@ const PartitionCard = ({ card, block, unused_space_warning, resize_info }) => {
                     <StorageDescription title={_("Name")} value={block_part.Name || "-"} />
                     <StorageDescription title={_("UUID")} value={block_part.UUID} />
                     <StorageDescription title={_("Type")}
-                                        value={type_names[type] || type}
+                                        value={type_names[type] || other_type_names[type] || type}
                                         action={<StorageLink onClick={set_type_dialog}>
                                             {_("edit")}
                                         </StorageLink>} />

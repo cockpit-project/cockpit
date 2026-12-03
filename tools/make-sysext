@@ -63,6 +63,7 @@ case "$ID" in
     arch) PAMFILE=tools/arch/cockpit.pam; VERSION_ID=latest ;;
     fedora|centos|rhel|bazzite) PAMFILE=tools/cockpit.pam ;;
     debian|ubuntu) PAMFILE=tools/cockpit.debian.pam ;;
+    opensuse*|sles|sled) PAMFILE=tools/cockpit.suse.pam ;;
     *) echo "Unsupported distribution: $ID"; exit 1 ;;
 esac
 

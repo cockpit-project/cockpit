@@ -160,25 +160,26 @@ typedef struct {
 } CockpitBrandingData;
 
 
-static void
-serve_branding_css_with_init_data (CockpitWebService *service,
-                                   CockpitWebResponse *response,
-                                   const gchar *path)
+/* The branding of a host comes from its operating system, which its bridge
+ * told us about in its init message.  Returns NULL when there is no such
+ * message (yet). */
+static const gchar **
+get_host_static_roots (CockpitWebService *service,
+                       GHashTable **os_release_out)
 {
   CockpitTransport *transport = NULL;
   GHashTable *os_release = NULL;
   gchar **roots = NULL;
   JsonObject *os = NULL;
-  gboolean responded = FALSE;
   JsonObject *init = NULL;
 
   init = cockpit_web_service_get_init (service);
   if (!init)
-    goto out;
+    return NULL;
 
   transport = cockpit_web_service_get_transport (service);
   if (!transport)
-    goto out;
+    return NULL;
 
   roots = g_object_get_data (G_OBJECT (transport), "static-roots");
   if (!roots)
@@ -209,12 +210,9 @@ serve_branding_css_with_init_data (CockpitWebService *service,
       os_release = g_object_get_data (G_OBJECT (transport), "os-release");
     }
 
-  serve_branding_css_file (response, path, (const gchar **)roots, os_release);
-  responded = TRUE;
-
-out:
-  if (!responded)
-    cockpit_web_response_error (response, 502, NULL, NULL);
+  if (os_release_out)
+    *os_release_out = os_release;
+  return (const gchar **)roots;
 }
 
 void
@@ -237,20 +235,25 @@ cockpit_branding_serve (CockpitWebService *service,
 
   cockpit_web_response_set_cache_type (response, COCKPIT_WEB_RESPONSE_CACHE);
 
-  if (g_str_has_suffix (static_path, ".css"))
+  if (!is_host)
     {
-      if (!is_host)
-        {
-          serve_branding_css_file (response, static_path, local_roots, local_os_release);
-        }
+      if (g_str_has_suffix (static_path, ".css"))
+        serve_branding_css_file (response, static_path, local_roots, local_os_release);
       else
-        {
-          serve_branding_css_with_init_data (service, response, static_path);
-        }
+        cockpit_web_response_file (response, static_path, local_roots);
     }
   else
     {
-      cockpit_web_response_file (response, static_path, local_roots);
+      /* The branding of the host, including its icon, not of this machine */
+      GHashTable *os_release = NULL;
+      const gchar **roots = get_host_static_roots (service, &os_release);
+
+      if (!roots)
+        cockpit_web_response_error (response, 502, NULL, NULL);
+      else if (g_str_has_suffix (static_path, ".css"))
+        serve_branding_css_file (response, static_path, roots, os_release);
+      else
+        cockpit_web_response_file (response, static_path, roots);
     }
 
 out:

@@ -36,6 +36,10 @@ recommended to do that:
 
          sudo apt install podman-toolbox
 
+   - SLES/openSUSE based distributions:
+
+         sudo zypper install toolbox
+
 2. Create a development toolbox for Cockpit
 
        toolbox create --image ghcr.io/cockpit-project/tasks -c cockpit
@@ -417,6 +421,10 @@ If you have a Debian/Ubuntu based distribution, install this PAM config instead:
 
     sudo cp tools/cockpit.debian.pam /etc/pam.d/cockpit
 
+If you have an SLES/openSUSE based distribution, install this PAM config instead:
+
+    sudo cp tools/cockpit.suse.pam /etc/pam.d/cockpit
+
 For other distributions you need to create a PAM config yourself.
 
 If you prefer to install to a different `--prefix` and would prefer
@@ -691,6 +699,10 @@ On Fedora or CentOS (>= 9):
 On Debian/Ubuntu:
 
     sudo apt install npm
+
+On SLES/openSUSE:
+
+    sudo zypper install npm
 
 For running tests, the following dependencies are required:
 

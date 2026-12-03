@@ -147,7 +147,7 @@ function factory() {
         return fmt.replace(fmt_re, replace);
     };
 
-    cockpit.format_number = function format_number(number, precision) {
+    cockpit.format_number = function format_number(number, precision, lang) {
         /* We show given number of digits of precision (default 3), but avoid scientific notation.
          * We also show integers without digits after the comma.
          *
@@ -156,10 +156,13 @@ function factory() {
          * reason, for integers and large enough numbers, we use
          * non-localised conversions (and in both cases, show no
          * fractional part).
+         *
+         * Pass "en" as lang for output that Number() can parse back.
          */
         if (precision === undefined)
             precision = 3;
-        const lang = cockpit.language === undefined ? undefined : cockpit.language.replace('_', '-');
+        if (lang === undefined && cockpit.language !== undefined)
+            lang = cockpit.language.replace('_', '-');
         const smallestValue = 10 ** (-precision);
 
         if (!number && number !== 0)

@@ -47,7 +47,7 @@ QUnit.test("format_number", function (assert) {
 
     const saved_language = cockpit.language;
 
-    assert.expect(checks.length * 3 + 7);
+    assert.expect(checks.length * 3 + 9);
 
     cockpit.language = 'en';
     for (let i = 0; i < checks.length; i++) {
@@ -69,6 +69,10 @@ QUnit.test("format_number", function (assert) {
                            f`format_number@pt_BR(${checks[i][0]})`
         );
     }
+
+    // an explicit language overrides cockpit.language
+    assert.strictEqual(cockpit.format_number(1.5), "1,50", "format_number@pt_BR(1.5)");
+    assert.strictEqual(cockpit.format_number(1.5, undefined, "en"), "1.50", "format_number@pt_BR(1.5, lang en)");
 
     /* restore this as not to break the other tests */
     cockpit.language = saved_language;

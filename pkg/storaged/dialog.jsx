@@ -1072,7 +1072,7 @@ class SizeSliderElement extends React.Component {
             text_val = val.text;
         } else {
             slider_val = val;
-            text_val = cockpit.format_number(val / unit);
+            text_val = cockpit.format_number(val / unit, undefined, "en");
         }
 
         const change_unit = (_, u) => {
@@ -1120,7 +1120,7 @@ export const SizeSlider = (tag, title, options) => {
             // too large (or too small) and sometimes not.
 
             const sanitize = (limit) => {
-                const fmt = cockpit.format_number(limit / unit);
+                const fmt = cockpit.format_number(limit / unit, undefined, "en");
                 const parse = +fmt * unit;
 
                 if (val === parse)

@@ -434,7 +434,7 @@ declare module 'cockpit' {
     };
     export type MaybeNumber = number | null | undefined;
 
-    export function format_number(n: MaybeNumber, precision?: number): string
+    export function format_number(n: MaybeNumber, precision?: number, lang?: string): string
     export function format_bytes(n: MaybeNumber, options?: FormatOptions): string;
     export function format_bytes_per_sec(n: MaybeNumber, options?: FormatOptions): string;
     export function format_bits_per_sec(n: MaybeNumber, options?: FormatOptions & { base2?: false }): string;

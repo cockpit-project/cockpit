@@ -12,6 +12,7 @@ import * as utils from './utils.js';
 
 import * as python from "python.js";
 import { read_os_release } from "os-release.js";
+import { compare_versions } from "cockpit-version";
 
 import inotify_py from "inotify.py";
 import mount_users_py from "./mount-users.py";
@@ -1058,11 +1059,11 @@ function init_model(callback) {
 }
 
 client.younger_than = function younger_than(version) {
-    return utils.compare_versions(this.manager.Version, version) < 0;
+    return compare_versions(this.manager.Version, version) < 0;
 };
 
 client.at_least = function at_least(version) {
-    return utils.compare_versions(this.manager.Version, version) >= 0;
+    return compare_versions(this.manager.Version, version) >= 0;
 };
 
 /* Mount users

@@ -18,25 +18,6 @@ export const BTRFS_TOOL_MOUNT_PATH = "/run/cockpit/btrfs/";
 /* UTILITIES
  */
 
-export function compare_versions(a, b) {
-    function to_ints(str) {
-        return str.split(".").map(function (s) { return s ? parseInt(s, 10) : 0 });
-    }
-
-    const a_ints = to_ints(a);
-    const b_ints = to_ints(b);
-    const len = Math.min(a_ints.length, b_ints.length);
-    let i;
-
-    for (i = 0; i < len; i++) {
-        if (a_ints[i] === b_ints[i])
-            continue;
-        return a_ints[i] - b_ints[i];
-    }
-
-    return a_ints.length - b_ints.length;
-}
-
 export function parse_options(options) {
     if (options)
         return (options.split(",")

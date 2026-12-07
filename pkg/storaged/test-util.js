@@ -20,29 +20,6 @@ QUnit.test("format_delay", function (assert) {
     }
 });
 
-QUnit.test("compare_versions", function (assert) {
-    const checks = [
-        ["", "", 0],
-        ["0", "0", 0],
-        ["1", "0", 1],
-        ["0", "1", -1],
-        ["2", "1.9", 1],
-        ["2.0", "2", 1],
-        ["2.1.6", "2.5", -1],
-        ["2..6", "2.0.6", 0],
-    ];
-
-    function sign(n) {
-        return (n === 0) ? 0 : (n < 0) ? -1 : 1;
-    }
-
-    assert.expect(checks.length);
-    for (let i = 0; i < checks.length; i++) {
-        assert.strictEqual(sign(utils.compare_versions(checks[i][0], checks[i][1])), checks[i][2],
-                           "compare_versions(" + checks[i][0] + ", " + checks[i][1] + ") = " + checks[i][2]);
-    }
-});
-
 QUnit.test("mdraid_name_nohostnamed", function (assert) {
     utils.mock_hostnamed({ StaticHostname: undefined });
     assert.strictEqual(utils.mdraid_name({ Name: "somehost:mydev" }), "mydev", "remote host name is skipped when hostnamed is not available");

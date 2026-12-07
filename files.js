@@ -79,6 +79,7 @@ const info = {
         "base1/test-stream.ts",
         "base1/test-timeformat.ts",
         "base1/test-types.ts",
+        "base1/test-version.ts",
         "base1/test-user.js",
         "base1/test-websocket.js",
         "base1/test-import-json.ts",

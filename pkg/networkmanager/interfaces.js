@@ -11,6 +11,8 @@ import { fmt_to_fragments } from 'utils.jsx';
 import * as utils from './utils.js';
 import { v4 as uuidv4 } from 'uuid';
 
+import { compare_versions } from 'cockpit-version';
+
 import "./networking.scss";
 
 import { show_modal_dialog } from "cockpit-components-dialog.jsx";
@@ -156,28 +158,13 @@ export function NetworkManagerModel() {
     // dns-data property was added in version 1.42.0
     self.supports_dns_data = false;
 
-    function check_version_dns_data_support(version) {
-        if (version.length < 2) {
-            return false;
-        }
-
-        if (version[0] > 1) {
-            return true;
-        } else if (version[0] === 1 && version[1] >= 42) {
-            return true;
-        }
-
-        return false;
-    }
-
     /* resolved once first stage of initialization is done */
     self.preinit = new Promise((resolve, reject) => {
         client.call("/org/freedesktop/NetworkManager",
                     "org.freedesktop.DBus.Properties", "Get",
                     ["org.freedesktop.NetworkManager", "Version"], { flags: "" })
                 .then((reply, options) => {
-                    const nm_version = reply[0].v.split(".").map(n => Number.parseInt(n));
-                    self.supports_dns_data = check_version_dns_data_support(nm_version);
+                    self.supports_dns_data = compare_versions(reply[0].v, "1.42") >= 0;
 
                     if (options.flags) {
                         if (options.flags.indexOf(">") !== -1)

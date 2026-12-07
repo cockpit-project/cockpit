@@ -882,7 +882,8 @@ function debug(...args) {
         id("conversation-prompt").textContent = prompt_data.prompt;
 
         const em = id("conversation-message");
-        const msg = prompt_data.error || prompt_data.message;
+        // session.c sets message as `prompt_data.message` but beiboot/ferny uses `prompt_data.messages`
+        const msg = prompt_data.error || prompt_data.message || prompt_data.messages;
         if (msg) {
             em.textContent = msg;
             show(em);

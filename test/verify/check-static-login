@@ -314,7 +314,7 @@ account    required     pam_succeed_if.so user ingroup %s""" % m.get_admin_group
         b.wait_visible("#conversation-group")
         b.wait_not_visible("#password-group")
         b.wait_not_visible("#user-group")
-        if m.ws_container:
+        if m.image.startswith("rhel-8"):
             b.wait_in_text("#conversation-prompt", "You are required to change your password")
         else:
             b.wait_in_text("#conversation-message", "You are required to change your password")
@@ -331,7 +331,7 @@ account    required     pam_succeed_if.so user ingroup %s""" % m.get_admin_group
         b.click('#login-button')
 
         # We should see a message
-        if m.ws_container:
+        if m.image.startswith("rhel-8"):
             b.wait_in_text("#conversation-prompt", "BAD PASSWORD")
         else:
             b.wait_in_text("#conversation-message", "BAD PASSWORD")
@@ -354,7 +354,7 @@ account    required     pam_succeed_if.so user ingroup %s""" % m.get_admin_group
         b.click('#login-button')
 
         # We should see a message
-        if m.ws_container:
+        if m.image.startswith("rhel-8"):
             b.wait_in_text("#conversation-prompt", "passwords do not match")
         else:
             b.wait_in_text("#conversation-message", "passwords do not match")
@@ -793,7 +793,7 @@ account    required     pam_succeed_if.so user ingroup %s""" % m.get_admin_group
 
         # set new password
         new_pass = "fooBetterBar1@#"
-        if m.ws_container:
+        if m.image.startswith("rhel-8"):
             b.wait_in_text("#conversation-prompt", "You are required to change your password")
         else:
             b.wait_in_text("#conversation-message", "You are required to change your password")

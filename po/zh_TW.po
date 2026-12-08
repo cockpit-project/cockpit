@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-29 02:47+0000\n"
+"POT-Creation-Date: 2026-12-07 02:47+0000\n"
 "PO-Revision-Date: 2026-10-22 09:18+0000\n"
 "Last-Translator: Weblate Translation Memory <noreply-mt-weblate-translation-"
 "memory@weblate.org>\n"
@@ -136,9 +136,11 @@ msgstr "等待其他程式結束使用軟體包管理器..."
 #: pkg/kdump/kdump-view.jsx:358 pkg/lib/cockpit-components-dialog.jsx:114
 #: pkg/lib/cockpit-components-shutdown.jsx:223
 #: pkg/lib/cockpit-connect-ssh.tsx:175 pkg/lib/cockpit-connect-ssh.tsx:488
-#: pkg/lib/cockpit/dialog.tsx:1612 pkg/lib/superuser-dialogs.tsx:213
+#: pkg/lib/cockpit/dialog.tsx:1624 pkg/lib/superuser-dialogs.tsx:213
 #: pkg/lib/superuser-dialogs.tsx:250 pkg/lib/superuser-dialogs.tsx:306
-#: pkg/metrics/metrics.jsx:1490 pkg/networkmanager/dialogs-common.jsx:146
+#: pkg/metrics/metrics.jsx:1490
+#: pkg/networkmanager/anaconda/anaconda-wireless-dialog.tsx:252
+#: pkg/networkmanager/dialogs-common.jsx:146
 #: pkg/networkmanager/firewall.jsx:728 pkg/networkmanager/firewall.jsx:918
 #: pkg/networkmanager/firewall.jsx:942 pkg/packagekit/autoupdates.jsx:441
 #: pkg/packagekit/kpatch.tsx:331 pkg/packagekit/restartservices-dialog.tsx:125
@@ -155,7 +157,7 @@ msgstr "等待其他程式結束使用軟體包管理器..."
 #: pkg/systemd/overview-cards/realmd.jsx:441
 #: pkg/systemd/overview-cards/tuned-dialog.jsx:311
 #: pkg/systemd/service-details.jsx:82 pkg/systemd/service-details.jsx:804
-#: pkg/systemd/terminal.jsx:287 pkg/systemd/timer-dialog.jsx:376
+#: pkg/systemd/terminal.jsx:288 pkg/systemd/timer-dialog.jsx:376
 msgid "Cancel"
 msgstr "取消"
 
@@ -310,7 +312,7 @@ msgid ""
 "properly configured."
 msgstr "如果已正確設定 kdump，當機的結果將會從 $0 複製到 $1 作為 $2。"
 
-#: pkg/kdump/kdump-view.jsx:466 pkg/metrics/metrics.jsx:1969
+#: pkg/kdump/kdump-view.jsx:466 pkg/metrics/metrics.jsx:1970
 #: pkg/storaged/storaged.jsx:52 pkg/systemd/logDetails.jsx:105
 #: pkg/systemd/logsJournal.jsx:259 pkg/systemd/service.jsx:118
 #: pkg/systemd/services.jsx:676 pkg/users/account-details.js:206
@@ -359,9 +361,10 @@ msgstr "遠端 CIFS/SMB"
 msgid "No configuration found"
 msgstr "找不到設定"
 
-#: pkg/kdump/kdump-view.jsx:504 pkg/networkmanager/firewall.jsx:103
-#: pkg/packagekit/autoupdates.jsx:519 pkg/packagekit/kpatch.tsx:242
-#: pkg/shell/hosts.tsx:247 pkg/shell/nav.tsx:413
+#: pkg/kdump/kdump-view.jsx:504
+#: pkg/networkmanager/anaconda/anaconda-network-interface.tsx:137
+#: pkg/networkmanager/firewall.jsx:103 pkg/packagekit/autoupdates.jsx:519
+#: pkg/packagekit/kpatch.tsx:242 pkg/shell/hosts.tsx:247 pkg/shell/nav.tsx:413
 #: pkg/storaged/crypto/keyslots.jsx:733 pkg/storaged/nfs/nfs.jsx:298
 #: pkg/systemd/service-details.jsx:148
 msgid "Edit"
@@ -372,7 +375,7 @@ msgid "Reading..."
 msgstr "讀..."
 
 #: pkg/kdump/kdump-view.jsx:516 pkg/networkmanager/firewall.jsx:867
-#: pkg/networkmanager/network-interface.jsx:187
+#: pkg/networkmanager/network-interface.jsx:84
 #: pkg/systemd/overview-cards/tuned-dialog.jsx:213
 msgid "None"
 msgstr "無"
@@ -599,7 +602,7 @@ msgid "View all logs"
 msgstr "檢視所有日誌紀錄檔"
 
 #: pkg/lib/cockpit-components-modifications.tsx:65
-#: pkg/storaged/crypto/tang.jsx:131 pkg/systemd/logs.jsx:376
+#: pkg/storaged/crypto/tang.jsx:131 pkg/systemd/logs.jsx:377
 msgid "Copy to clipboard"
 msgstr "複製到剪貼簿"
 
@@ -669,11 +672,11 @@ msgstr "可接受的密碼強度"
 msgid "Weak password"
 msgstr "弱密碼"
 
-#: pkg/lib/cockpit-components-password.tsx:135 pkg/lib/cockpit/dialog.tsx:1777
+#: pkg/lib/cockpit-components-password.tsx:135 pkg/lib/cockpit/dialog.tsx:1789
 msgid "Hide password"
 msgstr "隱藏密碼"
 
-#: pkg/lib/cockpit-components-password.tsx:135 pkg/lib/cockpit/dialog.tsx:1777
+#: pkg/lib/cockpit-components-password.tsx:135 pkg/lib/cockpit/dialog.tsx:1789
 msgid "Show password"
 msgstr "顯示密碼"
 
@@ -1030,7 +1033,8 @@ msgstr "核對"
 
 #: pkg/lib/cockpit-connect-ssh.tsx:432 pkg/lib/cockpit-connect-ssh.tsx:442
 #: pkg/lib/superuser-dialogs.tsx:176
-#: pkg/networkmanager/network-interface.jsx:195 pkg/shell/credentials.tsx:113
+#: pkg/networkmanager/anaconda/anaconda-wireless-dialog.tsx:236
+#: pkg/networkmanager/network-interface.jsx:156 pkg/shell/credentials.tsx:113
 #: pkg/shell/credentials.tsx:172 pkg/shell/credentials.tsx:296
 #: pkg/shell/hosts_dialog.jsx:1036 pkg/shell/hosts_dialog.jsx:1045
 #: pkg/static/login.html:113 pkg/storaged/iscsi/create-dialog.jsx:20
@@ -1129,14 +1133,19 @@ msgstr "Cockpit 無法聯絡指定的主機。"
 msgid "Too much data"
 msgstr "資料過多"
 
-#: pkg/lib/cockpit/dialog.tsx:1500
+#: pkg/lib/cockpit/dialog.tsx:1512
 msgid "Error during initialization"
 msgstr "初始化期間發生錯誤"
 
-#: pkg/lib/cockpit/dialog.tsx:1524 pkg/lib/cockpit/dialog.tsx:1527
+#: pkg/lib/cockpit/dialog.tsx:1536 pkg/lib/cockpit/dialog.tsx:1539
 #: pkg/networkmanager/interfaces.js:895 pkg/storaged/mdraid/mdraid-disk.jsx:57
 msgid "Failed"
 msgstr "失敗"
+
+#: pkg/lib/cockpit/dialog.tsx:2008
+#, fuzzy
+msgid "No options available"
+msgstr "不存在"
 
 #: pkg/lib/cockpit/react/FileChooser.tsx:178
 msgid "Home"
@@ -1199,7 +1208,7 @@ msgstr "清除篩選器"
 msgid "Filter by name"
 msgstr "按名稱，名稱空間或描述進行搜索"
 
-#: pkg/lib/cockpit/react/FileChooser.tsx:571 pkg/systemd/logs.jsx:362
+#: pkg/lib/cockpit/react/FileChooser.tsx:571 pkg/systemd/logs.jsx:363
 msgid "Type to filter"
 msgstr "鍵入以篩選"
 
@@ -1326,9 +1335,9 @@ msgstr "其它"
 #: pkg/lib/machine-info.js:223 pkg/lib/machine-info.js:225
 #: pkg/lib/machine-info.js:232 pkg/lib/machine-info.js:234
 #: pkg/lib/machine-info.js:238 pkg/networkmanager/interfaces.js:538
-#: pkg/networkmanager/interfaces.js:911 pkg/networkmanager/interfaces.js:1163
-#: pkg/networkmanager/network-interface.jsx:402
-#: pkg/networkmanager/network-interface.jsx:404 pkg/storaged/swap/swap.jsx:102
+#: pkg/networkmanager/interfaces.js:911 pkg/networkmanager/interfaces.js:1165
+#: pkg/networkmanager/network-interface.jsx:320
+#: pkg/networkmanager/network-interface.jsx:322 pkg/storaged/swap/swap.jsx:102
 #: pkg/systemd/hw-detect.js:71 pkg/systemd/hw-detect.js:80
 #: pkg/systemd/hw-detect.js:87 pkg/systemd/hw-detect.js:90
 #: pkg/systemd/hw-detect.js:97 pkg/systemd/hw-detect.js:98
@@ -1631,7 +1640,7 @@ msgstr "不到一分鐘前"
 msgid "in less than a minute"
 msgstr "於一分鐘內"
 
-#: pkg/metrics/index.html:8 pkg/metrics/metrics.jsx:1994
+#: pkg/metrics/index.html:8 pkg/metrics/metrics.jsx:1995
 msgid "Metrics and history"
 msgstr "指標度量與歷史數據"
 
@@ -1835,7 +1844,7 @@ msgstr "磁碟使用率排行前五的服務"
 
 #: pkg/metrics/metrics.jsx:929 pkg/metrics/metrics.jsx:1553
 #: pkg/metrics/metrics.jsx:1924 pkg/metrics/metrics.jsx:1937
-#: pkg/networkmanager/network-interface.jsx:1092
+#: pkg/networkmanager/network-interface.jsx:987
 msgid "Network"
 msgstr "網路"
 
@@ -1984,52 +1993,230 @@ msgstr "記憶體使用率/置換空間"
 msgid "Usage"
 msgstr "使用率"
 
-#: pkg/metrics/metrics.jsx:1970
+#: pkg/metrics/metrics.jsx:1971
 msgid "Load earlier data"
 msgstr "讀取更早的資料"
 
 # translation auto-copied from project virt-manager, version 0.10.0, document
 # virt-manager
-#: pkg/metrics/metrics.jsx:1993 pkg/systemd/hwinfo.jsx:297
+#: pkg/metrics/metrics.jsx:1994 pkg/systemd/hwinfo.jsx:297
 #: pkg/systemd/manifest.json:0
 msgid "Overview"
 msgstr "主機狀態"
 
 #: pkg/networkmanager/anaconda/anaconda-main.tsx:37
+#: pkg/networkmanager/anaconda/anaconda-network-interface.tsx:192
 #, fuzzy
 #| msgid "Connect"
 msgid "Connected"
 msgstr "連接"
 
-#: pkg/networkmanager/anaconda/anaconda-main.tsx:37 pkg/shell/failures.tsx:97
+#: pkg/networkmanager/anaconda/anaconda-main.tsx:37
+#: pkg/networkmanager/anaconda/anaconda-network-interface.tsx:192
+#: pkg/networkmanager/anaconda/anaconda-network-interface.tsx:267
+#: pkg/shell/failures.tsx:97
 msgid "Disconnected"
 msgstr "已離線"
 
-#: pkg/networkmanager/anaconda/anaconda-main.tsx:106
+#: pkg/networkmanager/anaconda/anaconda-main.tsx:104
 msgid "Wireless"
 msgstr "無線網路"
 
-#: pkg/networkmanager/anaconda/anaconda-main.tsx:109
+#: pkg/networkmanager/anaconda/anaconda-main.tsx:107
 #, fuzzy
 #| msgid "WireGuard"
 msgid "Wired"
 msgstr "WireGuard"
 
-#: pkg/networkmanager/anaconda/anaconda-main.tsx:112
+#: pkg/networkmanager/anaconda/anaconda-main.tsx:110
 #, fuzzy
 #| msgid "Network bond"
 msgid "No networks found"
 msgstr "網路 bond"
 
-#: pkg/networkmanager/anaconda/anaconda-main.tsx:126
+#: pkg/networkmanager/anaconda/anaconda-main.tsx:118
 #, fuzzy
 #| msgid "No data available"
 msgid "No interface selected"
 msgstr "無可用資料"
 
-#: pkg/networkmanager/anaconda/anaconda-main.tsx:127
+#: pkg/networkmanager/anaconda/anaconda-main.tsx:119
 msgid "Select a network interface to configure the connection."
 msgstr "請選擇一個網路介面來設定連線。"
+
+#: pkg/networkmanager/anaconda/anaconda-network-interface.tsx:70
+#: pkg/networkmanager/network-interface.jsx:407
+msgid "Unknown configuration"
+msgstr "未知的設定"
+
+#: pkg/networkmanager/anaconda/anaconda-network-interface.tsx:75
+#: pkg/networkmanager/anaconda/anaconda-network-interface.tsx:77
+#, fuzzy
+#| msgid "Configure"
+msgid "Not configured"
+msgstr "配置"
+
+#: pkg/networkmanager/anaconda/anaconda-network-interface.tsx:98
+#: pkg/networkmanager/network-main.jsx:196
+#: pkg/networkmanager/network-main.jsx:212
+msgid "IP address"
+msgstr "IP 位址"
+
+#: pkg/networkmanager/anaconda/anaconda-network-interface.tsx:103
+#, fuzzy
+#| msgid "Gateway"
+msgid "Default gateway"
+msgstr "閘道"
+
+#: pkg/networkmanager/anaconda/anaconda-network-interface.tsx:108
+#: pkg/networkmanager/ip-settings.jsx:289
+msgid "DNS"
+msgstr "DNS"
+
+# translation auto-copied from project libreport, version master, document
+# libreport
+#: pkg/networkmanager/anaconda/anaconda-network-interface.tsx:126
+#, fuzzy
+msgid "IP configuration"
+msgstr "組態"
+
+# translation auto-copied from project virt-manager, version 0.10.0, document
+# virt-manager
+#: pkg/networkmanager/anaconda/anaconda-network-interface.tsx:187
+#: pkg/networkmanager/interfaces.js:877 pkg/networkmanager/interfaces.js:1628
+#: pkg/networkmanager/interfaces.js:1635
+#: pkg/networkmanager/network-interface.jsx:377
+msgid "Inactive"
+msgstr "未啟用"
+
+#: pkg/networkmanager/anaconda/anaconda-network-interface.tsx:216
+#, fuzzy
+#| msgid "Error during initialization"
+msgid "Enable device during installation"
+msgstr "初始化期間發生錯誤"
+
+#: pkg/networkmanager/anaconda/anaconda-network-interface.tsx:228
+#, fuzzy
+#| msgid "Unlock automatically on boot"
+msgid "Connect automatically on reboot"
+msgstr "於開機時自動解鎖"
+
+#: pkg/networkmanager/anaconda/anaconda-network-interface.tsx:249
+#, fuzzy
+#| msgid "after network"
+msgid "Join another network"
+msgstr "於網路可使用後"
+
+#: pkg/networkmanager/anaconda/anaconda-network-interface.tsx:260
+#: pkg/networkmanager/network-interface.jsx:386 pkg/packagekit/updates.jsx:1066
+#: pkg/systemd/service-details.jsx:727
+msgid "Status"
+msgstr "狀態"
+
+#: pkg/networkmanager/anaconda/anaconda-network-interface.tsx:266
+#, fuzzy
+#| msgid "Network bond"
+msgid "Network joined"
+msgstr "網路 bond"
+
+#: pkg/networkmanager/anaconda/anaconda-network-interface.tsx:273
+#, fuzzy
+#| msgid "Security"
+msgid "Security type"
+msgstr "安全性"
+
+#: pkg/networkmanager/anaconda/anaconda-network-interface.tsx:279
+#, fuzzy
+msgid "IP settings"
+msgstr "IPv4 設定"
+
+#: pkg/networkmanager/anaconda/anaconda-network-interface.tsx:281
+#: pkg/networkmanager/network-interface.jsx:690
+msgid "IPv4"
+msgstr "IPv4"
+
+#: pkg/networkmanager/anaconda/anaconda-network-interface.tsx:289
+#: pkg/networkmanager/network-interface.jsx:691
+msgid "IPv6"
+msgstr "IPv6"
+
+#: pkg/networkmanager/anaconda/anaconda-wireless-dialog.tsx:85
+#, fuzzy
+#| msgid "Select method"
+msgid "Select a network"
+msgstr "選擇方法"
+
+#: pkg/networkmanager/anaconda/anaconda-wireless-dialog.tsx:104
+#: pkg/networkmanager/network-interface.jsx:106
+#, fuzzy
+#| msgid "The password can not be empty"
+msgid "Password can not be empty"
+msgstr "密碼不可為空值"
+
+#: pkg/networkmanager/anaconda/anaconda-wireless-dialog.tsx:112
+#: pkg/networkmanager/network-interface.jsx:100
+#, fuzzy
+#| msgid "Name can not be empty."
+msgid "SSID can not be empty"
+msgstr "名稱不能為空。"
+
+#: pkg/networkmanager/anaconda/anaconda-wireless-dialog.tsx:132
+#, fuzzy
+#| msgid "Connecting to the machine"
+msgid "Connect to a hidden network"
+msgstr "正在連線至機器"
+
+#: pkg/networkmanager/anaconda/anaconda-wireless-dialog.tsx:153
+#, fuzzy
+#| msgid "security"
+msgid "Secured"
+msgstr "安全性"
+
+#: pkg/networkmanager/anaconda/anaconda-wireless-dialog.tsx:154
+#: pkg/networkmanager/utils.ts:485
+#, fuzzy
+#| msgid "security"
+msgid "Unsecured"
+msgstr "安全性"
+
+#: pkg/networkmanager/anaconda/anaconda-wireless-dialog.tsx:191
+#: pkg/networkmanager/network-interface.jsx:124
+#, fuzzy
+#| msgid "Failed to add zone"
+msgid "Failed to connect"
+msgstr "新增區域失敗"
+
+#: pkg/networkmanager/anaconda/anaconda-wireless-dialog.tsx:193
+#: pkg/networkmanager/network-interface.jsx:126
+#, fuzzy
+#| msgid "Key password"
+msgid "Check your password."
+msgstr "金鑰密碼"
+
+#: pkg/networkmanager/anaconda/anaconda-wireless-dialog.tsx:213
+#, fuzzy
+#| msgid "$0 network"
+msgid "Join a network"
+msgstr "$0 網路"
+
+#: pkg/networkmanager/anaconda/anaconda-wireless-dialog.tsx:225
+#: pkg/networkmanager/network-interface.jsx:144
+#, fuzzy
+#| msgid "Network usage"
+msgid "Network name"
+msgstr "網路使用量"
+
+#: pkg/networkmanager/anaconda/anaconda-wireless-dialog.tsx:228
+#: pkg/networkmanager/network-interface.jsx:148
+msgid "Security"
+msgstr "安全性"
+
+#: pkg/networkmanager/anaconda/anaconda-wireless-dialog.tsx:249
+#: pkg/networkmanager/network-interface.jsx:165
+#: pkg/networkmanager/network-interface.jsx:886
+#: pkg/networkmanager/network-interface.jsx:887 pkg/shell/hosts_dialog.jsx:272
+msgid "Connect"
+msgstr "連接"
 
 #: pkg/networkmanager/bond.jsx:29 pkg/networkmanager/team.jsx:26
 msgid "Round robin"
@@ -2099,8 +2286,7 @@ msgstr "介面"
 msgid "MAC"
 msgstr "MAC"
 
-#: pkg/networkmanager/bond.jsx:164
-#: pkg/networkmanager/network-interface.jsx:1093
+#: pkg/networkmanager/bond.jsx:164 pkg/networkmanager/network-interface.jsx:988
 msgid "Mode"
 msgstr "模式"
 
@@ -2256,8 +2442,8 @@ msgstr "儲存設定失敗"
 msgid "Add"
 msgstr "加入"
 
-#: pkg/networkmanager/dialogs-common.jsx:242
-#: pkg/networkmanager/network-interface.jsx:553
+#: pkg/networkmanager/dialogs-common.jsx:245
+#: pkg/networkmanager/network-interface.jsx:470
 #: pkg/storaged/btrfs/volume.jsx:178 pkg/storaged/crypto/encryption.jsx:220
 #: pkg/storaged/crypto/encryption.jsx:223
 #: pkg/storaged/filesystem/filesystem.jsx:134
@@ -2273,13 +2459,13 @@ msgstr "加入"
 msgid "edit"
 msgstr "編輯"
 
-#: pkg/networkmanager/dialogs-common.jsx:304
+#: pkg/networkmanager/dialogs-common.jsx:307
 msgid ""
 "Creating this $0 will break the connection to the server, and will make the "
 "administration UI unavailable."
 msgstr "建立此 $0 將中斷與伺服器的連線，且會使管理介面無法使用。"
 
-#: pkg/networkmanager/dialogs-common.jsx:305
+#: pkg/networkmanager/dialogs-common.jsx:308
 msgid "Create it"
 msgstr "仍要建立"
 
@@ -2314,7 +2500,7 @@ msgstr "編輯服務 $0"
 
 #: pkg/networkmanager/firewall.jsx:105 pkg/networkmanager/firewall.jsx:151
 #: pkg/networkmanager/firewall.jsx:165 pkg/networkmanager/firewall.jsx:939
-#: pkg/networkmanager/network-interface.jsx:1256
+#: pkg/networkmanager/network-interface.jsx:1129
 #: pkg/sosreport/sosreport.jsx:372 pkg/sosreport/sosreport.jsx:463
 #: pkg/storaged/btrfs/subvolume.jsx:239 pkg/storaged/btrfs/subvolume.jsx:386
 #: pkg/storaged/btrfs/volume.jsx:67 pkg/storaged/legacy-vdo/legacy-vdo.jsx:108
@@ -2585,7 +2771,7 @@ msgstr "新增區域"
 
 #: pkg/networkmanager/firewall.jsx:1084 pkg/networkmanager/index.html:9
 #: pkg/networkmanager/manifest.json:0
-#: pkg/networkmanager/network-interface.jsx:1233
+#: pkg/networkmanager/network-interface.jsx:1106
 #: src/appstream/org.cockpit_project.cockpit_networkmanager.metainfo.xml.in:5
 msgid "Networking"
 msgstr "網路"
@@ -2635,14 +2821,6 @@ msgstr "無效的位址 $0"
 #: pkg/networkmanager/interfaces.js:875 pkg/packagekit/kpatch.tsx:251
 msgid "Not available"
 msgstr "無法使用"
-
-# translation auto-copied from project virt-manager, version 0.10.0, document
-# virt-manager
-#: pkg/networkmanager/interfaces.js:877 pkg/networkmanager/interfaces.js:1626
-#: pkg/networkmanager/interfaces.js:1633
-#: pkg/networkmanager/network-interface.jsx:459
-msgid "Inactive"
-msgstr "未啟用"
 
 #: pkg/networkmanager/interfaces.js:879
 msgid "Preparing"
@@ -2698,28 +2876,53 @@ msgstr "ARP"
 msgid "Mesh"
 msgstr ""
 
-#: pkg/networkmanager/interfaces.js:1628
+#: pkg/networkmanager/interfaces.js:1630
 msgid "No carrier"
 msgstr "無載體"
 
-#: pkg/networkmanager/interfaces.js:1657
+#: pkg/networkmanager/interfaces.js:1702
 msgid "Part of $0"
 msgstr "$0 的一部分"
 
-#: pkg/networkmanager/interfaces.js:1945
+#: pkg/networkmanager/interfaces.js:1999
 msgid ""
 "Changing the settings will break the connection to the server, and will make "
 "the administration UI unavailable."
 msgstr "更改設定將中斷與伺服器的連線，並使管理介面無法使用。"
 
-#: pkg/networkmanager/interfaces.js:1946
+#: pkg/networkmanager/interfaces.js:2000
 msgid "Change the settings"
 msgstr "更改設定"
+
+#: pkg/networkmanager/interfaces.js:2198
+#: pkg/networkmanager/network-interface-members.jsx:64
+msgid ""
+"Switching on $0 will break the connection to the server, and will make the "
+"administration UI unavailable."
+msgstr "打開 $0 將中斷與伺服器的連線，且使管理介面無法使用。"
+
+#: pkg/networkmanager/interfaces.js:2199
+#: pkg/networkmanager/network-interface-members.jsx:65
+msgid "Switch on $0"
+msgstr "打開 $0"
+
+#: pkg/networkmanager/interfaces.js:2217
+#: pkg/networkmanager/network-interface-members.jsx:73
+msgid ""
+"Switching off $0 will break the connection to the server, and will make the "
+"administration UI unavailable."
+msgstr "關掉 $0 將中斷與伺服器的連線，且將使管理介面無法使用。"
+
+#: pkg/networkmanager/interfaces.js:2218
+#: pkg/networkmanager/network-interface-members.jsx:54
+#: pkg/networkmanager/network-interface-members.jsx:74
+msgid "Switch off $0"
+msgstr "關掉 $0"
 
 #: pkg/networkmanager/ip-settings.jsx:28 pkg/networkmanager/ip-settings.jsx:296
 #: pkg/networkmanager/ip-settings.jsx:342
 #: pkg/networkmanager/ip-settings.jsx:388 pkg/networkmanager/mtu.jsx:65
-#: pkg/networkmanager/network-interface.jsx:582
+#: pkg/networkmanager/network-interface.jsx:499
 msgid "Automatic"
 msgstr "自動"
 
@@ -2790,10 +2993,6 @@ msgstr "移除項目"
 #: pkg/networkmanager/ip-settings.jsx:420
 msgid "Gateway"
 msgstr "閘道"
-
-#: pkg/networkmanager/ip-settings.jsx:289
-msgid "DNS"
-msgstr "DNS"
 
 #: pkg/networkmanager/ip-settings.jsx:297
 #: pkg/networkmanager/ip-settings.jsx:302
@@ -2926,31 +3125,6 @@ msgstr "以太網MTU"
 msgid "Set to"
 msgstr "調成"
 
-#: pkg/networkmanager/network-interface-members.jsx:54
-#: pkg/networkmanager/network-interface-members.jsx:74
-#: pkg/networkmanager/network-interface.jsx:365
-msgid "Switch off $0"
-msgstr "關掉 $0"
-
-#: pkg/networkmanager/network-interface-members.jsx:64
-#: pkg/networkmanager/network-interface.jsx:345
-msgid ""
-"Switching on $0 will break the connection to the server, and will make the "
-"administration UI unavailable."
-msgstr "打開 $0 將中斷與伺服器的連線，且使管理介面無法使用。"
-
-#: pkg/networkmanager/network-interface-members.jsx:65
-#: pkg/networkmanager/network-interface.jsx:346
-msgid "Switch on $0"
-msgstr "打開 $0"
-
-#: pkg/networkmanager/network-interface-members.jsx:73
-#: pkg/networkmanager/network-interface.jsx:364
-msgid ""
-"Switching off $0 will break the connection to the server, and will make the "
-"administration UI unavailable."
-msgstr "關掉 $0 將中斷與伺服器的連線，且將使管理介面無法使用。"
-
 #: pkg/networkmanager/network-interface-members.jsx:96
 msgid ""
 "Removing $0 will break the connection to the server, and will make the "
@@ -2994,345 +3168,288 @@ msgstr "傳送"
 msgid "Receiving"
 msgstr "正在接收"
 
-#: pkg/networkmanager/network-interface.jsx:93
-#, fuzzy
-#| msgid "Name can not be empty."
-msgid "SSID can not be empty"
-msgstr "名稱不能為空。"
+#: pkg/networkmanager/network-interface.jsx:85
+msgid "WPA/WPA2 Personal"
+msgstr ""
 
-#: pkg/networkmanager/network-interface.jsx:99
-#, fuzzy
-#| msgid "The password can not be empty"
-msgid "Password can not be empty"
-msgstr "密碼不可為空值"
-
-#: pkg/networkmanager/network-interface.jsx:160
-#, fuzzy
-#| msgid "Failed to add zone"
-msgid "Failed to connect"
-msgstr "新增區域失敗"
-
-#: pkg/networkmanager/network-interface.jsx:162
-#, fuzzy
-#| msgid "Key password"
-msgid "Check your password."
-msgstr "金鑰密碼"
-
-#: pkg/networkmanager/network-interface.jsx:173
+#: pkg/networkmanager/network-interface.jsx:137
 #, fuzzy
 #| msgid "Connect to $0?"
 msgid "Connect to $0"
 msgstr "連線至 $0 ？"
 
-#: pkg/networkmanager/network-interface.jsx:173
-#: pkg/networkmanager/network-interface.jsx:1073
+#: pkg/networkmanager/network-interface.jsx:137
+#: pkg/networkmanager/network-interface.jsx:968
 #, fuzzy
 #| msgid "Connecting to the machine"
 msgid "Connect to hidden network"
 msgstr "正在連線至機器"
 
-#: pkg/networkmanager/network-interface.jsx:180
-#, fuzzy
-#| msgid "Network usage"
-msgid "Network name"
-msgstr "網路使用量"
-
-#: pkg/networkmanager/network-interface.jsx:184
-msgid "Security"
-msgstr "安全性"
-
-#: pkg/networkmanager/network-interface.jsx:188
-msgid "WPA/WPA2 Personal"
-msgstr ""
-
-#: pkg/networkmanager/network-interface.jsx:204
-#: pkg/networkmanager/network-interface.jsx:991
-#: pkg/networkmanager/network-interface.jsx:992 pkg/shell/hosts_dialog.jsx:272
-msgid "Connect"
-msgstr "連接"
-
-#: pkg/networkmanager/network-interface.jsx:318
+#: pkg/networkmanager/network-interface.jsx:279
 msgid ""
 "Deleting $0 will break the connection to the server, and will make the "
 "administration UI unavailable."
 msgstr "刪除 $0 將中斷與伺服器的連線，且會無法使用管理介面。"
 
-#: pkg/networkmanager/network-interface.jsx:319
+#: pkg/networkmanager/network-interface.jsx:280
 #: pkg/users/delete-account-dialog.js:39
 msgid "Delete $0"
 msgstr "刪除 $0"
 
-#: pkg/networkmanager/network-interface.jsx:376
-#: pkg/networkmanager/network-interface.jsx:390
-#: pkg/networkmanager/network-interface.jsx:632
+#: pkg/networkmanager/network-interface.jsx:294
+#: pkg/networkmanager/network-interface.jsx:308
+#: pkg/networkmanager/network-interface.jsx:549
 msgid "Bond"
 msgstr "Bond"
 
-#: pkg/networkmanager/network-interface.jsx:378
-#: pkg/networkmanager/network-interface.jsx:392
-#: pkg/networkmanager/network-interface.jsx:657
+#: pkg/networkmanager/network-interface.jsx:296
+#: pkg/networkmanager/network-interface.jsx:310
+#: pkg/networkmanager/network-interface.jsx:574
 msgid "Team"
 msgstr "Team"
 
-#: pkg/networkmanager/network-interface.jsx:380
-#: pkg/networkmanager/network-interface.jsx:394
-#: pkg/networkmanager/network-interface.jsx:754
+#: pkg/networkmanager/network-interface.jsx:298
+#: pkg/networkmanager/network-interface.jsx:312
+#: pkg/networkmanager/network-interface.jsx:671
 msgid "VLAN"
 msgstr "VLAN"
 
-#: pkg/networkmanager/network-interface.jsx:382
-#: pkg/networkmanager/network-interface.jsx:396
-#: pkg/networkmanager/network-interface.jsx:714
+#: pkg/networkmanager/network-interface.jsx:300
+#: pkg/networkmanager/network-interface.jsx:314
+#: pkg/networkmanager/network-interface.jsx:631
 msgid "Bridge"
 msgstr "橋接"
 
-#: pkg/networkmanager/network-interface.jsx:386
-#: pkg/networkmanager/network-interface.jsx:400
+#: pkg/networkmanager/network-interface.jsx:304
+#: pkg/networkmanager/network-interface.jsx:318
 msgid "Unknown \"$0\""
 msgstr "未知“$0“"
 
-#: pkg/networkmanager/network-interface.jsx:442
+#: pkg/networkmanager/network-interface.jsx:360
 msgid "Carrier"
 msgstr "載體"
 
-#: pkg/networkmanager/network-interface.jsx:444
+#: pkg/networkmanager/network-interface.jsx:362
 msgid "No"
 msgstr "否"
 
-#: pkg/networkmanager/network-interface.jsx:444
+#: pkg/networkmanager/network-interface.jsx:362
 msgid "Yes"
 msgstr "是"
 
-#: pkg/networkmanager/network-interface.jsx:468 pkg/packagekit/updates.jsx:1066
-#: pkg/systemd/service-details.jsx:727
-msgid "Status"
-msgstr "狀態"
-
-#: pkg/networkmanager/network-interface.jsx:489
-msgid "Unknown configuration"
-msgstr "未知的設定"
-
-#: pkg/networkmanager/network-interface.jsx:498
+#: pkg/networkmanager/network-interface.jsx:416
 msgid "Additional address $val"
 msgstr "額外的位址 $val"
 
-#: pkg/networkmanager/network-interface.jsx:498
+#: pkg/networkmanager/network-interface.jsx:416
 msgid "Address $val"
 msgstr "位址 $val"
 
-#: pkg/networkmanager/network-interface.jsx:503
+#: pkg/networkmanager/network-interface.jsx:421
 #, fuzzy
 #| msgid "Gateway"
 msgid "Gateway $gateway"
 msgstr "閘道"
 
-#: pkg/networkmanager/network-interface.jsx:507
+#: pkg/networkmanager/network-interface.jsx:425
 msgid "Additional DNS $val"
 msgstr "額外的DNS $val"
 
-#: pkg/networkmanager/network-interface.jsx:507
+#: pkg/networkmanager/network-interface.jsx:425
 msgid "DNS $val"
 msgstr "DNS $val"
 
-#: pkg/networkmanager/network-interface.jsx:510
+#: pkg/networkmanager/network-interface.jsx:428
 msgid "Additional DNS search domains $val"
 msgstr "額外的 DNS 搜尋網域 $val"
 
-#: pkg/networkmanager/network-interface.jsx:510
+#: pkg/networkmanager/network-interface.jsx:428
 msgid "DNS search domains $val"
 msgstr "DNS 搜尋網域 $val"
 
-#: pkg/networkmanager/network-interface.jsx:520
+#: pkg/networkmanager/network-interface.jsx:438
 msgid "General"
 msgstr "一般"
 
-#: pkg/networkmanager/network-interface.jsx:528
+#: pkg/networkmanager/network-interface.jsx:445
 msgid "Connect automatically"
 msgstr "自動連線"
 
-#: pkg/networkmanager/network-interface.jsx:585
+#: pkg/networkmanager/network-interface.jsx:502
 msgid "MTU"
 msgstr "MTU"
 
-#: pkg/networkmanager/network-interface.jsx:605 pkg/users/accounts-list.js:359
+#: pkg/networkmanager/network-interface.jsx:522 pkg/users/accounts-list.js:359
 msgid "Group"
 msgstr "群組"
 
-#: pkg/networkmanager/network-interface.jsx:626
+#: pkg/networkmanager/network-interface.jsx:543
 msgid "ARP monitoring"
 msgstr "ARP監控"
 
-#: pkg/networkmanager/network-interface.jsx:645
-#: pkg/networkmanager/network-interface.jsx:681
+#: pkg/networkmanager/network-interface.jsx:562
+#: pkg/networkmanager/network-interface.jsx:598
 msgid "Broken configuration"
 msgstr "設定檔損壞"
 
-#: pkg/networkmanager/network-interface.jsx:687
+#: pkg/networkmanager/network-interface.jsx:604
 msgid "Team port"
 msgstr "Team 埠"
 
-#: pkg/networkmanager/network-interface.jsx:702
+#: pkg/networkmanager/network-interface.jsx:619
 msgid "Spanning tree protocol"
 msgstr "生成樹協議"
 
-#: pkg/networkmanager/network-interface.jsx:704
-#: pkg/networkmanager/network-interface.jsx:729
+#: pkg/networkmanager/network-interface.jsx:621
+#: pkg/networkmanager/network-interface.jsx:646
 msgid "Priority $priority"
 msgstr "優先度 $priority"
 
-#: pkg/networkmanager/network-interface.jsx:706
+#: pkg/networkmanager/network-interface.jsx:623
 msgid "Forward delay $forward_delay"
 msgstr "轉發延遲 $forward_delay"
 
-#: pkg/networkmanager/network-interface.jsx:708
+#: pkg/networkmanager/network-interface.jsx:625
 msgid "Hello time $hello_time"
 msgstr "Hello 時間 $hello_time"
 
-#: pkg/networkmanager/network-interface.jsx:710
+#: pkg/networkmanager/network-interface.jsx:627
 msgid "Maximum message age $max_age"
 msgstr "最大訊息壽命 $max_age"
 
-#: pkg/networkmanager/network-interface.jsx:731
+#: pkg/networkmanager/network-interface.jsx:648
 msgid "Path cost $path_cost"
 msgstr "路徑成本 $path_cost"
 
-#: pkg/networkmanager/network-interface.jsx:733
+#: pkg/networkmanager/network-interface.jsx:650
 msgid "Hairpin mode"
 msgstr "Hairpin 模式"
 
-#: pkg/networkmanager/network-interface.jsx:736
+#: pkg/networkmanager/network-interface.jsx:653
 msgid "Bridge port"
 msgstr "橋接埠"
 
-#: pkg/networkmanager/network-interface.jsx:750
+#: pkg/networkmanager/network-interface.jsx:667
 msgid "Parent $parent"
 msgstr "上層 $parent"
 
-#: pkg/networkmanager/network-interface.jsx:751
+#: pkg/networkmanager/network-interface.jsx:668
 msgid "ID $id"
 msgstr "ID $id"
 
-#: pkg/networkmanager/network-interface.jsx:767
+#: pkg/networkmanager/network-interface.jsx:684
 msgid "WireGuard"
 msgstr "WireGuard"
 
-#: pkg/networkmanager/network-interface.jsx:773
-msgid "IPv4"
-msgstr "IPv4"
-
-#: pkg/networkmanager/network-interface.jsx:774
-msgid "IPv6"
-msgstr "IPv6"
-
-#: pkg/networkmanager/network-interface.jsx:854
+#: pkg/networkmanager/network-interface.jsx:749
 msgid ""
 "Network password is not stored. Please forget and reconnect to this network."
 msgstr ""
 
-#: pkg/networkmanager/network-interface.jsx:857
+#: pkg/networkmanager/network-interface.jsx:752
 #, fuzzy
 #| msgid "Failed to delete alert: $0"
 msgid "Failed to connect to $0"
 msgstr "刪除警示失敗： $0"
 
-#: pkg/networkmanager/network-interface.jsx:934
+#: pkg/networkmanager/network-interface.jsx:829
 #, fuzzy
 #| msgid "security"
 msgid "secured"
 msgstr "安全性"
 
-#: pkg/networkmanager/network-interface.jsx:935
+#: pkg/networkmanager/network-interface.jsx:830
 msgid "open"
 msgstr ""
 
-#: pkg/networkmanager/network-interface.jsx:948
+#: pkg/networkmanager/network-interface.jsx:843
 #, fuzzy
 #| msgid "Last checked: $0"
 msgid "Last connected: $0"
 msgstr "最後一次檢查： $0"
 
-#: pkg/networkmanager/network-interface.jsx:957
+#: pkg/networkmanager/network-interface.jsx:852
 msgid "Signal strength"
 msgstr ""
 
-#: pkg/networkmanager/network-interface.jsx:966
+#: pkg/networkmanager/network-interface.jsx:861
 #, fuzzy
 #| msgid "Not permitted to configure network devices"
 msgid "Not permitted to disconnect network"
 msgstr "未被允許設定網路裝置"
 
-#: pkg/networkmanager/network-interface.jsx:976
-#: pkg/networkmanager/network-interface.jsx:977
+#: pkg/networkmanager/network-interface.jsx:871
+#: pkg/networkmanager/network-interface.jsx:872
 #: pkg/storaged/iscsi/session.jsx:41
 msgid "Disconnect"
 msgstr "斷線"
 
-#: pkg/networkmanager/network-interface.jsx:985
+#: pkg/networkmanager/network-interface.jsx:880
 #, fuzzy
 #| msgid "Not permitted to configure network devices"
 msgid "Not permitted to connect to network"
 msgstr "未被允許設定網路裝置"
 
-#: pkg/networkmanager/network-interface.jsx:1018
-#: pkg/networkmanager/network-interface.jsx:1021
+#: pkg/networkmanager/network-interface.jsx:913
+#: pkg/networkmanager/network-interface.jsx:916
 #, fuzzy
 #| msgid "Target"
 msgid "Forget"
 msgstr "目標"
 
-#: pkg/networkmanager/network-interface.jsx:1040
+#: pkg/networkmanager/network-interface.jsx:935
 #, fuzzy
 #| msgid "$0 network"
 msgid "$0 hidden network"
 msgid_plural "$0 hidden networks"
 msgstr[0] "$0 網路"
 
-#: pkg/networkmanager/network-interface.jsx:1062
+#: pkg/networkmanager/network-interface.jsx:957
 #, fuzzy
 #| msgid "Filters"
 msgid "Filter"
 msgstr "篩選器"
 
-#: pkg/networkmanager/network-interface.jsx:1081
+#: pkg/networkmanager/network-interface.jsx:976
 msgid "Refresh"
 msgstr ""
 
-#: pkg/networkmanager/network-interface.jsx:1087
-#: pkg/networkmanager/network-interface.jsx:1089
+#: pkg/networkmanager/network-interface.jsx:982
+#: pkg/networkmanager/network-interface.jsx:984
 #, fuzzy
 #| msgid "Available updates"
 msgid "Available networks"
 msgstr "可用的更新"
 
-#: pkg/networkmanager/network-interface.jsx:1094
+#: pkg/networkmanager/network-interface.jsx:989
 msgid "Signal"
 msgstr ""
 
-#: pkg/networkmanager/network-interface.jsx:1095
+#: pkg/networkmanager/network-interface.jsx:990
 msgid "Rate"
 msgstr ""
 
-#: pkg/networkmanager/network-interface.jsx:1096
+#: pkg/networkmanager/network-interface.jsx:991
 #, fuzzy
 #| msgid "Primary"
 msgid "Primary action"
 msgstr "主要"
 
-#: pkg/networkmanager/network-interface.jsx:1097
+#: pkg/networkmanager/network-interface.jsx:992
 #, fuzzy
 #| msgid "Additional actions"
 msgid "Secondary actions"
 msgstr "其他動作"
 
-#: pkg/networkmanager/network-interface.jsx:1206
+#: pkg/networkmanager/network-interface.jsx:1077
 msgid "Not permitted to configure network devices"
 msgstr "未被允許設定網路裝置"
 
-#: pkg/networkmanager/network-interface.jsx:1211
+#: pkg/networkmanager/network-interface.jsx:1084
 msgid "Enable or disable the device"
 msgstr "啟用或停用裝置"
 
-#: pkg/networkmanager/network-interface.jsx:1277
+#: pkg/networkmanager/network-interface.jsx:1150
 msgid "This device cannot be managed here."
 msgstr "此裝置無法在此處被管理。"
 
@@ -3367,11 +3484,6 @@ msgstr[0] "$0 個已啟用的區域"
 #: pkg/networkmanager/network-main.jsx:192
 msgid "Managed interfaces"
 msgstr "已接管的介面"
-
-#: pkg/networkmanager/network-main.jsx:196
-#: pkg/networkmanager/network-main.jsx:212
-msgid "IP address"
-msgstr "IP 位址"
 
 # translation auto-copied from project libreport, version master, document
 # libreport
@@ -3422,13 +3534,13 @@ msgstr "網路裝置與圖表需要 NetworkManager"
 msgid "Enable service"
 msgstr "啟用服務"
 
-#: pkg/networkmanager/networkmanager.jsx:160
+#: pkg/networkmanager/networkmanager.jsx:159
 #, fuzzy
 #| msgid "Add network interface"
 msgid "Network interface '$0' not found"
 msgstr "新增網路介面"
 
-#: pkg/networkmanager/networkmanager.jsx:161
+#: pkg/networkmanager/networkmanager.jsx:160
 msgid "Return to overview page"
 msgstr ""
 
@@ -3496,19 +3608,19 @@ msgstr "黏"
 msgid "LACP key"
 msgstr "LACP 金鑰"
 
-#: pkg/networkmanager/utils.ts:47
+#: pkg/networkmanager/utils.ts:116
 msgid "Invalid prefix $0"
 msgstr "無效的前綴 $0"
 
-#: pkg/networkmanager/utils.ts:61
+#: pkg/networkmanager/utils.ts:130
 msgid "Invalid metric $0"
 msgstr "指標無效 $0"
 
-#: pkg/networkmanager/utils.ts:138 pkg/networkmanager/utils.ts:243
+#: pkg/networkmanager/utils.ts:207 pkg/networkmanager/utils.ts:312
 msgid "Invalid address $0"
 msgstr "無效的位址 $0"
 
-#: pkg/networkmanager/utils.ts:191
+#: pkg/networkmanager/utils.ts:260
 msgid "Invalid prefix or netmask $0"
 msgstr "無效的前綴或網路遮罩 $0"
 
@@ -4753,7 +4865,7 @@ msgstr "自動登入"
 msgid "System"
 msgstr "系統"
 
-#: pkg/shell/nav.tsx:178 pkg/systemd/logs.jsx:366
+#: pkg/shell/nav.tsx:178 pkg/systemd/logs.jsx:367
 msgid "Search"
 msgstr "搜尋"
 
@@ -4867,11 +4979,11 @@ msgstr "風格"
 msgid "Default"
 msgstr "預設值"
 
-#: pkg/shell/topnav.tsx:182 pkg/systemd/terminal.jsx:254
+#: pkg/shell/topnav.tsx:182 pkg/systemd/terminal.jsx:255
 msgid "Light"
 msgstr "淺色"
 
-#: pkg/shell/topnav.tsx:185 pkg/systemd/terminal.jsx:253
+#: pkg/shell/topnav.tsx:185 pkg/systemd/terminal.jsx:254
 msgid "Dark"
 msgstr "深色"
 
@@ -8707,15 +8819,15 @@ msgstr ""
 "錄訊息的欄位作為條件篩選。條件使用「欄位=數值」的形式、其數值可以是由逗號分隔"
 "的多個可能數值；以空格分隔多個篩選條件。"
 
-#: pkg/systemd/logs.jsx:365 pkg/systemd/terminal.jsx:263
+#: pkg/systemd/logs.jsx:366 pkg/systemd/terminal.jsx:264
 msgid "Reset"
 msgstr "重置"
 
-#: pkg/systemd/logs.jsx:372
+#: pkg/systemd/logs.jsx:373
 msgid "journalctl manpage"
 msgstr "journalctl 線上手冊"
 
-#: pkg/systemd/logs.jsx:374
+#: pkg/systemd/logs.jsx:375
 msgid "Successfully copied to clipboard"
 msgstr "已成功複製到剪貼簿"
 
@@ -9815,27 +9927,27 @@ msgstr "增加 1"
 msgid "Appearance"
 msgstr "外觀"
 
-#: pkg/systemd/terminal.jsx:252
+#: pkg/systemd/terminal.jsx:253
 msgid "Black"
 msgstr "黑色"
 
-#: pkg/systemd/terminal.jsx:255
+#: pkg/systemd/terminal.jsx:256
 msgid "White"
 msgstr "白色"
 
-#: pkg/systemd/terminal.jsx:272
+#: pkg/systemd/terminal.jsx:273
 msgid "Unable to open directory"
 msgstr "無法打開目錄"
 
-#: pkg/systemd/terminal.jsx:280
+#: pkg/systemd/terminal.jsx:281
 msgid "Running process prevents directory change"
 msgstr "執行中的處理程序阻止目錄變更"
 
-#: pkg/systemd/terminal.jsx:286
+#: pkg/systemd/terminal.jsx:287
 msgid "Change directory"
 msgstr "變更目錄"
 
-#: pkg/systemd/terminal.jsx:290
+#: pkg/systemd/terminal.jsx:291
 msgid ""
 "Changing the directory will forcefully stop the currently running process. "
 "The process can also be stopped manually in the terminal before continuing."
@@ -9843,13 +9955,13 @@ msgstr ""
 "變更目錄將會強制中止目前執行中的處理程序。也可以在終端機中手動停止該處理程序"
 "後，再繼續變更。"
 
-#: pkg/systemd/terminal.jsx:298
+#: pkg/systemd/terminal.jsx:299
 #, fuzzy
 #| msgid "Tuned is not available"
 msgid "Terminal not available"
 msgstr "Tuned 無法使用"
 
-#: pkg/systemd/terminal.jsx:298
+#: pkg/systemd/terminal.jsx:299
 msgid "This browser does not support WebGL2."
 msgstr ""
 
@@ -11531,10 +11643,6 @@ msgstr "安裝Cockpit後，使用“systemctl enable --now cockpit.socket”啟�
 #~ "the administration UI unavailable."
 #~ msgstr "建立此團隊將斷開與伺服器的連接，並使管理UI不可用。"
 
-#, fuzzy
-#~ msgid "IP settings"
-#~ msgstr "IPv4 設定"
-
 #~ msgid ""
 #~ "Switching off <b>$0</b>  will break the connection to the server, and "
 #~ "will make the administration UI unavailable."
@@ -11632,12 +11740,6 @@ msgstr "安裝Cockpit後，使用“systemctl enable --now cockpit.socket”啟�
 #, fuzzy
 #~ msgid "Automatic updates are not set up"
 #~ msgstr "自動更新"
-
-# translation auto-copied from project libreport, version master, document
-# libreport
-#, fuzzy
-#~ msgid "$0 CPU configuration"
-#~ msgstr "組態"
 
 #, fuzzy
 #~ msgid "$0 Network"
@@ -11854,10 +11956,6 @@ msgstr "安裝Cockpit後，使用“systemctl enable --now cockpit.socket”啟�
 
 #~ msgid "No VM is running or defined on this host"
 #~ msgstr "此主機上未運行或定義VM"
-
-#, fuzzy
-#~ msgid "No connection available"
-#~ msgstr "不存在"
 
 #~ msgid "No disks defined for this VM"
 #~ msgstr "沒有為此VM定義磁碟"
@@ -12198,9 +12296,6 @@ msgstr "安裝Cockpit後，使用“systemctl enable --now cockpit.socket”啟�
 
 #~ msgid "Restart now"
 #~ msgstr "現在重啟"
-
-#~ msgid "Configure"
-#~ msgstr "配置"
 
 #~ msgctxt "page-title"
 #~ msgid "Networking"

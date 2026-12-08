@@ -11,8 +11,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-29 02:47+0000\n"
-"PO-Revision-Date: 2026-11-21 20:18+0000\n"
+"POT-Creation-Date: 2026-12-07 02:47+0000\n"
+"PO-Revision-Date: 2026-12-05 03:18+0000\n"
 "Last-Translator: 김인수 <simmon@nplob.com>\n"
 "Language-Team: Korean <https://translate.fedoraproject.org/projects/cockpit/"
 "cockpit/ko/>\n"
@@ -21,7 +21,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
-"X-Generator: Weblate 2026.11.2\n"
+"X-Generator: Weblate 2026.12.1\n"
 
 #: pkg/apps/application-list.jsx:130
 msgid "icon of $0"
@@ -138,9 +138,11 @@ msgstr ""
 #: pkg/kdump/kdump-view.jsx:358 pkg/lib/cockpit-components-dialog.jsx:114
 #: pkg/lib/cockpit-components-shutdown.jsx:223
 #: pkg/lib/cockpit-connect-ssh.tsx:175 pkg/lib/cockpit-connect-ssh.tsx:488
-#: pkg/lib/cockpit/dialog.tsx:1612 pkg/lib/superuser-dialogs.tsx:213
+#: pkg/lib/cockpit/dialog.tsx:1624 pkg/lib/superuser-dialogs.tsx:213
 #: pkg/lib/superuser-dialogs.tsx:250 pkg/lib/superuser-dialogs.tsx:306
-#: pkg/metrics/metrics.jsx:1490 pkg/networkmanager/dialogs-common.jsx:146
+#: pkg/metrics/metrics.jsx:1490
+#: pkg/networkmanager/anaconda/anaconda-wireless-dialog.tsx:252
+#: pkg/networkmanager/dialogs-common.jsx:146
 #: pkg/networkmanager/firewall.jsx:728 pkg/networkmanager/firewall.jsx:918
 #: pkg/networkmanager/firewall.jsx:942 pkg/packagekit/autoupdates.jsx:441
 #: pkg/packagekit/kpatch.tsx:331 pkg/packagekit/restartservices-dialog.tsx:125
@@ -157,7 +159,7 @@ msgstr ""
 #: pkg/systemd/overview-cards/realmd.jsx:441
 #: pkg/systemd/overview-cards/tuned-dialog.jsx:311
 #: pkg/systemd/service-details.jsx:82 pkg/systemd/service-details.jsx:804
-#: pkg/systemd/terminal.jsx:287 pkg/systemd/timer-dialog.jsx:376
+#: pkg/systemd/terminal.jsx:288 pkg/systemd/timer-dialog.jsx:376
 msgid "Cancel"
 msgstr "취소"
 
@@ -315,7 +317,7 @@ msgstr ""
 
 # translation auto-copied from project oVirt, version ovirt-3.5, document
 # frontend/webadmin/modules/webadmin/src/main/resources/org/ovirt/engine/ui/frontend/org.ovirt.engine.ui.webadmin.ApplicationConstants
-#: pkg/kdump/kdump-view.jsx:466 pkg/metrics/metrics.jsx:1969
+#: pkg/kdump/kdump-view.jsx:466 pkg/metrics/metrics.jsx:1970
 #: pkg/storaged/storaged.jsx:52 pkg/systemd/logDetails.jsx:105
 #: pkg/systemd/logsJournal.jsx:259 pkg/systemd/service.jsx:118
 #: pkg/systemd/services.jsx:676 pkg/users/account-details.js:206
@@ -364,9 +366,10 @@ msgstr "CIFS/SMB를 통한 원격 연결"
 msgid "No configuration found"
 msgstr "설정을 찾을 수 없습니다"
 
-#: pkg/kdump/kdump-view.jsx:504 pkg/networkmanager/firewall.jsx:103
-#: pkg/packagekit/autoupdates.jsx:519 pkg/packagekit/kpatch.tsx:242
-#: pkg/shell/hosts.tsx:247 pkg/shell/nav.tsx:413
+#: pkg/kdump/kdump-view.jsx:504
+#: pkg/networkmanager/anaconda/anaconda-network-interface.tsx:137
+#: pkg/networkmanager/firewall.jsx:103 pkg/packagekit/autoupdates.jsx:519
+#: pkg/packagekit/kpatch.tsx:242 pkg/shell/hosts.tsx:247 pkg/shell/nav.tsx:413
 #: pkg/storaged/crypto/keyslots.jsx:733 pkg/storaged/nfs/nfs.jsx:298
 #: pkg/systemd/service-details.jsx:148
 msgid "Edit"
@@ -377,7 +380,7 @@ msgid "Reading..."
 msgstr "읽는 중..."
 
 #: pkg/kdump/kdump-view.jsx:516 pkg/networkmanager/firewall.jsx:867
-#: pkg/networkmanager/network-interface.jsx:187
+#: pkg/networkmanager/network-interface.jsx:84
 #: pkg/systemd/overview-cards/tuned-dialog.jsx:213
 msgid "None"
 msgstr "없음"
@@ -604,7 +607,7 @@ msgid "View all logs"
 msgstr "모든 기록 보기"
 
 #: pkg/lib/cockpit-components-modifications.tsx:65
-#: pkg/storaged/crypto/tang.jsx:131 pkg/systemd/logs.jsx:376
+#: pkg/storaged/crypto/tang.jsx:131 pkg/systemd/logs.jsx:377
 msgid "Copy to clipboard"
 msgstr "클립보드로 복사"
 
@@ -674,11 +677,11 @@ msgstr "허용되는 비밀번호"
 msgid "Weak password"
 msgstr "취약한 비밀번호"
 
-#: pkg/lib/cockpit-components-password.tsx:135 pkg/lib/cockpit/dialog.tsx:1777
+#: pkg/lib/cockpit-components-password.tsx:135 pkg/lib/cockpit/dialog.tsx:1789
 msgid "Hide password"
 msgstr "비밀번호 숨기기"
 
-#: pkg/lib/cockpit-components-password.tsx:135 pkg/lib/cockpit/dialog.tsx:1777
+#: pkg/lib/cockpit-components-password.tsx:135 pkg/lib/cockpit/dialog.tsx:1789
 msgid "Show password"
 msgstr "비밀번호 표시"
 
@@ -1049,7 +1052,8 @@ msgstr "인증"
 
 #: pkg/lib/cockpit-connect-ssh.tsx:432 pkg/lib/cockpit-connect-ssh.tsx:442
 #: pkg/lib/superuser-dialogs.tsx:176
-#: pkg/networkmanager/network-interface.jsx:195 pkg/shell/credentials.tsx:113
+#: pkg/networkmanager/anaconda/anaconda-wireless-dialog.tsx:236
+#: pkg/networkmanager/network-interface.jsx:156 pkg/shell/credentials.tsx:113
 #: pkg/shell/credentials.tsx:172 pkg/shell/credentials.tsx:296
 #: pkg/shell/hosts_dialog.jsx:1036 pkg/shell/hosts_dialog.jsx:1045
 #: pkg/static/login.html:113 pkg/storaged/iscsi/create-dialog.jsx:20
@@ -1150,14 +1154,20 @@ msgstr "Cockpit을 지정된 호스트에 연결 할 수 없습니다."
 msgid "Too much data"
 msgstr "데이터가 너무 많습니다"
 
-#: pkg/lib/cockpit/dialog.tsx:1500
+#: pkg/lib/cockpit/dialog.tsx:1512
 msgid "Error during initialization"
 msgstr "초기화 중에 오류"
 
-#: pkg/lib/cockpit/dialog.tsx:1524 pkg/lib/cockpit/dialog.tsx:1527
+#: pkg/lib/cockpit/dialog.tsx:1536 pkg/lib/cockpit/dialog.tsx:1539
 #: pkg/networkmanager/interfaces.js:895 pkg/storaged/mdraid/mdraid-disk.jsx:57
 msgid "Failed"
 msgstr "실패함"
+
+#: pkg/lib/cockpit/dialog.tsx:2008
+#, fuzzy
+#| msgid "No connection available"
+msgid "No options available"
+msgstr "사용 가능한 연결 없음"
 
 #: pkg/lib/cockpit/react/FileChooser.tsx:178
 msgid "Home"
@@ -1213,7 +1223,7 @@ msgstr "파일 필터"
 msgid "Filter by name"
 msgstr "이름으로 필터링"
 
-#: pkg/lib/cockpit/react/FileChooser.tsx:571 pkg/systemd/logs.jsx:362
+#: pkg/lib/cockpit/react/FileChooser.tsx:571 pkg/systemd/logs.jsx:363
 msgid "Type to filter"
 msgstr "필터 입력"
 
@@ -1329,9 +1339,9 @@ msgstr "기타"
 #: pkg/lib/machine-info.js:223 pkg/lib/machine-info.js:225
 #: pkg/lib/machine-info.js:232 pkg/lib/machine-info.js:234
 #: pkg/lib/machine-info.js:238 pkg/networkmanager/interfaces.js:538
-#: pkg/networkmanager/interfaces.js:911 pkg/networkmanager/interfaces.js:1163
-#: pkg/networkmanager/network-interface.jsx:402
-#: pkg/networkmanager/network-interface.jsx:404 pkg/storaged/swap/swap.jsx:102
+#: pkg/networkmanager/interfaces.js:911 pkg/networkmanager/interfaces.js:1165
+#: pkg/networkmanager/network-interface.jsx:320
+#: pkg/networkmanager/network-interface.jsx:322 pkg/storaged/swap/swap.jsx:102
 #: pkg/systemd/hw-detect.js:71 pkg/systemd/hw-detect.js:80
 #: pkg/systemd/hw-detect.js:87 pkg/systemd/hw-detect.js:90
 #: pkg/systemd/hw-detect.js:97 pkg/systemd/hw-detect.js:98
@@ -1636,7 +1646,7 @@ msgstr "1분도 채 지나지 않아"
 msgid "in less than a minute"
 msgstr "1분도 안되어"
 
-#: pkg/metrics/index.html:8 pkg/metrics/metrics.jsx:1994
+#: pkg/metrics/index.html:8 pkg/metrics/metrics.jsx:1995
 msgid "Metrics and history"
 msgstr "측정 항목과 내역 보기"
 
@@ -1840,7 +1850,7 @@ msgstr "상위 5개 디스크 사용 서비스"
 
 #: pkg/metrics/metrics.jsx:929 pkg/metrics/metrics.jsx:1553
 #: pkg/metrics/metrics.jsx:1924 pkg/metrics/metrics.jsx:1937
-#: pkg/networkmanager/network-interface.jsx:1092
+#: pkg/networkmanager/network-interface.jsx:987
 msgid "Network"
 msgstr "네트워크"
 
@@ -1990,44 +2000,209 @@ msgstr "메모리 사용량/스왑"
 msgid "Usage"
 msgstr "사용량"
 
-#: pkg/metrics/metrics.jsx:1970
+#: pkg/metrics/metrics.jsx:1971
 msgid "Load earlier data"
 msgstr "이전 자료 불러오기"
 
 # translation auto-copied from project virt-manager, version 0.10.0, document
 # virt-manager
-#: pkg/metrics/metrics.jsx:1993 pkg/systemd/hwinfo.jsx:297
+#: pkg/metrics/metrics.jsx:1994 pkg/systemd/hwinfo.jsx:297
 #: pkg/systemd/manifest.json:0
 msgid "Overview"
 msgstr "개요"
 
 #: pkg/networkmanager/anaconda/anaconda-main.tsx:37
+#: pkg/networkmanager/anaconda/anaconda-network-interface.tsx:192
 msgid "Connected"
 msgstr "연결됨"
 
-#: pkg/networkmanager/anaconda/anaconda-main.tsx:37 pkg/shell/failures.tsx:97
+#: pkg/networkmanager/anaconda/anaconda-main.tsx:37
+#: pkg/networkmanager/anaconda/anaconda-network-interface.tsx:192
+#: pkg/networkmanager/anaconda/anaconda-network-interface.tsx:267
+#: pkg/shell/failures.tsx:97
 msgid "Disconnected"
 msgstr "연결 해제됩니다"
 
-#: pkg/networkmanager/anaconda/anaconda-main.tsx:106
+#: pkg/networkmanager/anaconda/anaconda-main.tsx:104
 msgid "Wireless"
 msgstr "무선"
 
-#: pkg/networkmanager/anaconda/anaconda-main.tsx:109
+#: pkg/networkmanager/anaconda/anaconda-main.tsx:107
 msgid "Wired"
 msgstr "유선"
 
-#: pkg/networkmanager/anaconda/anaconda-main.tsx:112
+#: pkg/networkmanager/anaconda/anaconda-main.tsx:110
 msgid "No networks found"
 msgstr "네트워크를 찾을 수 없습니다"
 
-#: pkg/networkmanager/anaconda/anaconda-main.tsx:126
+#: pkg/networkmanager/anaconda/anaconda-main.tsx:118
 msgid "No interface selected"
 msgstr "선택된 연결장치가 없습니다"
 
-#: pkg/networkmanager/anaconda/anaconda-main.tsx:127
+#: pkg/networkmanager/anaconda/anaconda-main.tsx:119
 msgid "Select a network interface to configure the connection."
 msgstr "네트워크 연결장치를 선택하여 연결을 구성합니다."
+
+#: pkg/networkmanager/anaconda/anaconda-network-interface.tsx:70
+#: pkg/networkmanager/network-interface.jsx:407
+msgid "Unknown configuration"
+msgstr "알 수 없는 설정"
+
+#: pkg/networkmanager/anaconda/anaconda-network-interface.tsx:75
+#: pkg/networkmanager/anaconda/anaconda-network-interface.tsx:77
+#, fuzzy
+#| msgid "Configure"
+msgid "Not configured"
+msgstr "설정"
+
+#: pkg/networkmanager/anaconda/anaconda-network-interface.tsx:98
+#: pkg/networkmanager/network-main.jsx:196
+#: pkg/networkmanager/network-main.jsx:212
+msgid "IP address"
+msgstr "IP 주소"
+
+# translation auto-copied from project virt-manager, version 0.10.0, document
+# virt-manager
+#: pkg/networkmanager/anaconda/anaconda-network-interface.tsx:103
+#, fuzzy
+#| msgid "Gateway $gateway"
+msgid "Default gateway"
+msgstr "게이트웨이 $gateway"
+
+#: pkg/networkmanager/anaconda/anaconda-network-interface.tsx:108
+#: pkg/networkmanager/ip-settings.jsx:289
+msgid "DNS"
+msgstr "DNS"
+
+#: pkg/networkmanager/anaconda/anaconda-network-interface.tsx:126
+msgid "IP configuration"
+msgstr "IP 구성"
+
+#: pkg/networkmanager/anaconda/anaconda-network-interface.tsx:187
+#: pkg/networkmanager/interfaces.js:877 pkg/networkmanager/interfaces.js:1628
+#: pkg/networkmanager/interfaces.js:1635
+#: pkg/networkmanager/network-interface.jsx:377
+msgid "Inactive"
+msgstr "비활성"
+
+#: pkg/networkmanager/anaconda/anaconda-network-interface.tsx:216
+#, fuzzy
+#| msgid "Run unattended installation"
+msgid "Enable device during installation"
+msgstr "무인 설치 실행"
+
+#: pkg/networkmanager/anaconda/anaconda-network-interface.tsx:228
+#, fuzzy
+#| msgid "Unlock automatically on boot"
+msgid "Connect automatically on reboot"
+msgstr "부팅 시 자동으로 잠금 해제"
+
+#: pkg/networkmanager/anaconda/anaconda-network-interface.tsx:249
+#, fuzzy
+#| msgid "after network"
+msgid "Join another network"
+msgstr "네트워크 이후에"
+
+#: pkg/networkmanager/anaconda/anaconda-network-interface.tsx:260
+#: pkg/networkmanager/network-interface.jsx:386 pkg/packagekit/updates.jsx:1066
+#: pkg/systemd/service-details.jsx:727
+msgid "Status"
+msgstr "상태"
+
+#: pkg/networkmanager/anaconda/anaconda-network-interface.tsx:266
+#, fuzzy
+#| msgid "Network bond"
+msgid "Network joined"
+msgstr "네트워크 본드"
+
+#: pkg/networkmanager/anaconda/anaconda-network-interface.tsx:273
+#, fuzzy
+#| msgid "Security"
+msgid "Security type"
+msgstr "보안"
+
+#: pkg/networkmanager/anaconda/anaconda-network-interface.tsx:279
+msgid "IP settings"
+msgstr "IP 설정"
+
+#: pkg/networkmanager/anaconda/anaconda-network-interface.tsx:281
+#: pkg/networkmanager/network-interface.jsx:690
+msgid "IPv4"
+msgstr "IPv4"
+
+#: pkg/networkmanager/anaconda/anaconda-network-interface.tsx:289
+#: pkg/networkmanager/network-interface.jsx:691
+msgid "IPv6"
+msgstr "IPv6"
+
+#: pkg/networkmanager/anaconda/anaconda-wireless-dialog.tsx:85
+#, fuzzy
+#| msgid "Select method"
+msgid "Select a network"
+msgstr "선택 방법"
+
+#: pkg/networkmanager/anaconda/anaconda-wireless-dialog.tsx:104
+#: pkg/networkmanager/network-interface.jsx:106
+msgid "Password can not be empty"
+msgstr "비밀번호를 비워둘 수 없습니다"
+
+#: pkg/networkmanager/anaconda/anaconda-wireless-dialog.tsx:112
+#: pkg/networkmanager/network-interface.jsx:100
+msgid "SSID can not be empty"
+msgstr "SSID는 비워두면 안됩니다"
+
+#: pkg/networkmanager/anaconda/anaconda-wireless-dialog.tsx:132
+#, fuzzy
+#| msgid "Connect to hidden network"
+msgid "Connect to a hidden network"
+msgstr "숨긴 네트워크로 연결"
+
+#: pkg/networkmanager/anaconda/anaconda-wireless-dialog.tsx:153
+#, fuzzy
+#| msgid "secured"
+msgid "Secured"
+msgstr "안전함"
+
+#: pkg/networkmanager/anaconda/anaconda-wireless-dialog.tsx:154
+#: pkg/networkmanager/utils.ts:485
+#, fuzzy
+#| msgid "secured"
+msgid "Unsecured"
+msgstr "안전함"
+
+#: pkg/networkmanager/anaconda/anaconda-wireless-dialog.tsx:191
+#: pkg/networkmanager/network-interface.jsx:124
+msgid "Failed to connect"
+msgstr "연결하는 데 실패함"
+
+#: pkg/networkmanager/anaconda/anaconda-wireless-dialog.tsx:193
+#: pkg/networkmanager/network-interface.jsx:126
+msgid "Check your password."
+msgstr "자신의 비밀번호 점검."
+
+#: pkg/networkmanager/anaconda/anaconda-wireless-dialog.tsx:213
+#, fuzzy
+#| msgid "$0 network"
+#| msgid_plural "$0 networks"
+msgid "Join a network"
+msgstr "$0 네트워크"
+
+#: pkg/networkmanager/anaconda/anaconda-wireless-dialog.tsx:225
+#: pkg/networkmanager/network-interface.jsx:144
+msgid "Network name"
+msgstr "네트워크 이름"
+
+#: pkg/networkmanager/anaconda/anaconda-wireless-dialog.tsx:228
+#: pkg/networkmanager/network-interface.jsx:148
+msgid "Security"
+msgstr "보안"
+
+#: pkg/networkmanager/anaconda/anaconda-wireless-dialog.tsx:249
+#: pkg/networkmanager/network-interface.jsx:165
+#: pkg/networkmanager/network-interface.jsx:886
+#: pkg/networkmanager/network-interface.jsx:887 pkg/shell/hosts_dialog.jsx:272
+msgid "Connect"
+msgstr "연결"
 
 #: pkg/networkmanager/bond.jsx:29 pkg/networkmanager/team.jsx:26
 msgid "Round robin"
@@ -2097,8 +2272,7 @@ msgstr "연결장치"
 msgid "MAC"
 msgstr "MAC"
 
-#: pkg/networkmanager/bond.jsx:164
-#: pkg/networkmanager/network-interface.jsx:1093
+#: pkg/networkmanager/bond.jsx:164 pkg/networkmanager/network-interface.jsx:988
 msgid "Mode"
 msgstr "방식"
 
@@ -2250,8 +2424,8 @@ msgstr "설정을 저장하는데 실패함"
 msgid "Add"
 msgstr "추가"
 
-#: pkg/networkmanager/dialogs-common.jsx:242
-#: pkg/networkmanager/network-interface.jsx:553
+#: pkg/networkmanager/dialogs-common.jsx:245
+#: pkg/networkmanager/network-interface.jsx:470
 #: pkg/storaged/btrfs/volume.jsx:178 pkg/storaged/crypto/encryption.jsx:220
 #: pkg/storaged/crypto/encryption.jsx:223
 #: pkg/storaged/filesystem/filesystem.jsx:134
@@ -2267,7 +2441,7 @@ msgstr "추가"
 msgid "edit"
 msgstr "편집"
 
-#: pkg/networkmanager/dialogs-common.jsx:304
+#: pkg/networkmanager/dialogs-common.jsx:307
 msgid ""
 "Creating this $0 will break the connection to the server, and will make the "
 "administration UI unavailable."
@@ -2275,7 +2449,7 @@ msgstr ""
 "이와 같은 $0 를 생성하기는 서버와의 연결이 끊어지고 관리 UI를 사용 할 수 없"
 "게 합니다."
 
-#: pkg/networkmanager/dialogs-common.jsx:305
+#: pkg/networkmanager/dialogs-common.jsx:308
 msgid "Create it"
 msgstr "만들기"
 
@@ -2310,7 +2484,7 @@ msgstr "서비스 $0 편집"
 
 #: pkg/networkmanager/firewall.jsx:105 pkg/networkmanager/firewall.jsx:151
 #: pkg/networkmanager/firewall.jsx:165 pkg/networkmanager/firewall.jsx:939
-#: pkg/networkmanager/network-interface.jsx:1256
+#: pkg/networkmanager/network-interface.jsx:1129
 #: pkg/sosreport/sosreport.jsx:372 pkg/sosreport/sosreport.jsx:463
 #: pkg/storaged/btrfs/subvolume.jsx:239 pkg/storaged/btrfs/subvolume.jsx:386
 #: pkg/storaged/btrfs/volume.jsx:67 pkg/storaged/legacy-vdo/legacy-vdo.jsx:108
@@ -2577,7 +2751,7 @@ msgstr "신규 영역 추가"
 
 #: pkg/networkmanager/firewall.jsx:1084 pkg/networkmanager/index.html:9
 #: pkg/networkmanager/manifest.json:0
-#: pkg/networkmanager/network-interface.jsx:1233
+#: pkg/networkmanager/network-interface.jsx:1106
 #: src/appstream/org.cockpit_project.cockpit_networkmanager.metainfo.xml.in:5
 msgid "Networking"
 msgstr "네트워킹"
@@ -2621,12 +2795,6 @@ msgstr "잘못된 DNS 주소: $0"
 #: pkg/networkmanager/interfaces.js:875 pkg/packagekit/kpatch.tsx:251
 msgid "Not available"
 msgstr "사용 불가"
-
-#: pkg/networkmanager/interfaces.js:877 pkg/networkmanager/interfaces.js:1626
-#: pkg/networkmanager/interfaces.js:1633
-#: pkg/networkmanager/network-interface.jsx:459
-msgid "Inactive"
-msgstr "비활성"
 
 #: pkg/networkmanager/interfaces.js:879
 msgid "Preparing"
@@ -2676,29 +2844,54 @@ msgstr "AP"
 msgid "Mesh"
 msgstr "매쉬"
 
-#: pkg/networkmanager/interfaces.js:1628
+#: pkg/networkmanager/interfaces.js:1630
 msgid "No carrier"
 msgstr "캐리어 없음"
 
-#: pkg/networkmanager/interfaces.js:1657
+#: pkg/networkmanager/interfaces.js:1702
 msgid "Part of $0"
 msgstr "$0 의 일부분"
 
-#: pkg/networkmanager/interfaces.js:1945
+#: pkg/networkmanager/interfaces.js:1999
 msgid ""
 "Changing the settings will break the connection to the server, and will make "
 "the administration UI unavailable."
 msgstr ""
 "설정을 변경하면 서버와의 연결이 끊어지고, 관리 UI를 사용 할 수 없게 됩니다."
 
-#: pkg/networkmanager/interfaces.js:1946
+#: pkg/networkmanager/interfaces.js:2000
 msgid "Change the settings"
 msgstr "설정 변경"
+
+#: pkg/networkmanager/interfaces.js:2198
+#: pkg/networkmanager/network-interface-members.jsx:64
+msgid ""
+"Switching on $0 will break the connection to the server, and will make the "
+"administration UI unavailable."
+msgstr "$0 을 켜면 서버와의 연결이 끊어지며 관리 UI를 사용 할 수 없게 됩니다."
+
+#: pkg/networkmanager/interfaces.js:2199
+#: pkg/networkmanager/network-interface-members.jsx:65
+msgid "Switch on $0"
+msgstr "$0 켜기"
+
+#: pkg/networkmanager/interfaces.js:2217
+#: pkg/networkmanager/network-interface-members.jsx:73
+msgid ""
+"Switching off $0 will break the connection to the server, and will make the "
+"administration UI unavailable."
+msgstr "$0 를 끄면 서버와의 연결이 끊어지며 관리 UI를 사용 할 수 없게 됩니다."
+
+#: pkg/networkmanager/interfaces.js:2218
+#: pkg/networkmanager/network-interface-members.jsx:54
+#: pkg/networkmanager/network-interface-members.jsx:74
+msgid "Switch off $0"
+msgstr "$0 끄기"
 
 #: pkg/networkmanager/ip-settings.jsx:28 pkg/networkmanager/ip-settings.jsx:296
 #: pkg/networkmanager/ip-settings.jsx:342
 #: pkg/networkmanager/ip-settings.jsx:388 pkg/networkmanager/mtu.jsx:65
-#: pkg/networkmanager/network-interface.jsx:582
+#: pkg/networkmanager/network-interface.jsx:499
 msgid "Automatic"
 msgstr "자동"
 
@@ -2773,10 +2966,6 @@ msgstr "항목 제거"
 #: pkg/networkmanager/ip-settings.jsx:420
 msgid "Gateway"
 msgstr "게이트웨이"
-
-#: pkg/networkmanager/ip-settings.jsx:289
-msgid "DNS"
-msgstr "DNS"
 
 #: pkg/networkmanager/ip-settings.jsx:297
 #: pkg/networkmanager/ip-settings.jsx:302
@@ -2909,31 +3098,6 @@ msgstr "이더넷 MTU"
 msgid "Set to"
 msgstr "설정"
 
-#: pkg/networkmanager/network-interface-members.jsx:54
-#: pkg/networkmanager/network-interface-members.jsx:74
-#: pkg/networkmanager/network-interface.jsx:365
-msgid "Switch off $0"
-msgstr "$0 끄기"
-
-#: pkg/networkmanager/network-interface-members.jsx:64
-#: pkg/networkmanager/network-interface.jsx:345
-msgid ""
-"Switching on $0 will break the connection to the server, and will make the "
-"administration UI unavailable."
-msgstr "$0 을 켜면 서버와의 연결이 끊어지며 관리 UI를 사용 할 수 없게 됩니다."
-
-#: pkg/networkmanager/network-interface-members.jsx:65
-#: pkg/networkmanager/network-interface.jsx:346
-msgid "Switch on $0"
-msgstr "$0 켜기"
-
-#: pkg/networkmanager/network-interface-members.jsx:73
-#: pkg/networkmanager/network-interface.jsx:364
-msgid ""
-"Switching off $0 will break the connection to the server, and will make the "
-"administration UI unavailable."
-msgstr "$0 를 끄면 서버와의 연결이 끊어지며 관리 UI를 사용 할 수 없게 됩니다."
-
 #: pkg/networkmanager/network-interface-members.jsx:96
 msgid ""
 "Removing $0 will break the connection to the server, and will make the "
@@ -2977,312 +3141,265 @@ msgstr "전송중"
 msgid "Receiving"
 msgstr "수신중"
 
-#: pkg/networkmanager/network-interface.jsx:93
-msgid "SSID can not be empty"
-msgstr "SSID는 비워두면 안됩니다"
-
-#: pkg/networkmanager/network-interface.jsx:99
-msgid "Password can not be empty"
-msgstr "비밀번호를 비워둘 수 없습니다"
-
-#: pkg/networkmanager/network-interface.jsx:160
-msgid "Failed to connect"
-msgstr "연결하는 데 실패함"
-
-#: pkg/networkmanager/network-interface.jsx:162
-msgid "Check your password."
-msgstr "자신의 비밀번호 점검."
-
-#: pkg/networkmanager/network-interface.jsx:173
-msgid "Connect to $0"
-msgstr "$0 에 연결"
-
-#: pkg/networkmanager/network-interface.jsx:173
-#: pkg/networkmanager/network-interface.jsx:1073
-msgid "Connect to hidden network"
-msgstr "숨긴 네트워크로 연결"
-
-#: pkg/networkmanager/network-interface.jsx:180
-msgid "Network name"
-msgstr "네트워크 이름"
-
-#: pkg/networkmanager/network-interface.jsx:184
-msgid "Security"
-msgstr "보안"
-
-#: pkg/networkmanager/network-interface.jsx:188
+#: pkg/networkmanager/network-interface.jsx:85
 msgid "WPA/WPA2 Personal"
 msgstr "WPA/WPA2 개인"
 
-#: pkg/networkmanager/network-interface.jsx:204
-#: pkg/networkmanager/network-interface.jsx:991
-#: pkg/networkmanager/network-interface.jsx:992 pkg/shell/hosts_dialog.jsx:272
-msgid "Connect"
-msgstr "연결"
+#: pkg/networkmanager/network-interface.jsx:137
+msgid "Connect to $0"
+msgstr "$0 에 연결"
 
-#: pkg/networkmanager/network-interface.jsx:318
+#: pkg/networkmanager/network-interface.jsx:137
+#: pkg/networkmanager/network-interface.jsx:968
+msgid "Connect to hidden network"
+msgstr "숨긴 네트워크로 연결"
+
+#: pkg/networkmanager/network-interface.jsx:279
 msgid ""
 "Deleting $0 will break the connection to the server, and will make the "
 "administration UI unavailable."
 msgstr ""
 "$0 을 삭제하기는 서버와의 연결이 끊어지고 관리 UI를 사용 할 수 없게 합니다."
 
-#: pkg/networkmanager/network-interface.jsx:319
+#: pkg/networkmanager/network-interface.jsx:280
 #: pkg/users/delete-account-dialog.js:39
 msgid "Delete $0"
 msgstr "$0 삭제"
 
-#: pkg/networkmanager/network-interface.jsx:376
-#: pkg/networkmanager/network-interface.jsx:390
-#: pkg/networkmanager/network-interface.jsx:632
+#: pkg/networkmanager/network-interface.jsx:294
+#: pkg/networkmanager/network-interface.jsx:308
+#: pkg/networkmanager/network-interface.jsx:549
 msgid "Bond"
 msgstr "본드"
 
-#: pkg/networkmanager/network-interface.jsx:378
-#: pkg/networkmanager/network-interface.jsx:392
-#: pkg/networkmanager/network-interface.jsx:657
+#: pkg/networkmanager/network-interface.jsx:296
+#: pkg/networkmanager/network-interface.jsx:310
+#: pkg/networkmanager/network-interface.jsx:574
 msgid "Team"
 msgstr "팀"
 
-#: pkg/networkmanager/network-interface.jsx:380
-#: pkg/networkmanager/network-interface.jsx:394
-#: pkg/networkmanager/network-interface.jsx:754
+#: pkg/networkmanager/network-interface.jsx:298
+#: pkg/networkmanager/network-interface.jsx:312
+#: pkg/networkmanager/network-interface.jsx:671
 msgid "VLAN"
 msgstr "VLAN"
 
-#: pkg/networkmanager/network-interface.jsx:382
-#: pkg/networkmanager/network-interface.jsx:396
-#: pkg/networkmanager/network-interface.jsx:714
+#: pkg/networkmanager/network-interface.jsx:300
+#: pkg/networkmanager/network-interface.jsx:314
+#: pkg/networkmanager/network-interface.jsx:631
 msgid "Bridge"
 msgstr "브릿지"
 
-#: pkg/networkmanager/network-interface.jsx:386
-#: pkg/networkmanager/network-interface.jsx:400
+#: pkg/networkmanager/network-interface.jsx:304
+#: pkg/networkmanager/network-interface.jsx:318
 msgid "Unknown \"$0\""
 msgstr "알 수 없는 \"$0\""
 
-#: pkg/networkmanager/network-interface.jsx:442
+#: pkg/networkmanager/network-interface.jsx:360
 msgid "Carrier"
 msgstr "캐리어"
 
-#: pkg/networkmanager/network-interface.jsx:444
+#: pkg/networkmanager/network-interface.jsx:362
 msgid "No"
 msgstr "아니오"
 
-#: pkg/networkmanager/network-interface.jsx:444
+#: pkg/networkmanager/network-interface.jsx:362
 msgid "Yes"
 msgstr "네"
 
-#: pkg/networkmanager/network-interface.jsx:468 pkg/packagekit/updates.jsx:1066
-#: pkg/systemd/service-details.jsx:727
-msgid "Status"
-msgstr "상태"
-
-#: pkg/networkmanager/network-interface.jsx:489
-msgid "Unknown configuration"
-msgstr "알 수 없는 설정"
-
-#: pkg/networkmanager/network-interface.jsx:498
+#: pkg/networkmanager/network-interface.jsx:416
 msgid "Additional address $val"
 msgstr "추가 주소 $val"
 
-#: pkg/networkmanager/network-interface.jsx:498
+#: pkg/networkmanager/network-interface.jsx:416
 msgid "Address $val"
 msgstr "주소 $val"
 
 # translation auto-copied from project virt-manager, version 0.10.0, document
 # virt-manager
-#: pkg/networkmanager/network-interface.jsx:503
+#: pkg/networkmanager/network-interface.jsx:421
 msgid "Gateway $gateway"
 msgstr "게이트웨이 $gateway"
 
-#: pkg/networkmanager/network-interface.jsx:507
+#: pkg/networkmanager/network-interface.jsx:425
 msgid "Additional DNS $val"
 msgstr "추가 DNS $val"
 
-#: pkg/networkmanager/network-interface.jsx:507
+#: pkg/networkmanager/network-interface.jsx:425
 msgid "DNS $val"
 msgstr "DNS $val"
 
-#: pkg/networkmanager/network-interface.jsx:510
+#: pkg/networkmanager/network-interface.jsx:428
 msgid "Additional DNS search domains $val"
 msgstr "추가 DNS 검색 도메인 $val"
 
-#: pkg/networkmanager/network-interface.jsx:510
+#: pkg/networkmanager/network-interface.jsx:428
 msgid "DNS search domains $val"
 msgstr "DNS 검색 도메인 $val"
 
-#: pkg/networkmanager/network-interface.jsx:520
+#: pkg/networkmanager/network-interface.jsx:438
 msgid "General"
 msgstr "일반"
 
-#: pkg/networkmanager/network-interface.jsx:528
+#: pkg/networkmanager/network-interface.jsx:445
 msgid "Connect automatically"
 msgstr "자동으로 연결"
 
-#: pkg/networkmanager/network-interface.jsx:585
+#: pkg/networkmanager/network-interface.jsx:502
 msgid "MTU"
 msgstr "MTU"
 
-#: pkg/networkmanager/network-interface.jsx:605 pkg/users/accounts-list.js:359
+#: pkg/networkmanager/network-interface.jsx:522 pkg/users/accounts-list.js:359
 msgid "Group"
 msgstr "그룹"
 
-#: pkg/networkmanager/network-interface.jsx:626
+#: pkg/networkmanager/network-interface.jsx:543
 msgid "ARP monitoring"
 msgstr "ARP 모니터링"
 
-#: pkg/networkmanager/network-interface.jsx:645
-#: pkg/networkmanager/network-interface.jsx:681
+#: pkg/networkmanager/network-interface.jsx:562
+#: pkg/networkmanager/network-interface.jsx:598
 msgid "Broken configuration"
 msgstr "손상된 설정"
 
-#: pkg/networkmanager/network-interface.jsx:687
+#: pkg/networkmanager/network-interface.jsx:604
 msgid "Team port"
 msgstr "팀 포트"
 
-#: pkg/networkmanager/network-interface.jsx:702
+#: pkg/networkmanager/network-interface.jsx:619
 msgid "Spanning tree protocol"
 msgstr "스패닝 트리 통신규약"
 
-#: pkg/networkmanager/network-interface.jsx:704
-#: pkg/networkmanager/network-interface.jsx:729
+#: pkg/networkmanager/network-interface.jsx:621
+#: pkg/networkmanager/network-interface.jsx:646
 msgid "Priority $priority"
 msgstr "우선순위 $priority"
 
-#: pkg/networkmanager/network-interface.jsx:706
+#: pkg/networkmanager/network-interface.jsx:623
 msgid "Forward delay $forward_delay"
 msgstr "포워드 딜레이 $forward_delay"
 
-#: pkg/networkmanager/network-interface.jsx:708
+#: pkg/networkmanager/network-interface.jsx:625
 msgid "Hello time $hello_time"
 msgstr "Hello 타임 $hello_time"
 
-#: pkg/networkmanager/network-interface.jsx:710
+#: pkg/networkmanager/network-interface.jsx:627
 msgid "Maximum message age $max_age"
 msgstr "최대 메세지 수명 $max_age"
 
-#: pkg/networkmanager/network-interface.jsx:731
+#: pkg/networkmanager/network-interface.jsx:648
 msgid "Path cost $path_cost"
 msgstr "경로 비용 $path_cost"
 
-#: pkg/networkmanager/network-interface.jsx:733
+#: pkg/networkmanager/network-interface.jsx:650
 msgid "Hairpin mode"
 msgstr "Hairpin 모드"
 
-#: pkg/networkmanager/network-interface.jsx:736
+#: pkg/networkmanager/network-interface.jsx:653
 msgid "Bridge port"
 msgstr "브릿지 포트"
 
-#: pkg/networkmanager/network-interface.jsx:750
+#: pkg/networkmanager/network-interface.jsx:667
 msgid "Parent $parent"
 msgstr "부모 $parent"
 
-#: pkg/networkmanager/network-interface.jsx:751
+#: pkg/networkmanager/network-interface.jsx:668
 msgid "ID $id"
 msgstr "ID $id"
 
-#: pkg/networkmanager/network-interface.jsx:767
+#: pkg/networkmanager/network-interface.jsx:684
 msgid "WireGuard"
 msgstr "와이어가드"
 
-#: pkg/networkmanager/network-interface.jsx:773
-msgid "IPv4"
-msgstr "IPv4"
-
-#: pkg/networkmanager/network-interface.jsx:774
-msgid "IPv6"
-msgstr "IPv6"
-
-#: pkg/networkmanager/network-interface.jsx:854
+#: pkg/networkmanager/network-interface.jsx:749
 msgid ""
 "Network password is not stored. Please forget and reconnect to this network."
 msgstr ""
 "네트워크 비밀번호가 저장되지 않았습니다. 이 네트워크 연결을 해제하고 다시 연"
 "결해주세요."
 
-#: pkg/networkmanager/network-interface.jsx:857
+#: pkg/networkmanager/network-interface.jsx:752
 msgid "Failed to connect to $0"
 msgstr "$0 로 연결하는 데 실패함"
 
-#: pkg/networkmanager/network-interface.jsx:934
+#: pkg/networkmanager/network-interface.jsx:829
 msgid "secured"
 msgstr "안전함"
 
-#: pkg/networkmanager/network-interface.jsx:935
+#: pkg/networkmanager/network-interface.jsx:830
 msgid "open"
 msgstr "개방"
 
-#: pkg/networkmanager/network-interface.jsx:948
+#: pkg/networkmanager/network-interface.jsx:843
 msgid "Last connected: $0"
 msgstr "최근 연결됨: $0"
 
-#: pkg/networkmanager/network-interface.jsx:957
+#: pkg/networkmanager/network-interface.jsx:852
 msgid "Signal strength"
 msgstr "신호 강도"
 
-#: pkg/networkmanager/network-interface.jsx:966
+#: pkg/networkmanager/network-interface.jsx:861
 msgid "Not permitted to disconnect network"
 msgstr "네트워크 해제를 허용하지 않습니다"
 
-#: pkg/networkmanager/network-interface.jsx:976
-#: pkg/networkmanager/network-interface.jsx:977
+#: pkg/networkmanager/network-interface.jsx:871
+#: pkg/networkmanager/network-interface.jsx:872
 #: pkg/storaged/iscsi/session.jsx:41
 msgid "Disconnect"
 msgstr "연결 끊김"
 
-#: pkg/networkmanager/network-interface.jsx:985
+#: pkg/networkmanager/network-interface.jsx:880
 msgid "Not permitted to connect to network"
 msgstr "네트워크 연결을 허용하지 않습니다"
 
-#: pkg/networkmanager/network-interface.jsx:1018
-#: pkg/networkmanager/network-interface.jsx:1021
+#: pkg/networkmanager/network-interface.jsx:913
+#: pkg/networkmanager/network-interface.jsx:916
 msgid "Forget"
 msgstr "무시"
 
-#: pkg/networkmanager/network-interface.jsx:1040
+#: pkg/networkmanager/network-interface.jsx:935
 msgid "$0 hidden network"
 msgid_plural "$0 hidden networks"
 msgstr[0] "$0 숨긴 네트워크"
 
-#: pkg/networkmanager/network-interface.jsx:1062
+#: pkg/networkmanager/network-interface.jsx:957
 msgid "Filter"
 msgstr "필터"
 
-#: pkg/networkmanager/network-interface.jsx:1081
+#: pkg/networkmanager/network-interface.jsx:976
 msgid "Refresh"
 msgstr "새로고침"
 
-#: pkg/networkmanager/network-interface.jsx:1087
-#: pkg/networkmanager/network-interface.jsx:1089
+#: pkg/networkmanager/network-interface.jsx:982
+#: pkg/networkmanager/network-interface.jsx:984
 msgid "Available networks"
 msgstr "가용 네트워크"
 
-#: pkg/networkmanager/network-interface.jsx:1094
+#: pkg/networkmanager/network-interface.jsx:989
 msgid "Signal"
 msgstr "신호"
 
-#: pkg/networkmanager/network-interface.jsx:1095
+#: pkg/networkmanager/network-interface.jsx:990
 msgid "Rate"
 msgstr "비율"
 
-#: pkg/networkmanager/network-interface.jsx:1096
+#: pkg/networkmanager/network-interface.jsx:991
 msgid "Primary action"
 msgstr "주요 동작"
 
-#: pkg/networkmanager/network-interface.jsx:1097
+#: pkg/networkmanager/network-interface.jsx:992
 msgid "Secondary actions"
 msgstr "보조 동작"
 
-#: pkg/networkmanager/network-interface.jsx:1206
+#: pkg/networkmanager/network-interface.jsx:1077
 msgid "Not permitted to configure network devices"
 msgstr "네트워크 장치 구성을 허용하지 않습니다"
 
-#: pkg/networkmanager/network-interface.jsx:1211
+#: pkg/networkmanager/network-interface.jsx:1084
 msgid "Enable or disable the device"
 msgstr "장치 활성화 또는 비활성화"
 
-#: pkg/networkmanager/network-interface.jsx:1277
+#: pkg/networkmanager/network-interface.jsx:1150
 msgid "This device cannot be managed here."
 msgstr "이 장치는 여기서 관리 할 수 없습니다."
 
@@ -3315,11 +3432,6 @@ msgstr[0] "$0 활성 영역"
 #: pkg/networkmanager/network-main.jsx:192
 msgid "Managed interfaces"
 msgstr "관리 연결장치"
-
-#: pkg/networkmanager/network-main.jsx:196
-#: pkg/networkmanager/network-main.jsx:212
-msgid "IP address"
-msgstr "IP 주소"
 
 # translation auto-copied from project libreport, version master, document
 # libreport
@@ -3370,11 +3482,11 @@ msgstr "네트워크 장치 및 그래프에는 NetworkManager가 필요합니�
 msgid "Enable service"
 msgstr "서비스 활성화"
 
-#: pkg/networkmanager/networkmanager.jsx:160
+#: pkg/networkmanager/networkmanager.jsx:159
 msgid "Network interface '$0' not found"
 msgstr "네트워크 연결장치 '$0'를 찾을 수 없습니다"
 
-#: pkg/networkmanager/networkmanager.jsx:161
+#: pkg/networkmanager/networkmanager.jsx:160
 msgid "Return to overview page"
 msgstr "개요 부분으로 돌아가기"
 
@@ -3442,19 +3554,19 @@ msgstr "끈적"
 msgid "LACP key"
 msgstr "LACP 키"
 
-#: pkg/networkmanager/utils.ts:47
+#: pkg/networkmanager/utils.ts:116
 msgid "Invalid prefix $0"
 msgstr "잘못된 접두어 $0"
 
-#: pkg/networkmanager/utils.ts:61
+#: pkg/networkmanager/utils.ts:130
 msgid "Invalid metric $0"
 msgstr "잘못된 메트릭 $0"
 
-#: pkg/networkmanager/utils.ts:138 pkg/networkmanager/utils.ts:243
+#: pkg/networkmanager/utils.ts:207 pkg/networkmanager/utils.ts:312
 msgid "Invalid address $0"
 msgstr "잘못된 주소 $0"
 
-#: pkg/networkmanager/utils.ts:191
+#: pkg/networkmanager/utils.ts:260
 msgid "Invalid prefix or netmask $0"
 msgstr "잘못된 접두어 또는 넷마스크 $0"
 
@@ -4691,7 +4803,7 @@ msgstr "자동 로그인"
 msgid "System"
 msgstr "시스템"
 
-#: pkg/shell/nav.tsx:178 pkg/systemd/logs.jsx:366
+#: pkg/shell/nav.tsx:178 pkg/systemd/logs.jsx:367
 msgid "Search"
 msgstr "검색"
 
@@ -4805,11 +4917,11 @@ msgstr "유형"
 msgid "Default"
 msgstr "기본"
 
-#: pkg/shell/topnav.tsx:182 pkg/systemd/terminal.jsx:254
+#: pkg/shell/topnav.tsx:182 pkg/systemd/terminal.jsx:255
 msgid "Light"
 msgstr "밝게"
 
-#: pkg/shell/topnav.tsx:185 pkg/systemd/terminal.jsx:253
+#: pkg/shell/topnav.tsx:185 pkg/systemd/terminal.jsx:254
 msgid "Dark"
 msgstr "어둡게"
 
@@ -8643,15 +8755,15 @@ msgstr ""
 "합니다. 이들은 형식 FIELD=VALUE 에서 공백으로 분리된 값이며, 해당 값은 가능"
 "한 값의 쉼표로 구분된 목록일 수 있습니다."
 
-#: pkg/systemd/logs.jsx:365 pkg/systemd/terminal.jsx:263
+#: pkg/systemd/logs.jsx:366 pkg/systemd/terminal.jsx:264
 msgid "Reset"
 msgstr "초기화"
 
-#: pkg/systemd/logs.jsx:372
+#: pkg/systemd/logs.jsx:373
 msgid "journalctl manpage"
 msgstr "journalctl man 부분"
 
-#: pkg/systemd/logs.jsx:374
+#: pkg/systemd/logs.jsx:375
 msgid "Successfully copied to clipboard"
 msgstr "성공적으로 클립보드로 복사됨"
 
@@ -9753,27 +9865,27 @@ msgstr "1 씩 증가"
 msgid "Appearance"
 msgstr "표시 형식"
 
-#: pkg/systemd/terminal.jsx:252
+#: pkg/systemd/terminal.jsx:253
 msgid "Black"
 msgstr "블랙"
 
-#: pkg/systemd/terminal.jsx:255
+#: pkg/systemd/terminal.jsx:256
 msgid "White"
 msgstr "흰색"
 
-#: pkg/systemd/terminal.jsx:272
+#: pkg/systemd/terminal.jsx:273
 msgid "Unable to open directory"
 msgstr "디렉토리를 열 수 없음"
 
-#: pkg/systemd/terminal.jsx:280
+#: pkg/systemd/terminal.jsx:281
 msgid "Running process prevents directory change"
 msgstr "동작 중인 프로세서는 디렉토리 변경을 방지합니다"
 
-#: pkg/systemd/terminal.jsx:286
+#: pkg/systemd/terminal.jsx:287
 msgid "Change directory"
 msgstr "디렉토리 변경"
 
-#: pkg/systemd/terminal.jsx:290
+#: pkg/systemd/terminal.jsx:291
 msgid ""
 "Changing the directory will forcefully stop the currently running process. "
 "The process can also be stopped manually in the terminal before continuing."
@@ -9781,11 +9893,11 @@ msgstr ""
 "디렉토리 변경하기는 현재 동작 중인 프로세서를 강제로 멈추게 합니다. 프로세서"
 "는 계속하기 전에 터미널에서 수작업으로 멈출 수도 있습니다."
 
-#: pkg/systemd/terminal.jsx:298
+#: pkg/systemd/terminal.jsx:299
 msgid "Terminal not available"
 msgstr "터미널을 사용 할 수 없음"
 
-#: pkg/systemd/terminal.jsx:298
+#: pkg/systemd/terminal.jsx:299
 msgid "This browser does not support WebGL2."
 msgstr "이 웹 검색기는 WebGL2를 지원하지 않습니다."
 
@@ -11577,9 +11689,6 @@ msgstr ""
 #~ "이 팀을 생성하면 서버와의 연결이 끊어지고, 관리 UI를 사용 할 수 없게 됩니"
 #~ "다."
 
-#~ msgid "IP settings"
-#~ msgstr "IP 설정"
-
 #~ msgid ""
 #~ "Switching off <b>$0</b>  will break the connection to the server, and "
 #~ "will make the administration UI unavailable."
@@ -12007,9 +12116,6 @@ msgstr ""
 #~ msgid "Hypervisor details"
 #~ msgstr "하이퍼 바이저 세부 사항"
 
-#~ msgid "IP configuration"
-#~ msgstr "IP 구성"
-
 #~ msgid "IPv4 and IPv6"
 #~ msgstr "IPv4 및 IPv6"
 
@@ -12204,9 +12310,6 @@ msgstr ""
 #~ msgid "No VM is running or defined on this host"
 #~ msgstr "이 호스트에서 실행 중이거나 정의된 가상 머신이 없습니다"
 
-#~ msgid "No connection available"
-#~ msgstr "사용 가능한 연결 없음"
-
 #~ msgid "No disks defined for this VM"
 #~ msgstr "이 가상 머신에 지정된 디스크가 없습니다"
 
@@ -12377,9 +12480,6 @@ msgstr ""
 
 #~ msgid "Route to $0"
 #~ msgstr "$0로 라우팅"
-
-#~ msgid "Run unattended installation"
-#~ msgstr "무인 설치 실행"
 
 #~ msgid "SPICE TLS port"
 #~ msgstr "SPICE TLS 포트"
@@ -12821,9 +12921,6 @@ msgstr ""
 
 #~ msgid "Restart now"
 #~ msgstr "지금 다시 시작"
-
-#~ msgid "Configure"
-#~ msgstr "설정"
 
 #~ msgid "Network boot is available only when using system connection"
 #~ msgstr "네트워크 부팅은 시스템 연결을 사용할 때만 사용할 수 있습니다"

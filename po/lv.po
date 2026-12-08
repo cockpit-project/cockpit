@@ -7,8 +7,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-29 02:47+0000\n"
-"PO-Revision-Date: 2026-11-26 18:18+0000\n"
+"POT-Creation-Date: 2026-12-07 02:47+0000\n"
+"PO-Revision-Date: 2026-12-03 15:52+0000\n"
 "Last-Translator: Rihards Prieditis <rprieditis@gmail.com>\n"
 "Language-Team: Latvian <https://translate.fedoraproject.org/projects/cockpit/"
 "cockpit/lv/>\n"
@@ -18,7 +18,7 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=3; plural=(n % 10 == 0 || n % 100 >= 11 && n % 100 <= "
 "19) ? 0 : ((n % 10 == 1 && n % 100 != 11) ? 1 : 2);\n"
-"X-Generator: Weblate 2026.11.2\n"
+"X-Generator: Weblate 2026.12\n"
 
 #: pkg/apps/application-list.jsx:130
 msgid "icon of $0"
@@ -132,9 +132,11 @@ msgstr "Gaida, līdz citas programmas beigs izmantot pakotņu pārvaldnieku..."
 #: pkg/kdump/kdump-view.jsx:358 pkg/lib/cockpit-components-dialog.jsx:114
 #: pkg/lib/cockpit-components-shutdown.jsx:223
 #: pkg/lib/cockpit-connect-ssh.tsx:175 pkg/lib/cockpit-connect-ssh.tsx:488
-#: pkg/lib/cockpit/dialog.tsx:1612 pkg/lib/superuser-dialogs.tsx:213
+#: pkg/lib/cockpit/dialog.tsx:1624 pkg/lib/superuser-dialogs.tsx:213
 #: pkg/lib/superuser-dialogs.tsx:250 pkg/lib/superuser-dialogs.tsx:306
-#: pkg/metrics/metrics.jsx:1490 pkg/networkmanager/dialogs-common.jsx:146
+#: pkg/metrics/metrics.jsx:1490
+#: pkg/networkmanager/anaconda/anaconda-wireless-dialog.tsx:252
+#: pkg/networkmanager/dialogs-common.jsx:146
 #: pkg/networkmanager/firewall.jsx:728 pkg/networkmanager/firewall.jsx:918
 #: pkg/networkmanager/firewall.jsx:942 pkg/packagekit/autoupdates.jsx:441
 #: pkg/packagekit/kpatch.tsx:331 pkg/packagekit/restartservices-dialog.tsx:125
@@ -151,7 +153,7 @@ msgstr "Gaida, līdz citas programmas beigs izmantot pakotņu pārvaldnieku..."
 #: pkg/systemd/overview-cards/realmd.jsx:441
 #: pkg/systemd/overview-cards/tuned-dialog.jsx:311
 #: pkg/systemd/service-details.jsx:82 pkg/systemd/service-details.jsx:804
-#: pkg/systemd/terminal.jsx:287 pkg/systemd/timer-dialog.jsx:376
+#: pkg/systemd/terminal.jsx:288 pkg/systemd/timer-dialog.jsx:376
 msgid "Cancel"
 msgstr "Atcelt"
 
@@ -184,7 +186,7 @@ msgstr "Kodola izmete"
 
 #: pkg/kdump/kdump-client.js:107
 msgid "Directory $0 isn't writable or doesn't exist."
-msgstr "Direktorija $0 nav rakstāma vai neeksistē."
+msgstr "Mape $0 nav rakstāma vai neeksistē."
 
 #: pkg/kdump/kdump-client.js:111
 msgid "nfs server is empty"
@@ -229,7 +231,7 @@ msgstr "Atrašanās vieta"
 
 #: pkg/kdump/kdump-view.jsx:222
 msgid "Local filesystem"
-msgstr "Lokāla failu sistēma"
+msgstr "Lokāla datņu sistēma"
 
 #: pkg/kdump/kdump-view.jsx:224
 msgid "Remote over SSH"
@@ -242,7 +244,7 @@ msgstr "Attāli caur NFS"
 #: pkg/kdump/kdump-view.jsx:231 pkg/kdump/kdump-view.jsx:253
 #: pkg/kdump/kdump-view.jsx:280
 msgid "Directory"
-msgstr "Direktorija"
+msgstr "Mape"
 
 #: pkg/kdump/kdump-view.jsx:242 pkg/kdump/kdump-view.jsx:266
 #: pkg/networkmanager/ip-settings.jsx:312 pkg/static/login.html:173
@@ -307,7 +309,7 @@ msgstr ""
 "Ja kdump ir pareizi konfigurēts, avārijas rezultāti tiks nokopēti caur $0 uz "
 "$1 kā $2."
 
-#: pkg/kdump/kdump-view.jsx:466 pkg/metrics/metrics.jsx:1969
+#: pkg/kdump/kdump-view.jsx:466 pkg/metrics/metrics.jsx:1970
 #: pkg/storaged/storaged.jsx:52 pkg/systemd/logDetails.jsx:105
 #: pkg/systemd/logsJournal.jsx:259 pkg/systemd/service.jsx:118
 #: pkg/systemd/services.jsx:676 pkg/users/account-details.js:206
@@ -338,7 +340,7 @@ msgstr "Neapstrādāti uz ierīci"
 
 #: pkg/kdump/kdump-view.jsx:491
 msgid "On a mounted device"
-msgstr "Montētā ierīcē"
+msgstr "Piemontētā ierīcē"
 
 #: pkg/kdump/kdump-view.jsx:493
 msgid "Remote over FTP"
@@ -356,9 +358,10 @@ msgstr "Attāli caur CIFS/SMB"
 msgid "No configuration found"
 msgstr "Konfigurācija nav atrasta"
 
-#: pkg/kdump/kdump-view.jsx:504 pkg/networkmanager/firewall.jsx:103
-#: pkg/packagekit/autoupdates.jsx:519 pkg/packagekit/kpatch.tsx:242
-#: pkg/shell/hosts.tsx:247 pkg/shell/nav.tsx:413
+#: pkg/kdump/kdump-view.jsx:504
+#: pkg/networkmanager/anaconda/anaconda-network-interface.tsx:137
+#: pkg/networkmanager/firewall.jsx:103 pkg/packagekit/autoupdates.jsx:519
+#: pkg/packagekit/kpatch.tsx:242 pkg/shell/hosts.tsx:247 pkg/shell/nav.tsx:413
 #: pkg/storaged/crypto/keyslots.jsx:733 pkg/storaged/nfs/nfs.jsx:298
 #: pkg/systemd/service-details.jsx:148
 msgid "Edit"
@@ -369,7 +372,7 @@ msgid "Reading..."
 msgstr "Nolasa..."
 
 #: pkg/kdump/kdump-view.jsx:516 pkg/networkmanager/firewall.jsx:867
-#: pkg/networkmanager/network-interface.jsx:187
+#: pkg/networkmanager/network-interface.jsx:84
 #: pkg/systemd/overview-cards/tuned-dialog.jsx:213
 msgid "None"
 msgstr "Nav"
@@ -425,7 +428,7 @@ msgid ""
 "kernel argument editor."
 msgstr ""
 "Rezervējiet atmiņu sāknēšanas laikā, iestatot kodola komandrindā opciju "
-"'$0'. Piemēram, pievienojiet '$1' $2 failā $3 vai izmantojiet distributīva "
+"'$0'. Piemēram, pievienojiet '$1' $2 datnē $3 vai izmantojiet distributīva "
 "kodola argumentu redaktoru."
 
 #: pkg/kdump/kdump-view.jsx:591
@@ -490,13 +493,13 @@ msgstr "Uzzināt vairāk"
 
 #: pkg/lib/cockpit-components-file-autocomplete.tsx:168
 msgid "Path to file"
-msgstr "Ceļš uz failu"
+msgstr "Ceļš uz datni"
 
 #: pkg/lib/cockpit-components-file-autocomplete.tsx:178
 #: pkg/lib/cockpit-components-file-autocomplete.tsx:179
 #: pkg/lib/credentials.ts:174
 msgid "No such file or directory"
-msgstr "Nav tāda faila vai direktorijas"
+msgstr "Nav tādas datnes vai mapes"
 
 #: pkg/lib/cockpit-components-file-autocomplete.tsx:198
 msgid "Create $0"
@@ -597,7 +600,7 @@ msgid "View all logs"
 msgstr "Skatīt visus žurnālus"
 
 #: pkg/lib/cockpit-components-modifications.tsx:65
-#: pkg/storaged/crypto/tang.jsx:131 pkg/systemd/logs.jsx:376
+#: pkg/storaged/crypto/tang.jsx:131 pkg/systemd/logs.jsx:377
 msgid "Copy to clipboard"
 msgstr "Kopēt starpliktuvē"
 
@@ -611,7 +614,7 @@ msgstr "Ansible"
 
 #: pkg/lib/cockpit-components-modifications.tsx:85
 msgid "Create new task file with this content."
-msgstr "Izveidot jaunu uzdevumu failu ar šo saturu."
+msgstr "Izveidot jaunu uzdevumu datni ar šo saturu."
 
 #: pkg/lib/cockpit-components-modifications.tsx:89
 msgid "Ansible roles documentation"
@@ -667,11 +670,11 @@ msgstr "Pieņemama parole"
 msgid "Weak password"
 msgstr "Vāja parole"
 
-#: pkg/lib/cockpit-components-password.tsx:135 pkg/lib/cockpit/dialog.tsx:1777
+#: pkg/lib/cockpit-components-password.tsx:135 pkg/lib/cockpit/dialog.tsx:1789
 msgid "Hide password"
 msgstr "Slēpt paroli"
 
-#: pkg/lib/cockpit-components-password.tsx:135 pkg/lib/cockpit/dialog.tsx:1777
+#: pkg/lib/cockpit-components-password.tsx:135 pkg/lib/cockpit/dialog.tsx:1789
 msgid "Show password"
 msgstr "Rādīt paroli"
 
@@ -922,7 +925,7 @@ msgid ""
 "The resulting fingerprint is fine to share via public methods, including "
 "email."
 msgstr ""
-"Iegūto pirkstu nospiedumu drīkst kopīgot publiskos veidos, arī pa e-pastu."
+"Iegūto pirkstu nospiedumu drīkst koplietot publiskos veidos, arī pa e-pastu."
 
 #: pkg/lib/cockpit-connect-ssh.tsx:126 pkg/shell/hosts_dialog.jsx:669
 msgid ""
@@ -939,7 +942,7 @@ msgid ""
 "email. If you are asking someone else to do the verification for you, they "
 "can send the results using any method."
 msgstr ""
-"Iegūto pirkstu nospiedumu drīkst kopīgot publiskos veidos, arī pa e-pastu. "
+"Iegūto pirkstu nospiedumu drīkst koplietot publiskos veidos, arī pa e-pastu. "
 "Ja lūdzat kādam citam veikt pārbaudi jūsu vietā, rezultātus var nosūtīt "
 "jebkādā veidā."
 
@@ -1027,7 +1030,7 @@ msgid ""
 "$3 file of $4 on $5."
 msgstr ""
 "Tiks izveidota jauna SSH atslēga $0 lietotājam $1 datorā $2, un tā tiks "
-"pievienota lietotāja $4 failam $3 datorā $5."
+"pievienota lietotāja $4 datnei $3 datorā $5."
 
 #: pkg/lib/cockpit-connect-ssh.tsx:404 pkg/lib/cockpit-connect-ssh.tsx:449
 #: pkg/shell/hosts_dialog.jsx:987 pkg/shell/hosts_dialog.jsx:1052
@@ -1045,7 +1048,7 @@ msgstr "Autorizēt SSH atslēgu"
 #: pkg/lib/cockpit-connect-ssh.tsx:416 pkg/shell/hosts_dialog.jsx:1019
 msgid "The SSH key $0 of $1 on $2 will be added to the $3 file of $4 on $5."
 msgstr ""
-"Lietotāja $1 SSH atslēga $0 datorā $2 tiks pievienota lietotāja $4 failam $3 "
+"Lietotāja $1 SSH atslēga $0 datorā $2 tiks pievienota lietotāja $4 datnei $3 "
 "datorā $5."
 
 #: pkg/lib/cockpit-connect-ssh.tsx:426 pkg/shell/hosts_dialog.jsx:1031
@@ -1055,7 +1058,8 @@ msgstr "Autentifikācija"
 
 #: pkg/lib/cockpit-connect-ssh.tsx:432 pkg/lib/cockpit-connect-ssh.tsx:442
 #: pkg/lib/superuser-dialogs.tsx:176
-#: pkg/networkmanager/network-interface.jsx:195 pkg/shell/credentials.tsx:113
+#: pkg/networkmanager/anaconda/anaconda-wireless-dialog.tsx:236
+#: pkg/networkmanager/network-interface.jsx:156 pkg/shell/credentials.tsx:113
 #: pkg/shell/credentials.tsx:172 pkg/shell/credentials.tsx:296
 #: pkg/shell/hosts_dialog.jsx:1036 pkg/shell/hosts_dialog.jsx:1045
 #: pkg/static/login.html:113 pkg/storaged/iscsi/create-dialog.jsx:20
@@ -1156,14 +1160,20 @@ msgstr "Cockpit nevarēja sazināties ar norādīto resursdatoru."
 msgid "Too much data"
 msgstr "Pārāk daudz datu"
 
-#: pkg/lib/cockpit/dialog.tsx:1500
+#: pkg/lib/cockpit/dialog.tsx:1512
 msgid "Error during initialization"
 msgstr "Kļūda inicializācijas laikā"
 
-#: pkg/lib/cockpit/dialog.tsx:1524 pkg/lib/cockpit/dialog.tsx:1527
+#: pkg/lib/cockpit/dialog.tsx:1536 pkg/lib/cockpit/dialog.tsx:1539
 #: pkg/networkmanager/interfaces.js:895 pkg/storaged/mdraid/mdraid-disk.jsx:57
 msgid "Failed"
 msgstr "Neizdevās"
+
+#: pkg/lib/cockpit/dialog.tsx:2008
+#, fuzzy
+#| msgid "No description available"
+msgid "No options available"
+msgstr "Apraksts nav pieejams"
 
 #: pkg/lib/cockpit/react/FileChooser.tsx:178
 msgid "Home"
@@ -1179,11 +1189,11 @@ msgstr "Atļauja liegta"
 
 #: pkg/lib/cockpit/react/FileChooser.tsx:243
 msgid "Not a directory"
-msgstr "Nav direktorija"
+msgstr "Nav mape"
 
 #: pkg/lib/cockpit/react/FileChooser.tsx:390
 msgid "All files"
-msgstr "Visi faili"
+msgstr "Visas datnes"
 
 #: pkg/lib/cockpit/react/FileChooser.tsx:393
 msgid "Recent"
@@ -1191,52 +1201,52 @@ msgstr "Nesenie"
 
 #: pkg/lib/cockpit/react/FileChooser.tsx:394
 msgid "No recent directories"
-msgstr "Nav nesenu direktoriju"
+msgstr "Nav nesenu mapju"
 
 #: pkg/lib/cockpit/react/FileChooser.tsx:394
 msgid "No recent files"
-msgstr "Nav nesenu failu"
+msgstr "Nav nesenu datņu"
 
 #: pkg/lib/cockpit/react/FileChooser.tsx:532
 #: pkg/lib/cockpit/react/FileChooser.tsx:662
 #: pkg/lib/cockpit/react/FileChooser.tsx:728
 #: pkg/storaged/filesystem/filesystem.jsx:77
 msgid "Filesystem"
-msgstr "Failu sistēma"
+msgstr "Datņu sistēma"
 
 #: pkg/lib/cockpit/react/FileChooser.tsx:540
 #: pkg/lib/cockpit/react/FileChooser.tsx:969
 msgid "File path"
-msgstr "Faila ceļš"
+msgstr "Datnes ceļš"
 
 #: pkg/lib/cockpit/react/FileChooser.tsx:549
 msgid "File filters"
-msgstr "Failu filtri"
+msgstr "Datņu filtri"
 
 #: pkg/lib/cockpit/react/FileChooser.tsx:570
 msgid "Filter by name"
 msgstr "Filtrēt pēc nosaukuma"
 
-#: pkg/lib/cockpit/react/FileChooser.tsx:571 pkg/systemd/logs.jsx:362
+#: pkg/lib/cockpit/react/FileChooser.tsx:571 pkg/systemd/logs.jsx:363
 msgid "Type to filter"
 msgstr "Rakstiet, lai filtrētu"
 
 #: pkg/lib/cockpit/react/FileChooser.tsx:626
 msgid "File chooser actions"
-msgstr "Failu izvēles darbības"
+msgstr "Datņu izvēles darbības"
 
 #: pkg/lib/cockpit/react/FileChooser.tsx:641
 msgid "Open in file browser"
-msgstr "Atvērt failu pārlūkā"
+msgstr "Atvērt datņu pārlūkā"
 
 #: pkg/lib/cockpit/react/FileChooser.tsx:657
 msgid "Hide hidden files"
-msgstr "Slēpt slēptos failus"
+msgstr "Slēpt slēptās datnes"
 
 #: pkg/lib/cockpit/react/FileChooser.tsx:657
 #: pkg/lib/cockpit/react/FileChooser.tsx:761
 msgid "Show hidden files"
-msgstr "Rādīt slēptos failus"
+msgstr "Rādīt slēptās datnes"
 
 #: pkg/lib/cockpit/react/FileChooser.tsx:724
 msgid "Places"
@@ -1248,15 +1258,15 @@ msgstr "Notīrīt filtrus"
 
 #: pkg/lib/cockpit/react/FileChooser.tsx:786
 msgid "Directory is empty"
-msgstr "Direktorija ir tukša"
+msgstr "Mape ir tukša"
 
 #: pkg/lib/cockpit/react/FileChooser.tsx:788
 msgid "Directory has no sub-directories"
-msgstr "Direktorijai nav apakšdirektoriju"
+msgstr "Mapei nav apakšmapju"
 
 #: pkg/lib/cockpit/react/FileChooser.tsx:794
 msgid "This directory contains only hidden files"
-msgstr "Šajā direktorijā ir tikai slēpti faili"
+msgstr "Šajā mapē ir tikai slēptas datnes"
 
 #: pkg/lib/cockpit/react/FileChooser.tsx:800
 #: pkg/lib/cockpit/react/FileChooser.tsx:804 pkg/systemd/services-list.jsx:45
@@ -1266,7 +1276,7 @@ msgstr "Nav atbilstošu rezultātu"
 
 #: pkg/lib/cockpit/react/FileChooser.tsx:828
 msgid "File"
-msgstr "Fails"
+msgstr "Datne"
 
 #: pkg/lib/cockpit/react/FileChooser.tsx:828
 msgid "Folder"
@@ -1274,7 +1284,7 @@ msgstr "Mape"
 
 #: pkg/lib/cockpit/react/FileChooser.tsx:862
 msgid "Files"
-msgstr "Faili"
+msgstr "Datnes"
 
 #: pkg/lib/cockpit/react/FileChooser.tsx:906 pkg/shell/shell-modals.tsx:171
 msgid "Select"
@@ -1282,7 +1292,7 @@ msgstr "Atlasīt"
 
 #: pkg/lib/cockpit/react/FileChooser.tsx:928
 msgid "Choose file"
-msgstr "Izvēlēties failu"
+msgstr "Izvēlēties datni"
 
 #: pkg/lib/credentials.ts:194 pkg/users/password-dialogs.js:41
 msgid "Old password not accepted"
@@ -1311,7 +1321,7 @@ msgstr "Vaicāšanai caur ssh-add iestājās noildze"
 
 #: pkg/lib/credentials.ts:267
 msgid "Invalid file permissions"
-msgstr "Nederīgas faila atļaujas"
+msgstr "Nederīgas datnes atļaujas"
 
 #: pkg/lib/credentials.ts:271
 msgid "Password not accepted"
@@ -1333,9 +1343,9 @@ msgstr "Cits"
 #: pkg/lib/machine-info.js:223 pkg/lib/machine-info.js:225
 #: pkg/lib/machine-info.js:232 pkg/lib/machine-info.js:234
 #: pkg/lib/machine-info.js:238 pkg/networkmanager/interfaces.js:538
-#: pkg/networkmanager/interfaces.js:911 pkg/networkmanager/interfaces.js:1163
-#: pkg/networkmanager/network-interface.jsx:402
-#: pkg/networkmanager/network-interface.jsx:404 pkg/storaged/swap/swap.jsx:102
+#: pkg/networkmanager/interfaces.js:911 pkg/networkmanager/interfaces.js:1165
+#: pkg/networkmanager/network-interface.jsx:320
+#: pkg/networkmanager/network-interface.jsx:322 pkg/storaged/swap/swap.jsx:102
 #: pkg/systemd/hw-detect.js:71 pkg/systemd/hw-detect.js:80
 #: pkg/systemd/hw-detect.js:87 pkg/systemd/hw-detect.js:90
 #: pkg/systemd/hw-detect.js:97 pkg/systemd/hw-detect.js:98
@@ -1641,7 +1651,7 @@ msgstr "pirms mazāk nekā minūtes"
 msgid "in less than a minute"
 msgstr "pēc mazāk nekā minūtes"
 
-#: pkg/metrics/index.html:8 pkg/metrics/metrics.jsx:1994
+#: pkg/metrics/index.html:8 pkg/metrics/metrics.jsx:1995
 msgid "Metrics and history"
 msgstr "Rādītāji un vēsture"
 
@@ -1849,7 +1859,7 @@ msgstr "5 pakalpojumi ar lielāko diska lietojumu"
 
 #: pkg/metrics/metrics.jsx:929 pkg/metrics/metrics.jsx:1553
 #: pkg/metrics/metrics.jsx:1924 pkg/metrics/metrics.jsx:1937
-#: pkg/networkmanager/network-interface.jsx:1092
+#: pkg/networkmanager/network-interface.jsx:987
 msgid "Network"
 msgstr "Tīkls"
 
@@ -1882,7 +1892,7 @@ msgstr "Nav notikumu"
 
 #: pkg/metrics/metrics.jsx:1422
 msgid "Open the pmproxy service in the firewall to share metrics."
-msgstr "Lai kopīgotu rādītājus, atveriet ugunsmūrī pakalpojumu pmproxy."
+msgstr "Lai koplietotu rādītājus, atveriet ugunsmūrī pakalpojumu pmproxy."
 
 #: pkg/metrics/metrics.jsx:1437 pkg/metrics/metrics.jsx:1538
 msgid "Metrics settings"
@@ -1999,42 +2009,209 @@ msgstr "Atmiņas lietojums/maiņatmiņa"
 msgid "Usage"
 msgstr "Lietojums"
 
-#: pkg/metrics/metrics.jsx:1970
+#: pkg/metrics/metrics.jsx:1971
 msgid "Load earlier data"
 msgstr "Ielādēt agrākus datus"
 
-#: pkg/metrics/metrics.jsx:1993 pkg/systemd/hwinfo.jsx:297
+#: pkg/metrics/metrics.jsx:1994 pkg/systemd/hwinfo.jsx:297
 #: pkg/systemd/manifest.json:0
 msgid "Overview"
 msgstr "Pārskats"
 
 #: pkg/networkmanager/anaconda/anaconda-main.tsx:37
+#: pkg/networkmanager/anaconda/anaconda-network-interface.tsx:192
 msgid "Connected"
 msgstr "Savienots"
 
-#: pkg/networkmanager/anaconda/anaconda-main.tsx:37 pkg/shell/failures.tsx:97
+#: pkg/networkmanager/anaconda/anaconda-main.tsx:37
+#: pkg/networkmanager/anaconda/anaconda-network-interface.tsx:192
+#: pkg/networkmanager/anaconda/anaconda-network-interface.tsx:267
+#: pkg/shell/failures.tsx:97
 msgid "Disconnected"
 msgstr "Atvienots"
 
-#: pkg/networkmanager/anaconda/anaconda-main.tsx:106
+#: pkg/networkmanager/anaconda/anaconda-main.tsx:104
 msgid "Wireless"
 msgstr "Bezvadu"
 
-#: pkg/networkmanager/anaconda/anaconda-main.tsx:109
+#: pkg/networkmanager/anaconda/anaconda-main.tsx:107
 msgid "Wired"
 msgstr "Vadu"
 
-#: pkg/networkmanager/anaconda/anaconda-main.tsx:112
+#: pkg/networkmanager/anaconda/anaconda-main.tsx:110
 msgid "No networks found"
 msgstr "Nav atrasts neviens tīkls"
 
-#: pkg/networkmanager/anaconda/anaconda-main.tsx:126
+#: pkg/networkmanager/anaconda/anaconda-main.tsx:118
 msgid "No interface selected"
 msgstr "Nav atlasīta neviena saskarne"
 
-#: pkg/networkmanager/anaconda/anaconda-main.tsx:127
+#: pkg/networkmanager/anaconda/anaconda-main.tsx:119
 msgid "Select a network interface to configure the connection."
 msgstr "Atlasiet tīkla saskarni, lai konfigurētu savienojumu."
+
+#: pkg/networkmanager/anaconda/anaconda-network-interface.tsx:70
+#: pkg/networkmanager/network-interface.jsx:407
+msgid "Unknown configuration"
+msgstr "Nezināma konfigurācija"
+
+#: pkg/networkmanager/anaconda/anaconda-network-interface.tsx:75
+#: pkg/networkmanager/anaconda/anaconda-network-interface.tsx:77
+#, fuzzy
+#| msgid "Mount configuration"
+msgid "Not configured"
+msgstr "Montēšanas konfigurācija"
+
+#: pkg/networkmanager/anaconda/anaconda-network-interface.tsx:98
+#: pkg/networkmanager/network-main.jsx:196
+#: pkg/networkmanager/network-main.jsx:212
+msgid "IP address"
+msgstr "IP adrese"
+
+#: pkg/networkmanager/anaconda/anaconda-network-interface.tsx:103
+#, fuzzy
+#| msgid "Gateway $gateway"
+msgid "Default gateway"
+msgstr "Vārteja $gateway"
+
+#: pkg/networkmanager/anaconda/anaconda-network-interface.tsx:108
+#: pkg/networkmanager/ip-settings.jsx:289
+msgid "DNS"
+msgstr "DNS"
+
+#: pkg/networkmanager/anaconda/anaconda-network-interface.tsx:126
+#, fuzzy
+#| msgid "Configuration"
+msgid "IP configuration"
+msgstr "Konfigurācija"
+
+#: pkg/networkmanager/anaconda/anaconda-network-interface.tsx:187
+#: pkg/networkmanager/interfaces.js:877 pkg/networkmanager/interfaces.js:1628
+#: pkg/networkmanager/interfaces.js:1635
+#: pkg/networkmanager/network-interface.jsx:377
+msgid "Inactive"
+msgstr "Neaktīvs"
+
+#: pkg/networkmanager/anaconda/anaconda-network-interface.tsx:216
+#, fuzzy
+#| msgid "Error during initialization"
+msgid "Enable device during installation"
+msgstr "Kļūda inicializācijas laikā"
+
+#: pkg/networkmanager/anaconda/anaconda-network-interface.tsx:228
+#, fuzzy
+#| msgid "Unlock automatically on boot"
+msgid "Connect automatically on reboot"
+msgstr "Sāknēšanas laikā atbloķēt automātiski"
+
+#: pkg/networkmanager/anaconda/anaconda-network-interface.tsx:249
+#, fuzzy
+#| msgid "after network"
+msgid "Join another network"
+msgstr "pēc tīkla"
+
+#: pkg/networkmanager/anaconda/anaconda-network-interface.tsx:260
+#: pkg/networkmanager/network-interface.jsx:386 pkg/packagekit/updates.jsx:1066
+#: pkg/systemd/service-details.jsx:727
+msgid "Status"
+msgstr "Statuss"
+
+#: pkg/networkmanager/anaconda/anaconda-network-interface.tsx:266
+#, fuzzy
+#| msgid "Network bond"
+msgid "Network joined"
+msgstr "Tīkla apvienojums"
+
+#: pkg/networkmanager/anaconda/anaconda-network-interface.tsx:273
+#, fuzzy
+#| msgid "Security"
+msgid "Security type"
+msgstr "Drošība"
+
+#: pkg/networkmanager/anaconda/anaconda-network-interface.tsx:279
+#, fuzzy
+#| msgid "IPv4 settings"
+msgid "IP settings"
+msgstr "IPv4 iestatījumi"
+
+#: pkg/networkmanager/anaconda/anaconda-network-interface.tsx:281
+#: pkg/networkmanager/network-interface.jsx:690
+msgid "IPv4"
+msgstr "IPv4"
+
+#: pkg/networkmanager/anaconda/anaconda-network-interface.tsx:289
+#: pkg/networkmanager/network-interface.jsx:691
+msgid "IPv6"
+msgstr "IPv6"
+
+#: pkg/networkmanager/anaconda/anaconda-wireless-dialog.tsx:85
+#, fuzzy
+#| msgid "Select method"
+msgid "Select a network"
+msgstr "Izvēlieties metodi"
+
+#: pkg/networkmanager/anaconda/anaconda-wireless-dialog.tsx:104
+#: pkg/networkmanager/network-interface.jsx:106
+msgid "Password can not be empty"
+msgstr "Parole nevar būt tukša"
+
+#: pkg/networkmanager/anaconda/anaconda-wireless-dialog.tsx:112
+#: pkg/networkmanager/network-interface.jsx:100
+msgid "SSID can not be empty"
+msgstr "SSID nevar būt tukšs"
+
+#: pkg/networkmanager/anaconda/anaconda-wireless-dialog.tsx:132
+#, fuzzy
+#| msgid "Connect to hidden network"
+msgid "Connect to a hidden network"
+msgstr "Savienoties ar slēptu tīklu"
+
+#: pkg/networkmanager/anaconda/anaconda-wireless-dialog.tsx:153
+#, fuzzy
+#| msgid "secured"
+msgid "Secured"
+msgstr "aizsargāts"
+
+#: pkg/networkmanager/anaconda/anaconda-wireless-dialog.tsx:154
+#: pkg/networkmanager/utils.ts:485
+#, fuzzy
+#| msgid "secured"
+msgid "Unsecured"
+msgstr "aizsargāts"
+
+#: pkg/networkmanager/anaconda/anaconda-wireless-dialog.tsx:191
+#: pkg/networkmanager/network-interface.jsx:124
+msgid "Failed to connect"
+msgstr "Neizdevās savienoties"
+
+#: pkg/networkmanager/anaconda/anaconda-wireless-dialog.tsx:193
+#: pkg/networkmanager/network-interface.jsx:126
+msgid "Check your password."
+msgstr "Pārbaudiet paroli."
+
+#: pkg/networkmanager/anaconda/anaconda-wireless-dialog.tsx:213
+#, fuzzy
+#| msgid "$0 network"
+#| msgid_plural "$0 networks"
+msgid "Join a network"
+msgstr "$0 tīklu"
+
+#: pkg/networkmanager/anaconda/anaconda-wireless-dialog.tsx:225
+#: pkg/networkmanager/network-interface.jsx:144
+msgid "Network name"
+msgstr "Tīkla nosaukums"
+
+#: pkg/networkmanager/anaconda/anaconda-wireless-dialog.tsx:228
+#: pkg/networkmanager/network-interface.jsx:148
+msgid "Security"
+msgstr "Drošība"
+
+#: pkg/networkmanager/anaconda/anaconda-wireless-dialog.tsx:249
+#: pkg/networkmanager/network-interface.jsx:165
+#: pkg/networkmanager/network-interface.jsx:886
+#: pkg/networkmanager/network-interface.jsx:887 pkg/shell/hosts_dialog.jsx:272
+msgid "Connect"
+msgstr "Savienoties"
 
 #: pkg/networkmanager/bond.jsx:29 pkg/networkmanager/team.jsx:26
 msgid "Round robin"
@@ -2102,8 +2279,7 @@ msgstr "Saskarnes"
 msgid "MAC"
 msgstr "MAC"
 
-#: pkg/networkmanager/bond.jsx:164
-#: pkg/networkmanager/network-interface.jsx:1093
+#: pkg/networkmanager/bond.jsx:164 pkg/networkmanager/network-interface.jsx:988
 msgid "Mode"
 msgstr "Režīms"
 
@@ -2255,8 +2431,8 @@ msgstr "Neizdevās saglabāt iestatījumus"
 msgid "Add"
 msgstr "Pievienot"
 
-#: pkg/networkmanager/dialogs-common.jsx:242
-#: pkg/networkmanager/network-interface.jsx:553
+#: pkg/networkmanager/dialogs-common.jsx:245
+#: pkg/networkmanager/network-interface.jsx:470
 #: pkg/storaged/btrfs/volume.jsx:178 pkg/storaged/crypto/encryption.jsx:220
 #: pkg/storaged/crypto/encryption.jsx:223
 #: pkg/storaged/filesystem/filesystem.jsx:134
@@ -2272,7 +2448,7 @@ msgstr "Pievienot"
 msgid "edit"
 msgstr "rediģēt"
 
-#: pkg/networkmanager/dialogs-common.jsx:304
+#: pkg/networkmanager/dialogs-common.jsx:307
 msgid ""
 "Creating this $0 will break the connection to the server, and will make the "
 "administration UI unavailable."
@@ -2280,7 +2456,7 @@ msgstr ""
 "Izveidojot šo $0, savienojums ar serveri tiks pārtraukts, un administrēšanas "
 "saskarne nebūs pieejama."
 
-#: pkg/networkmanager/dialogs-common.jsx:305
+#: pkg/networkmanager/dialogs-common.jsx:308
 msgid "Create it"
 msgstr "Izveidot to"
 
@@ -2315,7 +2491,7 @@ msgstr "Rediģēt pakalpojumu $0"
 
 #: pkg/networkmanager/firewall.jsx:105 pkg/networkmanager/firewall.jsx:151
 #: pkg/networkmanager/firewall.jsx:165 pkg/networkmanager/firewall.jsx:939
-#: pkg/networkmanager/network-interface.jsx:1256
+#: pkg/networkmanager/network-interface.jsx:1129
 #: pkg/sosreport/sosreport.jsx:372 pkg/sosreport/sosreport.jsx:463
 #: pkg/storaged/btrfs/subvolume.jsx:239 pkg/storaged/btrfs/subvolume.jsx:386
 #: pkg/storaged/btrfs/volume.jsx:67 pkg/storaged/legacy-vdo/legacy-vdo.jsx:108
@@ -2584,7 +2760,7 @@ msgstr "Pievienot jaunu zonu"
 
 #: pkg/networkmanager/firewall.jsx:1084 pkg/networkmanager/index.html:9
 #: pkg/networkmanager/manifest.json:0
-#: pkg/networkmanager/network-interface.jsx:1233
+#: pkg/networkmanager/network-interface.jsx:1106
 #: src/appstream/org.cockpit_project.cockpit_networkmanager.metainfo.xml.in:5
 msgid "Networking"
 msgstr "Tīklošana"
@@ -2628,12 +2804,6 @@ msgstr "Nederīga DNS adrese: $0"
 #: pkg/networkmanager/interfaces.js:875 pkg/packagekit/kpatch.tsx:251
 msgid "Not available"
 msgstr "Nav pieejams"
-
-#: pkg/networkmanager/interfaces.js:877 pkg/networkmanager/interfaces.js:1626
-#: pkg/networkmanager/interfaces.js:1633
-#: pkg/networkmanager/network-interface.jsx:459
-msgid "Inactive"
-msgstr "Neaktīvs"
 
 #: pkg/networkmanager/interfaces.js:879
 msgid "Preparing"
@@ -2683,15 +2853,15 @@ msgstr "Piekļuves punkts"
 msgid "Mesh"
 msgstr "Tīklveida"
 
-#: pkg/networkmanager/interfaces.js:1628
+#: pkg/networkmanager/interfaces.js:1630
 msgid "No carrier"
 msgstr "Nav nesēja"
 
-#: pkg/networkmanager/interfaces.js:1657
+#: pkg/networkmanager/interfaces.js:1702
 msgid "Part of $0"
 msgstr "Daļa no $0"
 
-#: pkg/networkmanager/interfaces.js:1945
+#: pkg/networkmanager/interfaces.js:1999
 msgid ""
 "Changing the settings will break the connection to the server, and will make "
 "the administration UI unavailable."
@@ -2699,14 +2869,43 @@ msgstr ""
 "Iestatījumu maiņa pārtrauks savienojumu ar serveri, un administrēšanas "
 "saskarne nebūs pieejama."
 
-#: pkg/networkmanager/interfaces.js:1946
+#: pkg/networkmanager/interfaces.js:2000
 msgid "Change the settings"
 msgstr "Mainīt iestatījumus"
+
+#: pkg/networkmanager/interfaces.js:2198
+#: pkg/networkmanager/network-interface-members.jsx:64
+msgid ""
+"Switching on $0 will break the connection to the server, and will make the "
+"administration UI unavailable."
+msgstr ""
+"Ieslēdzot $0, savienojums ar serveri tiks pārtraukts, un administrēšanas "
+"saskarne nebūs pieejama."
+
+#: pkg/networkmanager/interfaces.js:2199
+#: pkg/networkmanager/network-interface-members.jsx:65
+msgid "Switch on $0"
+msgstr "Ieslēgt $0"
+
+#: pkg/networkmanager/interfaces.js:2217
+#: pkg/networkmanager/network-interface-members.jsx:73
+msgid ""
+"Switching off $0 will break the connection to the server, and will make the "
+"administration UI unavailable."
+msgstr ""
+"Izslēdzot $0, savienojums ar serveri tiks pārtraukts, un administrēšanas "
+"saskarne nebūs pieejama."
+
+#: pkg/networkmanager/interfaces.js:2218
+#: pkg/networkmanager/network-interface-members.jsx:54
+#: pkg/networkmanager/network-interface-members.jsx:74
+msgid "Switch off $0"
+msgstr "Izslēgt $0"
 
 #: pkg/networkmanager/ip-settings.jsx:28 pkg/networkmanager/ip-settings.jsx:296
 #: pkg/networkmanager/ip-settings.jsx:342
 #: pkg/networkmanager/ip-settings.jsx:388 pkg/networkmanager/mtu.jsx:65
-#: pkg/networkmanager/network-interface.jsx:582
+#: pkg/networkmanager/network-interface.jsx:499
 msgid "Automatic"
 msgstr "Automātiski"
 
@@ -2777,10 +2976,6 @@ msgstr "Noņemt vienumu"
 #: pkg/networkmanager/ip-settings.jsx:420
 msgid "Gateway"
 msgstr "Vārteja"
-
-#: pkg/networkmanager/ip-settings.jsx:289
-msgid "DNS"
-msgstr "DNS"
 
 #: pkg/networkmanager/ip-settings.jsx:297
 #: pkg/networkmanager/ip-settings.jsx:302
@@ -2913,35 +3108,6 @@ msgstr "Ethernet MTU"
 msgid "Set to"
 msgstr "Iestatīt uz"
 
-#: pkg/networkmanager/network-interface-members.jsx:54
-#: pkg/networkmanager/network-interface-members.jsx:74
-#: pkg/networkmanager/network-interface.jsx:365
-msgid "Switch off $0"
-msgstr "Izslēgt $0"
-
-#: pkg/networkmanager/network-interface-members.jsx:64
-#: pkg/networkmanager/network-interface.jsx:345
-msgid ""
-"Switching on $0 will break the connection to the server, and will make the "
-"administration UI unavailable."
-msgstr ""
-"Ieslēdzot $0, savienojums ar serveri tiks pārtraukts, un administrēšanas "
-"saskarne nebūs pieejama."
-
-#: pkg/networkmanager/network-interface-members.jsx:65
-#: pkg/networkmanager/network-interface.jsx:346
-msgid "Switch on $0"
-msgstr "Ieslēgt $0"
-
-#: pkg/networkmanager/network-interface-members.jsx:73
-#: pkg/networkmanager/network-interface.jsx:364
-msgid ""
-"Switching off $0 will break the connection to the server, and will make the "
-"administration UI unavailable."
-msgstr ""
-"Izslēdzot $0, savienojums ar serveri tiks pārtraukts, un administrēšanas "
-"saskarne nebūs pieejama."
-
 #: pkg/networkmanager/network-interface-members.jsx:96
 msgid ""
 "Removing $0 will break the connection to the server, and will make the "
@@ -2987,50 +3153,20 @@ msgstr "Sūta"
 msgid "Receiving"
 msgstr "Saņem"
 
-#: pkg/networkmanager/network-interface.jsx:93
-msgid "SSID can not be empty"
-msgstr "SSID nevar būt tukšs"
-
-#: pkg/networkmanager/network-interface.jsx:99
-msgid "Password can not be empty"
-msgstr "Parole nevar būt tukša"
-
-#: pkg/networkmanager/network-interface.jsx:160
-msgid "Failed to connect"
-msgstr "Neizdevās savienoties"
-
-#: pkg/networkmanager/network-interface.jsx:162
-msgid "Check your password."
-msgstr "Pārbaudiet paroli."
-
-#: pkg/networkmanager/network-interface.jsx:173
-msgid "Connect to $0"
-msgstr "Savienoties ar $0"
-
-#: pkg/networkmanager/network-interface.jsx:173
-#: pkg/networkmanager/network-interface.jsx:1073
-msgid "Connect to hidden network"
-msgstr "Savienoties ar slēptu tīklu"
-
-#: pkg/networkmanager/network-interface.jsx:180
-msgid "Network name"
-msgstr "Tīkla nosaukums"
-
-#: pkg/networkmanager/network-interface.jsx:184
-msgid "Security"
-msgstr "Drošība"
-
-#: pkg/networkmanager/network-interface.jsx:188
+#: pkg/networkmanager/network-interface.jsx:85
 msgid "WPA/WPA2 Personal"
 msgstr "WPA/WPA2 personiskais"
 
-#: pkg/networkmanager/network-interface.jsx:204
-#: pkg/networkmanager/network-interface.jsx:991
-#: pkg/networkmanager/network-interface.jsx:992 pkg/shell/hosts_dialog.jsx:272
-msgid "Connect"
-msgstr "Savienoties"
+#: pkg/networkmanager/network-interface.jsx:137
+msgid "Connect to $0"
+msgstr "Savienoties ar $0"
 
-#: pkg/networkmanager/network-interface.jsx:318
+#: pkg/networkmanager/network-interface.jsx:137
+#: pkg/networkmanager/network-interface.jsx:968
+msgid "Connect to hidden network"
+msgstr "Savienoties ar slēptu tīklu"
+
+#: pkg/networkmanager/network-interface.jsx:279
 msgid ""
 "Deleting $0 will break the connection to the server, and will make the "
 "administration UI unavailable."
@@ -3038,262 +3174,245 @@ msgstr ""
 "Dzēšot $0, savienojums ar serveri tiks pārtraukts, un administrēšanas "
 "saskarne nebūs pieejama."
 
-#: pkg/networkmanager/network-interface.jsx:319
+#: pkg/networkmanager/network-interface.jsx:280
 #: pkg/users/delete-account-dialog.js:39
 msgid "Delete $0"
 msgstr "Dzēst $0"
 
-#: pkg/networkmanager/network-interface.jsx:376
-#: pkg/networkmanager/network-interface.jsx:390
-#: pkg/networkmanager/network-interface.jsx:632
+#: pkg/networkmanager/network-interface.jsx:294
+#: pkg/networkmanager/network-interface.jsx:308
+#: pkg/networkmanager/network-interface.jsx:549
 msgid "Bond"
 msgstr "Apvienojums"
 
-#: pkg/networkmanager/network-interface.jsx:378
-#: pkg/networkmanager/network-interface.jsx:392
-#: pkg/networkmanager/network-interface.jsx:657
+#: pkg/networkmanager/network-interface.jsx:296
+#: pkg/networkmanager/network-interface.jsx:310
+#: pkg/networkmanager/network-interface.jsx:574
 msgid "Team"
 msgstr "Komanda"
 
-#: pkg/networkmanager/network-interface.jsx:380
-#: pkg/networkmanager/network-interface.jsx:394
-#: pkg/networkmanager/network-interface.jsx:754
+#: pkg/networkmanager/network-interface.jsx:298
+#: pkg/networkmanager/network-interface.jsx:312
+#: pkg/networkmanager/network-interface.jsx:671
 msgid "VLAN"
 msgstr "VLAN"
 
-#: pkg/networkmanager/network-interface.jsx:382
-#: pkg/networkmanager/network-interface.jsx:396
-#: pkg/networkmanager/network-interface.jsx:714
+#: pkg/networkmanager/network-interface.jsx:300
+#: pkg/networkmanager/network-interface.jsx:314
+#: pkg/networkmanager/network-interface.jsx:631
 msgid "Bridge"
 msgstr "Tilts"
 
-#: pkg/networkmanager/network-interface.jsx:386
-#: pkg/networkmanager/network-interface.jsx:400
+#: pkg/networkmanager/network-interface.jsx:304
+#: pkg/networkmanager/network-interface.jsx:318
 msgid "Unknown \"$0\""
 msgstr "Nezināms „$0”"
 
-#: pkg/networkmanager/network-interface.jsx:442
+#: pkg/networkmanager/network-interface.jsx:360
 msgid "Carrier"
 msgstr "Nesējs"
 
-#: pkg/networkmanager/network-interface.jsx:444
+#: pkg/networkmanager/network-interface.jsx:362
 msgid "No"
 msgstr "Nē"
 
-#: pkg/networkmanager/network-interface.jsx:444
+#: pkg/networkmanager/network-interface.jsx:362
 msgid "Yes"
 msgstr "Jā"
 
-#: pkg/networkmanager/network-interface.jsx:468 pkg/packagekit/updates.jsx:1066
-#: pkg/systemd/service-details.jsx:727
-msgid "Status"
-msgstr "Statuss"
-
-#: pkg/networkmanager/network-interface.jsx:489
-msgid "Unknown configuration"
-msgstr "Nezināma konfigurācija"
-
-#: pkg/networkmanager/network-interface.jsx:498
+#: pkg/networkmanager/network-interface.jsx:416
 msgid "Additional address $val"
 msgstr "Papildu adrese $val"
 
-#: pkg/networkmanager/network-interface.jsx:498
+#: pkg/networkmanager/network-interface.jsx:416
 msgid "Address $val"
 msgstr "Adrese $val"
 
-#: pkg/networkmanager/network-interface.jsx:503
+#: pkg/networkmanager/network-interface.jsx:421
 msgid "Gateway $gateway"
 msgstr "Vārteja $gateway"
 
-#: pkg/networkmanager/network-interface.jsx:507
+#: pkg/networkmanager/network-interface.jsx:425
 msgid "Additional DNS $val"
 msgstr "Papildu DNS $val"
 
-#: pkg/networkmanager/network-interface.jsx:507
+#: pkg/networkmanager/network-interface.jsx:425
 msgid "DNS $val"
 msgstr "DNS $val"
 
-#: pkg/networkmanager/network-interface.jsx:510
+#: pkg/networkmanager/network-interface.jsx:428
 msgid "Additional DNS search domains $val"
 msgstr "Papildu DNS meklēšanas domēni $val"
 
-#: pkg/networkmanager/network-interface.jsx:510
+#: pkg/networkmanager/network-interface.jsx:428
 msgid "DNS search domains $val"
 msgstr "DNS meklēšanas domēni $val"
 
-#: pkg/networkmanager/network-interface.jsx:520
+#: pkg/networkmanager/network-interface.jsx:438
 msgid "General"
 msgstr "Vispārīgi"
 
-#: pkg/networkmanager/network-interface.jsx:528
+#: pkg/networkmanager/network-interface.jsx:445
 msgid "Connect automatically"
 msgstr "Savienoties automātiski"
 
-#: pkg/networkmanager/network-interface.jsx:585
+#: pkg/networkmanager/network-interface.jsx:502
 msgid "MTU"
 msgstr "MTU"
 
-#: pkg/networkmanager/network-interface.jsx:605 pkg/users/accounts-list.js:359
+#: pkg/networkmanager/network-interface.jsx:522 pkg/users/accounts-list.js:359
 msgid "Group"
 msgstr "Grupa"
 
-#: pkg/networkmanager/network-interface.jsx:626
+#: pkg/networkmanager/network-interface.jsx:543
 msgid "ARP monitoring"
 msgstr "ARP uzraudzība"
 
-#: pkg/networkmanager/network-interface.jsx:645
-#: pkg/networkmanager/network-interface.jsx:681
+#: pkg/networkmanager/network-interface.jsx:562
+#: pkg/networkmanager/network-interface.jsx:598
 msgid "Broken configuration"
 msgstr "Bojāta konfigurācija"
 
-#: pkg/networkmanager/network-interface.jsx:687
+#: pkg/networkmanager/network-interface.jsx:604
 msgid "Team port"
 msgstr "Komandas ports"
 
-#: pkg/networkmanager/network-interface.jsx:702
+#: pkg/networkmanager/network-interface.jsx:619
 msgid "Spanning tree protocol"
 msgstr "Aptverošā koka protokols"
 
-#: pkg/networkmanager/network-interface.jsx:704
-#: pkg/networkmanager/network-interface.jsx:729
+#: pkg/networkmanager/network-interface.jsx:621
+#: pkg/networkmanager/network-interface.jsx:646
 msgid "Priority $priority"
 msgstr "Prioritāte $priority"
 
-#: pkg/networkmanager/network-interface.jsx:706
+#: pkg/networkmanager/network-interface.jsx:623
 msgid "Forward delay $forward_delay"
 msgstr "Pārsūtīšanas aizture $forward_delay"
 
-#: pkg/networkmanager/network-interface.jsx:708
+#: pkg/networkmanager/network-interface.jsx:625
 msgid "Hello time $hello_time"
 msgstr "Sasveicināšanās laiks $hello_time"
 
-#: pkg/networkmanager/network-interface.jsx:710
+#: pkg/networkmanager/network-interface.jsx:627
 msgid "Maximum message age $max_age"
 msgstr "Maksimālais ziņojuma vecums $max_age"
 
-#: pkg/networkmanager/network-interface.jsx:731
+#: pkg/networkmanager/network-interface.jsx:648
 msgid "Path cost $path_cost"
 msgstr "Ceļa izmaksas $path_cost"
 
-#: pkg/networkmanager/network-interface.jsx:733
+#: pkg/networkmanager/network-interface.jsx:650
 msgid "Hairpin mode"
 msgstr "Matadatas režīms (hairpin)"
 
-#: pkg/networkmanager/network-interface.jsx:736
+#: pkg/networkmanager/network-interface.jsx:653
 msgid "Bridge port"
 msgstr "Tilta ports"
 
-#: pkg/networkmanager/network-interface.jsx:750
+#: pkg/networkmanager/network-interface.jsx:667
 msgid "Parent $parent"
 msgstr "Vecākierīce $parent"
 
-#: pkg/networkmanager/network-interface.jsx:751
+#: pkg/networkmanager/network-interface.jsx:668
 msgid "ID $id"
 msgstr "ID $id"
 
-#: pkg/networkmanager/network-interface.jsx:767
+#: pkg/networkmanager/network-interface.jsx:684
 msgid "WireGuard"
 msgstr "WireGuard"
 
-#: pkg/networkmanager/network-interface.jsx:773
-msgid "IPv4"
-msgstr "IPv4"
-
-#: pkg/networkmanager/network-interface.jsx:774
-msgid "IPv6"
-msgstr "IPv6"
-
-#: pkg/networkmanager/network-interface.jsx:854
+#: pkg/networkmanager/network-interface.jsx:749
 msgid ""
 "Network password is not stored. Please forget and reconnect to this network."
 msgstr ""
 "Tīkla parole nav saglabāta. Lūdzu, aizmirstiet šo tīklu un savienojieties ar "
 "to atkārtoti."
 
-#: pkg/networkmanager/network-interface.jsx:857
+#: pkg/networkmanager/network-interface.jsx:752
 msgid "Failed to connect to $0"
 msgstr "Neizdevās savienoties ar $0"
 
-#: pkg/networkmanager/network-interface.jsx:934
+#: pkg/networkmanager/network-interface.jsx:829
 msgid "secured"
 msgstr "aizsargāts"
 
-#: pkg/networkmanager/network-interface.jsx:935
+#: pkg/networkmanager/network-interface.jsx:830
 msgid "open"
 msgstr "atvērts"
 
-#: pkg/networkmanager/network-interface.jsx:948
+#: pkg/networkmanager/network-interface.jsx:843
 msgid "Last connected: $0"
 msgstr "Pēdējais savienojums: $0"
 
-#: pkg/networkmanager/network-interface.jsx:957
+#: pkg/networkmanager/network-interface.jsx:852
 msgid "Signal strength"
 msgstr "Signāla stiprums"
 
-#: pkg/networkmanager/network-interface.jsx:966
+#: pkg/networkmanager/network-interface.jsx:861
 msgid "Not permitted to disconnect network"
 msgstr "Nav atļauts atvienot tīklu"
 
-#: pkg/networkmanager/network-interface.jsx:976
-#: pkg/networkmanager/network-interface.jsx:977
+#: pkg/networkmanager/network-interface.jsx:871
+#: pkg/networkmanager/network-interface.jsx:872
 #: pkg/storaged/iscsi/session.jsx:41
 msgid "Disconnect"
 msgstr "Atvienot"
 
-#: pkg/networkmanager/network-interface.jsx:985
+#: pkg/networkmanager/network-interface.jsx:880
 msgid "Not permitted to connect to network"
 msgstr "Nav atļauts savienoties ar tīklu"
 
-#: pkg/networkmanager/network-interface.jsx:1018
-#: pkg/networkmanager/network-interface.jsx:1021
+#: pkg/networkmanager/network-interface.jsx:913
+#: pkg/networkmanager/network-interface.jsx:916
 msgid "Forget"
 msgstr "Aizmirst"
 
-#: pkg/networkmanager/network-interface.jsx:1040
+#: pkg/networkmanager/network-interface.jsx:935
 msgid "$0 hidden network"
 msgid_plural "$0 hidden networks"
 msgstr[0] "$0 slēptu tīklu"
 msgstr[1] "$0 slēpts tīkls"
 msgstr[2] "$0 slēpti tīkli"
 
-#: pkg/networkmanager/network-interface.jsx:1062
+#: pkg/networkmanager/network-interface.jsx:957
 msgid "Filter"
 msgstr "Filtrs"
 
-#: pkg/networkmanager/network-interface.jsx:1081
+#: pkg/networkmanager/network-interface.jsx:976
 msgid "Refresh"
 msgstr "Atsvaidzināt"
 
-#: pkg/networkmanager/network-interface.jsx:1087
-#: pkg/networkmanager/network-interface.jsx:1089
+#: pkg/networkmanager/network-interface.jsx:982
+#: pkg/networkmanager/network-interface.jsx:984
 msgid "Available networks"
 msgstr "Pieejamie tīkli"
 
-#: pkg/networkmanager/network-interface.jsx:1094
+#: pkg/networkmanager/network-interface.jsx:989
 msgid "Signal"
 msgstr "Signāls"
 
-#: pkg/networkmanager/network-interface.jsx:1095
+#: pkg/networkmanager/network-interface.jsx:990
 msgid "Rate"
 msgstr "Ātrums"
 
-#: pkg/networkmanager/network-interface.jsx:1096
+#: pkg/networkmanager/network-interface.jsx:991
 msgid "Primary action"
 msgstr "Primārā darbība"
 
-#: pkg/networkmanager/network-interface.jsx:1097
+#: pkg/networkmanager/network-interface.jsx:992
 msgid "Secondary actions"
 msgstr "Sekundārās darbības"
 
-#: pkg/networkmanager/network-interface.jsx:1206
+#: pkg/networkmanager/network-interface.jsx:1077
 msgid "Not permitted to configure network devices"
 msgstr "Nav atļauts konfigurēt tīkla ierīces"
 
-#: pkg/networkmanager/network-interface.jsx:1211
+#: pkg/networkmanager/network-interface.jsx:1084
 msgid "Enable or disable the device"
 msgstr "Iespējot vai atspējot ierīci"
 
-#: pkg/networkmanager/network-interface.jsx:1277
+#: pkg/networkmanager/network-interface.jsx:1150
 msgid "This device cannot be managed here."
 msgstr "Šo ierīci šeit nevar pārvaldīt."
 
@@ -3331,16 +3450,11 @@ msgstr[2] "$0 aktīvas zonas"
 msgid "Managed interfaces"
 msgstr "Pārvaldītās saskarnes"
 
-#: pkg/networkmanager/network-main.jsx:196
-#: pkg/networkmanager/network-main.jsx:212
-msgid "IP address"
-msgstr "IP adrese"
-
 #: pkg/networkmanager/network-main.jsx:199
 #: pkg/networkmanager/network-main.jsx:215 pkg/packagekit/updates.jsx:710
 #: pkg/shell/credentials.tsx:286 pkg/systemd/overview-cards/realmd.jsx:404
 msgid "Details"
-msgstr "Informācija"
+msgstr "Sīkāka informācija"
 
 #: pkg/networkmanager/network-main.jsx:206
 #: pkg/networkmanager/network-main.jsx:208
@@ -3383,11 +3497,11 @@ msgstr "Tīkla ierīcēm un grafikiem nepieciešams NetworkManager"
 msgid "Enable service"
 msgstr "Iespējot pakalpojumu"
 
-#: pkg/networkmanager/networkmanager.jsx:160
+#: pkg/networkmanager/networkmanager.jsx:159
 msgid "Network interface '$0' not found"
 msgstr "Tīkla saskarne '$0' nav atrasta"
 
-#: pkg/networkmanager/networkmanager.jsx:161
+#: pkg/networkmanager/networkmanager.jsx:160
 msgid "Return to overview page"
 msgstr "Atgriezties pārskata lapā"
 
@@ -3455,19 +3569,19 @@ msgstr "Lipīgs"
 msgid "LACP key"
 msgstr "LACP atslēga"
 
-#: pkg/networkmanager/utils.ts:47
+#: pkg/networkmanager/utils.ts:116
 msgid "Invalid prefix $0"
 msgstr "Nederīgs priedēklis $0"
 
-#: pkg/networkmanager/utils.ts:61
+#: pkg/networkmanager/utils.ts:130
 msgid "Invalid metric $0"
 msgstr "Nederīga metrika $0"
 
-#: pkg/networkmanager/utils.ts:138 pkg/networkmanager/utils.ts:243
+#: pkg/networkmanager/utils.ts:207 pkg/networkmanager/utils.ts:312
 msgid "Invalid address $0"
 msgstr "Nederīga adrese $0"
 
-#: pkg/networkmanager/utils.ts:191
+#: pkg/networkmanager/utils.ts:260
 msgid "Invalid prefix or netmask $0"
 msgstr "Nederīgs priedēklis vai tīkla maska $0"
 
@@ -3572,7 +3686,7 @@ msgid ""
 "machines will be shared with each other."
 msgstr ""
 "Partneri ir citi datori, kas savienojas ar šo. Citu datoru publiskās "
-"atslēgas tiks savstarpēji kopīgotas."
+"atslēgas tiks savstarpēji koplietotas."
 
 #: pkg/networkmanager/wireguard.jsx:301
 msgid ""
@@ -3713,7 +3827,7 @@ msgid ""
 "install.timer. Please remove custom overrides to configure automatic updates."
 msgstr ""
 "Neizdevās parsēt dnf-automatic.timer vai dnf-automatic-install.timer vienību "
-"failus. Lai konfigurētu automātiskos atjauninājumus, lūdzu, noņemiet "
+"datnes. Lai konfigurētu automātiskos atjauninājumus, lūdzu, noņemiet "
 "pielāgotās pārdefinēšanas."
 
 #: pkg/packagekit/autoupdates.jsx:519 pkg/packagekit/kpatch.tsx:264
@@ -3818,7 +3932,7 @@ msgstr "yum"
 
 #: pkg/packagekit/restartservices-dialog.tsx:75
 msgid "Failed to restart service"
-msgstr "Neizdevās restartēt pakalpojumu"
+msgstr "Neizdevās pārstartēt pakalpojumu"
 
 #: pkg/packagekit/restartservices-dialog.tsx:87
 msgid "Reloading the state of remaining services"
@@ -3827,18 +3941,18 @@ msgstr "Pārlādē atlikušo pakalpojumu stāvokli"
 #: pkg/packagekit/restartservices-dialog.tsx:92
 msgid "The following service will be restarted:"
 msgid_plural "The following services will be restarted:"
-msgstr[0] "Tiks restartēti šie pakalpojumi:"
-msgstr[1] "Tiks restartēts šis pakalpojums:"
-msgstr[2] "Tiks restartēti šie pakalpojumi:"
+msgstr[0] "Tiks pārstartēti šie pakalpojumi:"
+msgstr[1] "Tiks pārstartēts šis pakalpojums:"
+msgstr[2] "Tiks pārstartēti šie pakalpojumi:"
 
 #: pkg/packagekit/restartservices-dialog.tsx:102
 #: pkg/packagekit/restartservices-dialog.tsx:122
 msgid "Restart services"
-msgstr "Restartēt pakalpojumus"
+msgstr "Pārstartēt pakalpojumus"
 
 #: pkg/packagekit/restartservices-dialog.tsx:113 pkg/packagekit/updates.jsx:271
 msgid "Web Console will restart"
-msgstr "Tīmekļa konsole tiks restartēta"
+msgstr "Tīmekļa konsole tiks pārstartēta"
 
 #: pkg/packagekit/restartservices-dialog.tsx:116 pkg/packagekit/updates.jsx:276
 msgid ""
@@ -3846,7 +3960,7 @@ msgid ""
 "information. However, the update process will continue in the background. "
 "Reconnect to continue watching the update process."
 msgstr ""
-"Kad tīmekļa konsole tiks restartēta, progresa informācija vairs nebūs "
+"Kad tīmekļa konsole tiks pārstartēta, progresa informācija vairs nebūs "
 "redzama. Taču atjaunināšanas process turpināsies fonā. Lai turpinātu sekot "
 "atjaunināšanas procesam, savienojieties atkārtoti."
 
@@ -4032,14 +4146,14 @@ msgstr[2] "$0 pakotnēm nepieciešama sistēmas pārstartēšana"
 #: pkg/packagekit/updates.jsx:872 pkg/packagekit/updates.jsx:983
 msgid "$0 service needs to be restarted"
 msgid_plural "$0 services need to be restarted"
-msgstr[0] "$0 pakalpojumi jārestartē"
-msgstr[1] "$0 pakalpojums jārestartē"
-msgstr[2] "$0 pakalpojumi jārestartē"
+msgstr[0] "$0 pakalpojumi jāpārstartē"
+msgstr[1] "$0 pakalpojums jāpārstartē"
+msgstr[2] "$0 pakalpojumi jāpārstartē"
 
 #: pkg/packagekit/updates.jsx:889 pkg/packagekit/updates.jsx:997
 #: pkg/packagekit/updates.jsx:1648
 msgid "Some software needs to be restarted manually"
-msgstr "Daļa programmatūras jārestartē manuāli"
+msgstr "Daļa programmatūras jāpārstartē manuāli"
 
 #: pkg/packagekit/updates.jsx:905
 msgid "Update Success Table"
@@ -4051,7 +4165,7 @@ msgstr "Informācija"
 
 #: pkg/packagekit/updates.jsx:912 pkg/packagekit/updates.jsx:989
 msgid "Restart services..."
-msgstr "Restartēt pakalpojumus..."
+msgstr "Pārstartēt pakalpojumus..."
 
 #: pkg/packagekit/updates.jsx:938
 msgid "Last checked: $0"
@@ -4167,20 +4281,20 @@ msgstr[2] ""
 msgid "A service needs to be restarted for the updates to take effect:"
 msgid_plural ""
 "Some services need to be restarted for the updates to take effect:"
-msgstr[0] "Lai atjauninājumi stātos spēkā, jārestartē daži pakalpojumi:"
-msgstr[1] "Lai atjauninājumi stātos spēkā, jārestartē pakalpojums:"
-msgstr[2] "Lai atjauninājumi stātos spēkā, jārestartē daži pakalpojumi:"
+msgstr[0] "Lai atjauninājumi stātos spēkā, jāpārstartē daži pakalpojumi:"
+msgstr[1] "Lai atjauninājumi stātos spēkā, jāpārstartē pakalpojums:"
+msgstr[2] "Lai atjauninājumi stātos spēkā, jāpārstartē daži pakalpojumi:"
 
 #: pkg/packagekit/updates.jsx:1685
 msgid "Restarting"
-msgstr "Restartē"
+msgstr "Pārstartē"
 
 #: pkg/packagekit/updates.jsx:1687
 msgid ""
 "Your server will close the connection soon. You can reconnect after it has "
 "restarted."
 msgstr ""
-"Serveris drīz aizvērs savienojumu. Pēc restartēšanas varēsiet savienoties "
+"Serveris drīz aizvērs savienojumu. Pēc pārstartēšanas varēsiet savienoties "
 "atkārtoti."
 
 #: pkg/playground/manifest.json:0
@@ -4731,7 +4845,7 @@ msgstr "Automātiska pieteikšanās"
 msgid "System"
 msgstr "Sistēma"
 
-#: pkg/shell/nav.tsx:178 pkg/systemd/logs.jsx:366
+#: pkg/shell/nav.tsx:178 pkg/systemd/logs.jsx:367
 msgid "Search"
 msgstr "Meklēt"
 
@@ -4843,11 +4957,11 @@ msgstr "Stils"
 msgid "Default"
 msgstr "Noklusējums"
 
-#: pkg/shell/topnav.tsx:182 pkg/systemd/terminal.jsx:254
+#: pkg/shell/topnav.tsx:182 pkg/systemd/terminal.jsx:255
 msgid "Light"
 msgstr "Gaišs"
 
-#: pkg/shell/topnav.tsx:185 pkg/systemd/terminal.jsx:253
+#: pkg/shell/topnav.tsx:185 pkg/systemd/terminal.jsx:254
 msgid "Dark"
 msgstr "Tumšs"
 
@@ -4934,7 +5048,7 @@ msgstr "Neatgriezeniski dzēst ziņojumu?"
 
 #: pkg/sosreport/sosreport.jsx:364
 msgid "The file $0 will be deleted."
-msgstr "Fails $0 tiks izdzēsts."
+msgstr "Datne $0 tiks izdzēsta."
 
 #: pkg/sosreport/sosreport.jsx:418
 msgid "Administrative access required"
@@ -5178,7 +5292,7 @@ msgstr "Formatēt $0"
 
 #: pkg/storaged/block/format-dialog.jsx:145
 msgid "No filesystem"
-msgstr "Bez failu sistēmas"
+msgstr "Bez datņu sistēmas"
 
 #: pkg/storaged/block/format-dialog.jsx:147
 #: pkg/storaged/partitions/partition-table.jsx:45
@@ -5239,11 +5353,11 @@ msgstr "Šo ierīci nevar izmantot kā instalēšanas mērķi."
 #: pkg/storaged/block/format-dialog.jsx:256
 #: pkg/storaged/btrfs/subvolume.jsx:130 pkg/storaged/stratis/pool.jsx:351
 msgid "Create and mount"
-msgstr "Izveidot un montēt"
+msgstr "Izveidot un piemontēt"
 
 #: pkg/storaged/block/format-dialog.jsx:256
 msgid "Format and mount"
-msgstr "Formatēt un montēt"
+msgstr "Formatēt un piemontēt"
 
 #: pkg/storaged/block/format-dialog.jsx:257
 #: pkg/storaged/block/format-dialog.jsx:266
@@ -5378,7 +5492,7 @@ msgstr "Ierīces numurs"
 #: pkg/storaged/block/other.jsx:48 pkg/storaged/drive/drive.jsx:119
 #: pkg/storaged/legacy-vdo/legacy-vdo.jsx:273
 msgid "Device file"
-msgstr "Ierīces fails"
+msgstr "Ierīces datne"
 
 #: pkg/storaged/block/resize.jsx:164 pkg/storaged/block/resize.jsx:275
 msgid "VDO backing devices can not be made smaller"
@@ -5455,7 +5569,7 @@ msgid ""
 "Resizing an encrypted filesystem requires unlocking the disk. Please provide "
 "a current disk passphrase."
 msgstr ""
-"Šifrētas failu sistēmas izmēra maiņai disks jāatbloķē. Lūdzu, norādiet "
+"Šifrētas datņu sistēmas izmēra maiņai disks jāatbloķē. Lūdzu, norādiet "
 "pašreizējo diska paroles frāzi."
 
 #: pkg/storaged/block/resize.jsx:508
@@ -5517,7 +5631,7 @@ msgstr "UUID"
 
 #: pkg/storaged/btrfs/filesystem.jsx:30
 msgid "btrfs filesystem"
-msgstr "btrfs failu sistēma"
+msgstr "btrfs datņu sistēma"
 
 #: pkg/storaged/btrfs/filesystem.jsx:57 pkg/storaged/btrfs/subvolume.jsx:474
 #: pkg/storaged/btrfs/volume.jsx:220
@@ -5568,15 +5682,15 @@ msgstr "Atmontēt"
 #: pkg/storaged/filesystem/mounting-dialog.jsx:343 pkg/storaged/nfs/nfs.jsx:296
 #: pkg/storaged/stratis/filesystem.jsx:149
 msgid "Mount"
-msgstr "Montēt"
+msgstr "Piemontēt"
 
 #: pkg/storaged/btrfs/subvolume.jsx:369
 msgid "At least one subvolume needs to be mounted"
-msgstr "Jāmontē vismaz viens apakšsējums"
+msgstr "Jāpiemontē vismaz viens apakšsējums"
 
 #: pkg/storaged/btrfs/subvolume.jsx:372
 msgid "The last mounted subvolume can not be deleted"
-msgstr "Pēdējo montēto apakšsējumu nevar dzēst"
+msgstr "Pēdējo piemontēto apakšsējumu nevar dzēst"
 
 #: pkg/storaged/btrfs/subvolume.jsx:419
 msgid "btrfs subvolume"
@@ -5622,7 +5736,7 @@ msgstr "Dzēšana izdzēš visus btrfs sējuma datus."
 
 #: pkg/storaged/btrfs/volume.jsx:114
 msgid "Delete filesystem"
-msgstr "Dzēst failu sistēmu"
+msgstr "Dzēst datņu sistēmu"
 
 #: pkg/storaged/btrfs/volume.jsx:129
 msgid "Change label"
@@ -5630,7 +5744,7 @@ msgstr "Mainīt etiķeti"
 
 #: pkg/storaged/btrfs/volume.jsx:171
 msgid "Filesystem is mounted read-only"
-msgstr "Failu sistēma ir montēta tikai lasīšanai"
+msgstr "Datņu sistēma ir piemontēta tikai lasīšanai"
 
 #: pkg/storaged/btrfs/volume.jsx:173
 msgid "Label"
@@ -5746,7 +5860,7 @@ msgstr "Pievieno kodola komandrindai rd.neednet=1"
 
 #: pkg/storaged/crypto/keyslots.jsx:340
 msgid "Adding \"$0\" to filesystem options"
-msgstr "Pievieno failu sistēmas opcijām „$0”"
+msgstr "Pievieno datņu sistēmas opcijām „$0”"
 
 #: pkg/storaged/crypto/keyslots.jsx:351
 msgid "Adding \"$0\" to encryption options"
@@ -5765,7 +5879,7 @@ msgid ""
 "The system does not currently support unlocking the root filesystem with a "
 "Tang keyserver."
 msgstr ""
-"Sistēma pašlaik neatbalsta saknes failu sistēmas atbloķēšanu ar Tang atslēgu "
+"Sistēma pašlaik neatbalsta saknes datņu sistēmas atbloķēšanu ar Tang atslēgu "
 "serveri."
 
 #: pkg/storaged/crypto/keyslots.jsx:397
@@ -5773,7 +5887,7 @@ msgid ""
 "The system does not currently support unlocking a filesystem with a Tang "
 "keyserver during boot."
 msgstr ""
-"Sistēma pašlaik neatbalsta failu sistēmas atbloķēšanu ar Tang atslēgu "
+"Sistēma pašlaik neatbalsta datņu sistēmas atbloķēšanu ar Tang atslēgu "
 "serveri sāknēšanas laikā."
 
 #: pkg/storaged/crypto/keyslots.jsx:401
@@ -6024,7 +6138,7 @@ msgstr "Stratis pūla dalībnieks"
 
 #: pkg/storaged/dialog.jsx:1198
 msgid "Filesystem outside the target"
-msgstr "Failu sistēma ārpus mērķa"
+msgstr "Datņu sistēma ārpus mērķa"
 
 #: pkg/storaged/dialog.jsx:1199
 msgid "device of btrfs volume"
@@ -6080,7 +6194,7 @@ msgstr "Saistītie pakalpojumi tiks piespiedu kārtā apturēti."
 
 #: pkg/storaged/dialog.jsx:1395
 msgid "Checking filesystem usage"
-msgstr "Pārbauda failu sistēmas lietojumu"
+msgstr "Pārbauda datņu sistēmas lietojumu"
 
 #: pkg/storaged/dialog.jsx:1411
 msgid "$0 used, $1 total"
@@ -6332,57 +6446,59 @@ msgstr "Kļūmīgie atribūti"
 
 #: pkg/storaged/filesystem/filesystem.jsx:77
 msgid "$0 filesystem"
-msgstr "$0 failu sistēma"
+msgstr "$0 datņu sistēma"
 
 #: pkg/storaged/filesystem/filesystem.jsx:106
 msgid "Filesystem name"
-msgstr "Failu sistēmas nosaukums"
+msgstr "Datņu sistēmas nosaukums"
 
 #: pkg/storaged/filesystem/filesystem.jsx:133
 msgid "Filesystem is locked"
-msgstr "Failu sistēma ir bloķēta"
+msgstr "Datņu sistēma ir bloķēta"
 
 #: pkg/storaged/filesystem/mismounting.jsx:199
 msgid ""
 "The filesystem is currently mounted on $0 but will be mounted on $1 on the "
 "next boot."
 msgstr ""
-"Failu sistēma pašlaik ir montēta $0, bet nākamajā sāknēšanā tiks montēta $1."
+"Datņu sistēma pašlaik ir piemontēta $0, bet nākamajā sāknēšanā tiks "
+"piemontēta $1."
 
 #: pkg/storaged/filesystem/mismounting.jsx:200
 #: pkg/storaged/filesystem/mismounting.jsx:212
 msgid "Mount automatically on $0 on boot"
-msgstr "Sāknēšanas laikā automātiski montēt $0"
+msgstr "Sāknēšanas laikā automātiski piemontēt $0"
 
 #: pkg/storaged/filesystem/mismounting.jsx:201
 msgid "Mount on $0 now"
-msgstr "Montēt $0 tagad"
+msgstr "Piemontēt $0 tagad"
 
 #: pkg/storaged/filesystem/mismounting.jsx:203
 msgid ""
 "The filesystem is currently not mounted but will be mounted on the next boot."
 msgstr ""
-"Failu sistēma pašlaik nav montēta, bet tiks montēta nākamajā sāknēšanā."
+"Datņu sistēma pašlaik nav piemontēta, bet tiks piemontēta nākamajā sāknēšanā."
 
 #: pkg/storaged/filesystem/mismounting.jsx:204
 #: pkg/storaged/filesystem/mismounting.jsx:216
 msgid "Do not mount automatically on boot"
-msgstr "Sāknēšanas laikā nemontēt automātiski"
+msgstr "Sāknēšanas laikā nepiemontēt automātiski"
 
 #: pkg/storaged/filesystem/mismounting.jsx:205
 msgid "Mount now"
-msgstr "Montēt tagad"
+msgstr "Piemontēt tagad"
 
 #: pkg/storaged/filesystem/mismounting.jsx:207
 msgid ""
 "The filesystem is currently mounted but will not be mounted after the next "
 "boot."
 msgstr ""
-"Failu sistēma pašlaik ir montēta, bet pēc nākamās sāknēšanas netiks montēta."
+"Datņu sistēma pašlaik ir piemontēta, bet pēc nākamās sāknēšanas netiks "
+"piemontēta."
 
 #: pkg/storaged/filesystem/mismounting.jsx:208
 msgid "Mount also automatically on boot"
-msgstr "Montēt arī automātiski sāknēšanas laikā"
+msgstr "Piemontēt arī automātiski sāknēšanas laikā"
 
 #: pkg/storaged/filesystem/mismounting.jsx:209
 #: pkg/storaged/filesystem/mismounting.jsx:213
@@ -6394,16 +6510,16 @@ msgid ""
 "The filesystem is currently mounted on $0 but will not be mounted after the "
 "next boot."
 msgstr ""
-"Failu sistēma pašlaik ir montēta $0, bet pēc nākamās sāknēšanas netiks "
-"montēta."
+"Datņu sistēma pašlaik ir piemontēta $0, bet pēc nākamās sāknēšanas netiks "
+"piemontēta."
 
 #: pkg/storaged/filesystem/mismounting.jsx:215
 msgid ""
 "The filesystem is configured to be automatically mounted on boot but its "
 "encryption container will not be unlocked at that time."
 msgstr ""
-"Failu sistēma ir konfigurēta automātiskai montēšanai sāknēšanas laikā, taču "
-"tās šifrēšanas konteiners tad netiks atbloķēts."
+"Datņu sistēma ir konfigurēta automātiskai piemontēšanai sāknēšanas laikā, "
+"taču tās šifrēšanas konteiners tad netiks atbloķēts."
 
 #: pkg/storaged/filesystem/mismounting.jsx:217
 msgid "Unlock automatically on boot"
@@ -6411,7 +6527,7 @@ msgstr "Sāknēšanas laikā atbloķēt automātiski"
 
 #: pkg/storaged/filesystem/mismounting.jsx:222
 msgid "Inconsistent filesystem mount"
-msgstr "Nekonsekvents failu sistēmas montējums"
+msgstr "Nekonsekvents datņu sistēmas montējums"
 
 #: pkg/storaged/filesystem/mounting-dialog.jsx:38 pkg/storaged/nfs/nfs.jsx:154
 msgid "Mount options"
@@ -6419,7 +6535,7 @@ msgstr "Montēšanas opcijas"
 
 #: pkg/storaged/filesystem/mounting-dialog.jsx:47 pkg/storaged/nfs/nfs.jsx:158
 msgid "Mount read only"
-msgstr "Montēt tikai lasīšanai"
+msgstr "Piemontēt tikai lasīšanai"
 
 #: pkg/storaged/filesystem/mounting-dialog.jsx:50 pkg/storaged/nfs/nfs.jsx:159
 msgid "Custom mount options"
@@ -6427,7 +6543,7 @@ msgstr "Pielāgotas montēšanas opcijas"
 
 #: pkg/storaged/filesystem/mounting-dialog.jsx:60
 msgid "Mounts before services start"
-msgstr "Montē pirms pakalpojumu palaišanas"
+msgstr "Piemontē pirms pakalpojumu palaišanas"
 
 #: pkg/storaged/filesystem/mounting-dialog.jsx:63
 msgid "Appropriate for critical mounts, such as /var"
@@ -6436,25 +6552,25 @@ msgstr "Piemērots kritiskiem montējumiem, piemēram, /var"
 #: pkg/storaged/filesystem/mounting-dialog.jsx:66
 msgid "Boot fails if filesystem does not mount, preventing remote access"
 msgstr ""
-"Ja failu sistēmu neizdodas montēt, sāknēšana neizdodas un attālā piekļuve "
+"Ja datņu sistēmu neizdodas piemontēt, sāknēšana neizdodas un attālā piekļuve "
 "nav iespējama"
 
 #: pkg/storaged/filesystem/mounting-dialog.jsx:74
 msgid "Mounts in parallel with services"
-msgstr "Montē paralēli pakalpojumiem"
+msgstr "Piemontē paralēli pakalpojumiem"
 
 #: pkg/storaged/filesystem/mounting-dialog.jsx:77
 #: pkg/storaged/filesystem/mounting-dialog.jsx:88
 msgid "Boot still succeeds when filesystem does not mount"
-msgstr "Sāknēšana izdodas arī tad, ja failu sistēmu neizdodas montēt"
+msgstr "Sāknēšana izdodas arī tad, ja datņu sistēmu neizdodas piemontēt"
 
 #: pkg/storaged/filesystem/mounting-dialog.jsx:85
 msgid "Mounts in parallel with services, but after network is available"
-msgstr "Montē paralēli pakalpojumiem, bet pēc tam, kad tīkls ir pieejams"
+msgstr "Piemontē paralēli pakalpojumiem, bet pēc tam, kad tīkls ir pieejams"
 
 #: pkg/storaged/filesystem/mounting-dialog.jsx:96
 msgid "Does not mount during boot"
-msgstr "Sāknēšanas laikā netiek montēts"
+msgstr "Sāknēšanas laikā netiek piemontēts"
 
 #: pkg/storaged/filesystem/mounting-dialog.jsx:99
 msgid ""
@@ -6469,27 +6585,27 @@ msgstr "Sāknēšanas laikā"
 
 #: pkg/storaged/filesystem/mounting-dialog.jsx:115
 msgid "Mount before services start"
-msgstr "Montēt pirms pakalpojumu palaišanas"
+msgstr "Piemontēt pirms pakalpojumu palaišanas"
 
 #: pkg/storaged/filesystem/mounting-dialog.jsx:119
 msgid "Mount without waiting, ignore failure"
-msgstr "Montēt bez gaidīšanas, ignorēt kļūmi"
+msgstr "Piemontēt bez gaidīšanas, ignorēt kļūmi"
 
 #: pkg/storaged/filesystem/mounting-dialog.jsx:123
 msgid "Mount after network becomes available, ignore failure"
-msgstr "Montēt, kad tīkls kļūst pieejams, ignorēt kļūmi"
+msgstr "Piemontēt, kad tīkls kļūst pieejams, ignorēt kļūmi"
 
 #: pkg/storaged/filesystem/mounting-dialog.jsx:127
 msgid "Do not mount"
-msgstr "Nemontēt"
+msgstr "Nepiemontēt"
 
 #: pkg/storaged/filesystem/mounting-dialog.jsx:337
 msgid "Mount filesystem"
-msgstr "Montēt failu sistēmu"
+msgstr "Piemontēt datņu sistēmu"
 
 #: pkg/storaged/filesystem/mounting-dialog.jsx:338
 msgid "Unmount filesystem $0"
-msgstr "Atmontēt failu sistēmu $0"
+msgstr "Atmontēt datņu sistēmu $0"
 
 #: pkg/storaged/filesystem/mounting-dialog.jsx:339
 msgid "Mount configuration"
@@ -6509,7 +6625,7 @@ msgstr "Montēšanas punkts jau tiek izmantots ierīcei $0"
 
 #: pkg/storaged/filesystem/utils.jsx:113
 msgid "Filesystems are already mounted below this mountpoint."
-msgstr "Zem šī montēšanas punkta jau ir montētas failu sistēmas."
+msgstr "Zem šī montēšanas punkta jau ir piemontētas datņu sistēmas."
 
 #: pkg/storaged/filesystem/utils.jsx:118
 msgid "Please unmount them first."
@@ -6521,7 +6637,7 @@ msgstr "tikai lasāms"
 
 #: pkg/storaged/filesystem/utils.jsx:162
 msgid "never mount at boot"
-msgstr "nekad nemontēt sāknēšanas laikā"
+msgstr "nekad nepiemontēt sāknēšanas laikā"
 
 #: pkg/storaged/filesystem/utils.jsx:164
 msgid "after network"
@@ -6537,28 +6653,28 @@ msgstr "kļūmes gadījumā apturēt sāknēšanu"
 
 #: pkg/storaged/filesystem/utils.jsx:178
 msgid "The filesystem has no assigned mount point."
-msgstr "Failu sistēmai nav piešķirts montēšanas punkts."
+msgstr "Datņu sistēmai nav piešķirts montēšanas punkts."
 
 #: pkg/storaged/filesystem/utils.jsx:182
 msgid "The filesystem has no permanent mount point."
-msgstr "Failu sistēmai nav pastāvīga montēšanas punkta."
+msgstr "Datņu sistēmai nav pastāvīga montēšanas punkta."
 
 #: pkg/storaged/filesystem/utils.jsx:184
 msgid "The filesystem is not mounted."
-msgstr "Failu sistēma nav montēta."
+msgstr "Datņu sistēma nav piemontēta."
 
 #: pkg/storaged/filesystem/utils.jsx:187
 msgid ""
 "The filesystem will be unlocked and mounted on the next boot. This might "
 "require inputting a passphrase."
 msgstr ""
-"Failu sistēma tiks atbloķēta un montēta nākamajā sāknēšanā. Var būt jāievada "
-"paroles frāze."
+"Datņu sistēma tiks atbloķēta un piemontēta nākamajā sāknēšanā. Var būt "
+"jāievada paroles frāze."
 
 #: pkg/storaged/filesystem/utils.jsx:223 pkg/storaged/filesystem/utils.jsx:228
 #: pkg/storaged/nfs/nfs.jsx:280
 msgid "(not mounted)"
-msgstr "(nav montēts)"
+msgstr "(nav piemontēts)"
 
 #: pkg/storaged/filesystem/utils.jsx:226
 msgid "(no assigned mount point)"
@@ -6671,7 +6787,7 @@ msgstr "Aptur maiņatmiņas vietu $target"
 
 #: pkg/storaged/jobs-panel.jsx:34
 msgid "Mounting $target"
-msgstr "Montē $target"
+msgstr "Piemontē $target"
 
 #: pkg/storaged/jobs-panel.jsx:35
 msgid "Unmounting $target"
@@ -6691,7 +6807,7 @@ msgstr "Dzēš $target"
 
 #: pkg/storaged/jobs-panel.jsx:41
 msgid "Creating filesystem on $target"
-msgstr "Izveido failu sistēmu ierīcē $target"
+msgstr "Izveido datņu sistēmu ierīcē $target"
 
 #: pkg/storaged/jobs-panel.jsx:42
 msgid "Setting up loop device $target"
@@ -7091,7 +7207,7 @@ msgstr "Instalē pakotnes"
 
 #: pkg/storaged/lvm2/create-logical-volume-dialog.jsx:49
 msgid "Block device for filesystems"
-msgstr "Bloka ierīce failu sistēmām"
+msgstr "Bloka ierīce datņu sistēmām"
 
 #: pkg/storaged/lvm2/create-logical-volume-dialog.jsx:51
 msgid "Pool for thinly provisioned volumes"
@@ -7103,7 +7219,7 @@ msgstr "Lineārs"
 
 #: pkg/storaged/lvm2/create-logical-volume-dialog.jsx:94
 msgid "VDO filesystem volume (compression/deduplication)"
-msgstr "VDO failu sistēmas sējums (saspiešana/deduplikācija)"
+msgstr "VDO datņu sistēmas sējums (saspiešana/deduplikācija)"
 
 #: pkg/storaged/lvm2/create-logical-volume-dialog.jsx:133
 msgid ""
@@ -7292,7 +7408,7 @@ msgid ""
 "This volume group contains the root filesystem. Renaming it might require "
 "further changes to the bootloader configuration or kernel command line."
 msgstr ""
-"Šajā sējumu grupā ir saknes failu sistēma. Pārdēvēšanai var būt vajadzīgas "
+"Šajā sējumu grupā ir saknes datņu sistēma. Pārdēvēšanai var būt vajadzīgas "
 "papildu izmaiņas sāknētāja konfigurācijā vai kodola komandrindā."
 
 #: pkg/storaged/lvm2/volume-group.jsx:84
@@ -7404,7 +7520,7 @@ msgstr "šifrēšana"
 
 #: pkg/storaged/manifest.json:0
 msgid "filesystem"
-msgstr "failu sistēma"
+msgstr "datņu sistēma"
 
 #: pkg/storaged/manifest.json:0
 msgid "fstab"
@@ -7428,7 +7544,7 @@ msgstr "mkfs"
 
 #: pkg/storaged/manifest.json:0 pkg/storaged/utils.js:866
 msgid "mount"
-msgstr "montēt"
+msgstr "piemontēt"
 
 #: pkg/storaged/manifest.json:0
 msgid "nbde"
@@ -7741,11 +7857,11 @@ msgstr "Montēšanas punktam jāsākas ar „/”."
 
 #: pkg/storaged/nfs/nfs.jsx:157
 msgid "Mount at boot"
-msgstr "Montēt sāknēšanas laikā"
+msgstr "Piemontēt sāknēšanas laikā"
 
 #: pkg/storaged/nfs/nfs.jsx:229
 msgid "Unable to unmount filesystem"
-msgstr "Neizdodas atmontēt failu sistēmu"
+msgstr "Neizdodas atmontēt datņu sistēmu"
 
 #: pkg/storaged/nfs/nfs.jsx:231
 msgid "Stop and unmount"
@@ -7922,7 +8038,7 @@ msgstr "Linux maiņatmiņas vieta"
 #: pkg/storaged/partitions/partition.jsx:112
 #: pkg/storaged/partitions/partition.jsx:119
 msgid "Linux filesystem data"
-msgstr "Linux failu sistēmas dati"
+msgstr "Linux datņu sistēmas dati"
 
 #: pkg/storaged/partitions/partition.jsx:113
 #: pkg/storaged/partitions/partition.jsx:120
@@ -8031,11 +8147,11 @@ msgstr "Pārpiešķiršana"
 
 #: pkg/storaged/stratis/filesystem.jsx:60
 msgid "Create a snapshot of filesystem $0"
-msgstr "Izveidot failu sistēmas $0 momentuzņēmumu"
+msgstr "Izveidot datņu sistēmas $0 momentuzņēmumu"
 
 #: pkg/storaged/stratis/filesystem.jsx:81
 msgid "Create snapshot and mount"
-msgstr "Izveidot momentuzņēmumu un montēt"
+msgstr "Izveidot momentuzņēmumu un piemontēt"
 
 #: pkg/storaged/stratis/filesystem.jsx:82
 msgid "Create snapshot only"
@@ -8047,11 +8163,11 @@ msgstr "Apstiprināt $0 dzēšanu"
 
 #: pkg/storaged/stratis/filesystem.jsx:113
 msgid "Deleting a filesystem will delete all data in it."
-msgstr "Failu sistēmas dzēšana izdzēsīs visus tās datus."
+msgstr "Datņu sistēmas dzēšana izdzēsīs visus tās datus."
 
 #: pkg/storaged/stratis/filesystem.jsx:132 pkg/storaged/stratis/pool.jsx:367
 msgid "Stratis filesystem"
-msgstr "Stratis failu sistēma"
+msgstr "Stratis datņu sistēma"
 
 #: pkg/storaged/stratis/filesystem.jsx:152
 msgid "Snapshot"
@@ -8059,15 +8175,15 @@ msgstr "Momentuzņēmums"
 
 #: pkg/storaged/stratis/filesystem.jsx:174
 msgid "Rename filesystem"
-msgstr "Pārdēvēt failu sistēmu"
+msgstr "Pārdēvēt datņu sistēmu"
 
 #: pkg/storaged/stratis/filesystem.jsx:194
 msgid "Set limit of virtual filesystem size"
-msgstr "Iestatīt virtuālās failu sistēmas izmēra ierobežojumu"
+msgstr "Iestatīt virtuālās datņu sistēmas izmēra ierobežojumu"
 
 #: pkg/storaged/stratis/filesystem.jsx:202
 msgid "Limit virtual filesystem size"
-msgstr "Ierobežot virtuālās failu sistēmas izmēru"
+msgstr "Ierobežot virtuālās datņu sistēmas izmēru"
 
 #: pkg/storaged/stratis/filesystem.jsx:205
 #: pkg/storaged/stratis/filesystem.jsx:251
@@ -8123,7 +8239,7 @@ msgstr "Vismaz vienai neinteraktīvajai atbloķēšanas metodei jādarbojas."
 
 #: pkg/storaged/stratis/pool.jsx:361
 msgid "Create filesystem"
-msgstr "Izveidot failu sistēmu"
+msgstr "Izveidot datņu sistēmu"
 
 #: pkg/storaged/stratis/pool.jsx:374
 msgid "Set initial size"
@@ -8175,11 +8291,11 @@ msgstr "Šifrēšanas marķieri"
 
 #: pkg/storaged/stratis/pool.jsx:596
 msgid "Stratis filesystems"
-msgstr "Stratis failu sistēmas"
+msgstr "Stratis datņu sistēmas"
 
 #: pkg/storaged/stratis/pool.jsx:603
 msgid "Create new filesystem"
-msgstr "Izveidot jaunu failu sistēmu"
+msgstr "Izveidot jaunu datņu sistēmu"
 
 #: pkg/storaged/stratis/pool.jsx:628
 msgid "This pool does not use all the space on its block devices."
@@ -8208,11 +8324,11 @@ msgstr "Skatīt žurnālus"
 
 #: pkg/storaged/stratis/pool.jsx:655
 msgid "No filesystems"
-msgstr "Nav failu sistēmu"
+msgstr "Nav datņu sistēmu"
 
 #: pkg/storaged/stratis/pool.jsx:656
 msgid "Stratis filesystems pool"
-msgstr "Stratis failu sistēmu pūls"
+msgstr "Stratis datņu sistēmu pūls"
 
 #: pkg/storaged/stratis/pool.jsx:675
 msgid ""
@@ -8289,7 +8405,7 @@ msgid ""
 "Virtual filesystem sizes are larger than the pool. Overprovisioning can not "
 "be disabled."
 msgstr ""
-"Virtuālo failu sistēmu izmēri ir lielāki par pūlu. Pārpiešķiršanu nevar "
+"Virtuālo datņu sistēmu izmēri ir lielāki par pūlu. Pārpiešķiršanu nevar "
 "atspējot."
 
 #: pkg/storaged/stratis/pool.jsx:1051
@@ -8322,7 +8438,7 @@ msgstr "Pūls ar šādu nosaukumu jau eksistē."
 
 #: pkg/storaged/stratis/utils.jsx:106
 msgid "A filesystem with this name exists already in this pool."
-msgstr "Šajā pūlā jau eksistē failu sistēma ar šādu nosaukumu."
+msgstr "Šajā pūlā jau eksistē datņu sistēma ar šādu nosaukumu."
 
 #: pkg/storaged/utils.js:161
 msgctxt "format-bytes"
@@ -8587,11 +8703,11 @@ msgstr "Filtri"
 
 #: pkg/systemd/logs.jsx:238
 msgid "Pause"
-msgstr "Pauze"
+msgstr "Pauzēt"
 
 #: pkg/systemd/logs.jsx:238
 msgid "Resume"
-msgstr "Turpināt"
+msgstr "Atsākt"
 
 #: pkg/systemd/logs.jsx:266
 msgid "All"
@@ -8684,15 +8800,15 @@ msgstr ""
 "laukiem — ar atstarpēm atdalītām vērtībām formā LAUKS=VĒRTĪBA, kur vērtība "
 "var būt ar komatiem atdalīts iespējamo vērtību saraksts."
 
-#: pkg/systemd/logs.jsx:365 pkg/systemd/terminal.jsx:263
+#: pkg/systemd/logs.jsx:366 pkg/systemd/terminal.jsx:264
 msgid "Reset"
 msgstr "Atiestatīt"
 
-#: pkg/systemd/logs.jsx:372
+#: pkg/systemd/logs.jsx:373
 msgid "journalctl manpage"
 msgstr "journalctl rokasgrāmatas lapa"
 
-#: pkg/systemd/logs.jsx:374
+#: pkg/systemd/logs.jsx:375
 msgid "Successfully copied to clipboard"
 msgstr "Veiksmīgi nokopēts starpliktuvē"
 
@@ -8879,7 +8995,7 @@ msgstr "ram"
 
 #: pkg/systemd/manifest.json:0
 msgid "restart"
-msgstr "restartēt"
+msgstr "pārstartēt"
 
 #: pkg/systemd/manifest.json:0
 msgid "serial"
@@ -9149,7 +9265,7 @@ msgstr "Rediģēt /etc/motd"
 
 #: pkg/systemd/overview-cards/motdCard.jsx:56
 msgid "Failed to save changes in /etc/motd"
-msgstr "Neizdevās saglabāt izmaiņas failā /etc/motd"
+msgstr "Neizdevās saglabāt izmaiņas datnē /etc/motd"
 
 #: pkg/systemd/overview-cards/motdCard.jsx:103
 msgid "Edit motd"
@@ -9408,7 +9524,7 @@ msgstr "Pārlādēt"
 
 #: pkg/systemd/service-details.jsx:131
 msgid "Restart"
-msgstr "Restartēt"
+msgstr "Pārstartēt"
 
 #: pkg/systemd/service-details.jsx:167
 msgid "Clear 'Failed to start'"
@@ -9596,7 +9712,7 @@ msgstr "Nosacījums $0=$1 netika izpildīts"
 
 #: pkg/systemd/service-details.jsx:688
 msgid "Deletion will remove the following files:"
-msgstr "Dzēšana noņems šos failus:"
+msgstr "Dzēšana noņems šīs datnes:"
 
 #: pkg/systemd/service-details.jsx:700 pkg/systemd/services-list.jsx:89
 msgid "Pinned unit"
@@ -9764,7 +9880,7 @@ msgstr "Aktivitātes stāvoklis"
 #: pkg/systemd/services.jsx:841 pkg/systemd/services.jsx:845
 #: pkg/systemd/services.jsx:847
 msgid "File state"
-msgstr "Faila stāvoklis"
+msgstr "Datnes stāvoklis"
 
 #: pkg/systemd/services.jsx:866
 msgid "$0 filters applied"
@@ -9776,7 +9892,7 @@ msgstr "Tīmekļa konsole darbojas ierobežotās piekļuves režīmā."
 
 #: pkg/systemd/terminal.jsx:150
 msgid "$0 is not a directory"
-msgstr "$0 nav direktorija"
+msgstr "$0 nav mape"
 
 #: pkg/systemd/terminal.jsx:154
 msgid "$0 does not exist"
@@ -9798,39 +9914,39 @@ msgstr "Palielināt par vienu"
 msgid "Appearance"
 msgstr "Izskats"
 
-#: pkg/systemd/terminal.jsx:252
+#: pkg/systemd/terminal.jsx:253
 msgid "Black"
 msgstr "Melns"
 
-#: pkg/systemd/terminal.jsx:255
+#: pkg/systemd/terminal.jsx:256
 msgid "White"
 msgstr "Balts"
 
-#: pkg/systemd/terminal.jsx:272
+#: pkg/systemd/terminal.jsx:273
 msgid "Unable to open directory"
-msgstr "Neizdodas atvērt direktoriju"
+msgstr "Neizdodas atvērt mapi"
 
-#: pkg/systemd/terminal.jsx:280
+#: pkg/systemd/terminal.jsx:281
 msgid "Running process prevents directory change"
-msgstr "Darbojošs process neļauj mainīt direktoriju"
+msgstr "Darbojošs process neļauj mainīt mapi"
 
-#: pkg/systemd/terminal.jsx:286
+#: pkg/systemd/terminal.jsx:287
 msgid "Change directory"
-msgstr "Mainīt direktoriju"
+msgstr "Mainīt mapi"
 
-#: pkg/systemd/terminal.jsx:290
+#: pkg/systemd/terminal.jsx:291
 msgid ""
 "Changing the directory will forcefully stop the currently running process. "
 "The process can also be stopped manually in the terminal before continuing."
 msgstr ""
-"Direktorijas maiņa piespiedu kārtā apturēs pašlaik darbojošos procesu. "
-"Procesu pirms turpināšanas var apturēt arī manuāli terminālī."
+"Mapes maiņa piespiedu kārtā apturēs pašlaik darbojošos procesu. Procesu "
+"pirms turpināšanas var apturēt arī manuāli terminālī."
 
-#: pkg/systemd/terminal.jsx:298
+#: pkg/systemd/terminal.jsx:299
 msgid "Terminal not available"
 msgstr "Terminālis nav pieejams"
 
-#: pkg/systemd/terminal.jsx:298
+#: pkg/systemd/terminal.jsx:299
 msgid "This browser does not support WebGL2."
 msgstr "Šis pārlūks neatbalsta WebGL2."
 
@@ -10094,11 +10210,11 @@ msgstr "Pilns vārds"
 
 #: pkg/users/account-create-dialog.js:70 pkg/users/account-details.js:344
 msgid "Home directory"
-msgstr "Mājas direktorija"
+msgstr "Mājas mape"
 
 #: pkg/users/account-create-dialog.js:74
 msgid "Path to directory"
-msgstr "Ceļš uz direktoriju"
+msgstr "Ceļš uz mapi"
 
 #: pkg/users/account-create-dialog.js:79 pkg/users/account-details.js:347
 msgid "Shell"
@@ -10150,7 +10266,7 @@ msgstr "Nav norādīts īstais vārds"
 
 #: pkg/users/account-create-dialog.js:158 pkg/users/account-details.js:146
 msgid "The full name must not contain colons."
-msgstr "Pilnajā vārdā nedrīkst būt koli."
+msgstr "Pilnā vārdā nedrīkst būt koli."
 
 #: pkg/users/account-create-dialog.js:167
 msgid "User ID must be a positive integer"
@@ -10182,15 +10298,14 @@ msgstr "Parole ir garāka par 256 rakstzīmēm"
 
 #: pkg/users/account-create-dialog.js:364
 msgid "$0 is an existing file"
-msgstr "$0 ir esošs fails"
+msgstr "$0 ir esoša datne"
 
 #: pkg/users/account-create-dialog.js:373
 msgid ""
 "The home directory $0 already exists. Its ownership will be changed to the "
 "new user."
 msgstr ""
-"Mājas direktorija $0 jau eksistē. Tās īpašnieks tiks mainīts uz jauno "
-"lietotāju."
+"Mājas mape $0 jau eksistē. Tās īpašnieks tiks mainīts uz jauno lietotāju."
 
 #: pkg/users/account-create-dialog.js:452 pkg/users/accounts-list.js:411
 msgid "Create new account"
@@ -10198,7 +10313,7 @@ msgstr "Izveidot jaunu kontu"
 
 #: pkg/users/account-create-dialog.js:493
 msgid "Create and change ownership of home directory"
-msgstr "Izveidot mājas direktoriju un mainīt tās īpašnieku"
+msgstr "Izveidot mājas mapi un mainīt tās īpašnieku"
 
 #: pkg/users/account-create-dialog.js:518
 msgid "Create account with weak password"
@@ -10366,7 +10481,7 @@ msgstr "Meklēt pēc vārda, grupas vai ID"
 
 #: pkg/users/authorized-keys-panel.js:27
 msgid "Paste the contents of your public SSH key file here"
-msgstr "Ielīmējiet šeit sava publiskās SSH atslēgas faila saturu"
+msgstr "Ielīmējiet šeit savas publiskās SSH atslēgas datnes saturu"
 
 #: pkg/users/authorized-keys-panel.js:47
 msgid "Add public key"
@@ -10409,7 +10524,7 @@ msgstr "Norādītā atslēga nav derīga."
 
 #: pkg/users/delete-account-dialog.js:19
 msgid "Delete files"
-msgstr "Dzēst failus"
+msgstr "Dzēst datnes"
 
 #: pkg/users/delete-group-dialog.js:19
 msgid "Permanently delete $0 group?"
@@ -10642,7 +10757,7 @@ msgid ""
 "This tool manages local storage, such as filesystems, LVM2 volume groups, "
 "and NFS mounts."
 msgstr ""
-"Šis rīks pārvalda lokālo krātuvi, piemēram, failu sistēmas, LVM2 sējumu "
+"Šis rīks pārvalda lokālo krātuvi, piemēram, datņu sistēmas, LVM2 sējumu "
 "grupas un NFS montējumus."
 
 #: src/systemd/org.cockpit-project.cockpit-bridge.policy.in:10

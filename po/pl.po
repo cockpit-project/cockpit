@@ -11,11 +11,11 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-29 02:47+0000\n"
+"POT-Creation-Date: 2026-12-07 02:47+0000\n"
 "PO-Revision-Date: 2024-06-14 18:36+0000\n"
 "Last-Translator: Wojciech Teichert <wojtekt99@gmail.com>\n"
 "Language-Team: Polish <https://translate.fedoraproject.org/projects/cockpit/"
-"main/pl/>\n"
+"cockpit/pl/>\n"
 "Language: pl\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -138,9 +138,11 @@ msgstr "Oczekiwanie, aż inne programy skończą korzystać z menedżera pakiet
 #: pkg/kdump/kdump-view.jsx:358 pkg/lib/cockpit-components-dialog.jsx:114
 #: pkg/lib/cockpit-components-shutdown.jsx:223
 #: pkg/lib/cockpit-connect-ssh.tsx:175 pkg/lib/cockpit-connect-ssh.tsx:488
-#: pkg/lib/cockpit/dialog.tsx:1612 pkg/lib/superuser-dialogs.tsx:213
+#: pkg/lib/cockpit/dialog.tsx:1624 pkg/lib/superuser-dialogs.tsx:213
 #: pkg/lib/superuser-dialogs.tsx:250 pkg/lib/superuser-dialogs.tsx:306
-#: pkg/metrics/metrics.jsx:1490 pkg/networkmanager/dialogs-common.jsx:146
+#: pkg/metrics/metrics.jsx:1490
+#: pkg/networkmanager/anaconda/anaconda-wireless-dialog.tsx:252
+#: pkg/networkmanager/dialogs-common.jsx:146
 #: pkg/networkmanager/firewall.jsx:728 pkg/networkmanager/firewall.jsx:918
 #: pkg/networkmanager/firewall.jsx:942 pkg/packagekit/autoupdates.jsx:441
 #: pkg/packagekit/kpatch.tsx:331 pkg/packagekit/restartservices-dialog.tsx:125
@@ -157,7 +159,7 @@ msgstr "Oczekiwanie, aż inne programy skończą korzystać z menedżera pakiet
 #: pkg/systemd/overview-cards/realmd.jsx:441
 #: pkg/systemd/overview-cards/tuned-dialog.jsx:311
 #: pkg/systemd/service-details.jsx:82 pkg/systemd/service-details.jsx:804
-#: pkg/systemd/terminal.jsx:287 pkg/systemd/timer-dialog.jsx:376
+#: pkg/systemd/terminal.jsx:288 pkg/systemd/timer-dialog.jsx:376
 msgid "Cancel"
 msgstr "Anuluj"
 
@@ -314,7 +316,7 @@ msgstr ""
 "Wyniki awarii zostaną skopiowane przez $0 do $1 jako $2, jeśli kdump jest "
 "właściwie skonfigurowane."
 
-#: pkg/kdump/kdump-view.jsx:466 pkg/metrics/metrics.jsx:1969
+#: pkg/kdump/kdump-view.jsx:466 pkg/metrics/metrics.jsx:1970
 #: pkg/storaged/storaged.jsx:52 pkg/systemd/logDetails.jsx:105
 #: pkg/systemd/logsJournal.jsx:259 pkg/systemd/service.jsx:118
 #: pkg/systemd/services.jsx:676 pkg/users/account-details.js:206
@@ -369,9 +371,10 @@ msgstr "Zdalnie przez CIFS/SMB"
 msgid "No configuration found"
 msgstr "Nie odnaleziono konfiguracji"
 
-#: pkg/kdump/kdump-view.jsx:504 pkg/networkmanager/firewall.jsx:103
-#: pkg/packagekit/autoupdates.jsx:519 pkg/packagekit/kpatch.tsx:242
-#: pkg/shell/hosts.tsx:247 pkg/shell/nav.tsx:413
+#: pkg/kdump/kdump-view.jsx:504
+#: pkg/networkmanager/anaconda/anaconda-network-interface.tsx:137
+#: pkg/networkmanager/firewall.jsx:103 pkg/packagekit/autoupdates.jsx:519
+#: pkg/packagekit/kpatch.tsx:242 pkg/shell/hosts.tsx:247 pkg/shell/nav.tsx:413
 #: pkg/storaged/crypto/keyslots.jsx:733 pkg/storaged/nfs/nfs.jsx:298
 #: pkg/systemd/service-details.jsx:148
 msgid "Edit"
@@ -382,7 +385,7 @@ msgid "Reading..."
 msgstr "Odczytywanie…"
 
 #: pkg/kdump/kdump-view.jsx:516 pkg/networkmanager/firewall.jsx:867
-#: pkg/networkmanager/network-interface.jsx:187
+#: pkg/networkmanager/network-interface.jsx:84
 #: pkg/systemd/overview-cards/tuned-dialog.jsx:213
 msgid "None"
 msgstr "Brak"
@@ -618,7 +621,7 @@ msgid "View all logs"
 msgstr "Wszystkie dzienniki"
 
 #: pkg/lib/cockpit-components-modifications.tsx:65
-#: pkg/storaged/crypto/tang.jsx:131 pkg/systemd/logs.jsx:376
+#: pkg/storaged/crypto/tang.jsx:131 pkg/systemd/logs.jsx:377
 msgid "Copy to clipboard"
 msgstr "Skopiuj do schowka"
 
@@ -697,13 +700,13 @@ msgstr "Ustaw hasło"
 msgid "Weak password"
 msgstr "Ustaw słabe hasło"
 
-#: pkg/lib/cockpit-components-password.tsx:135 pkg/lib/cockpit/dialog.tsx:1777
+#: pkg/lib/cockpit-components-password.tsx:135 pkg/lib/cockpit/dialog.tsx:1789
 #, fuzzy
 #| msgid "Use password"
 msgid "Hide password"
 msgstr "Użycie hasła"
 
-#: pkg/lib/cockpit-components-password.tsx:135 pkg/lib/cockpit/dialog.tsx:1777
+#: pkg/lib/cockpit-components-password.tsx:135 pkg/lib/cockpit/dialog.tsx:1789
 #, fuzzy
 #| msgid "New password"
 msgid "Show password"
@@ -1108,7 +1111,8 @@ msgstr "Uwierzytelnienie"
 
 #: pkg/lib/cockpit-connect-ssh.tsx:432 pkg/lib/cockpit-connect-ssh.tsx:442
 #: pkg/lib/superuser-dialogs.tsx:176
-#: pkg/networkmanager/network-interface.jsx:195 pkg/shell/credentials.tsx:113
+#: pkg/networkmanager/anaconda/anaconda-wireless-dialog.tsx:236
+#: pkg/networkmanager/network-interface.jsx:156 pkg/shell/credentials.tsx:113
 #: pkg/shell/credentials.tsx:172 pkg/shell/credentials.tsx:296
 #: pkg/shell/hosts_dialog.jsx:1036 pkg/shell/hosts_dialog.jsx:1045
 #: pkg/static/login.html:113 pkg/storaged/iscsi/create-dialog.jsx:20
@@ -1212,14 +1216,20 @@ msgstr "Cockpit nie może skontaktować się z podanym komputerem."
 msgid "Too much data"
 msgstr "Za dużo danych"
 
-#: pkg/lib/cockpit/dialog.tsx:1500
+#: pkg/lib/cockpit/dialog.tsx:1512
 msgid "Error during initialization"
 msgstr ""
 
-#: pkg/lib/cockpit/dialog.tsx:1524 pkg/lib/cockpit/dialog.tsx:1527
+#: pkg/lib/cockpit/dialog.tsx:1536 pkg/lib/cockpit/dialog.tsx:1539
 #: pkg/networkmanager/interfaces.js:895 pkg/storaged/mdraid/mdraid-disk.jsx:57
 msgid "Failed"
 msgstr "Niepowodzenie"
+
+#: pkg/lib/cockpit/dialog.tsx:2008
+#, fuzzy
+#| msgid "No connection available"
+msgid "No options available"
+msgstr "Brak dostępnego połączenia"
 
 #: pkg/lib/cockpit/react/FileChooser.tsx:178
 msgid "Home"
@@ -1289,7 +1299,7 @@ msgstr "Wyczyść wszystkie filtry"
 msgid "Filter by name"
 msgstr "Filtrowanie według nazwy"
 
-#: pkg/lib/cockpit/react/FileChooser.tsx:571 pkg/systemd/logs.jsx:362
+#: pkg/lib/cockpit/react/FileChooser.tsx:571 pkg/systemd/logs.jsx:363
 msgid "Type to filter"
 msgstr "Filtrowanie"
 
@@ -1417,9 +1427,9 @@ msgstr "Inne"
 #: pkg/lib/machine-info.js:223 pkg/lib/machine-info.js:225
 #: pkg/lib/machine-info.js:232 pkg/lib/machine-info.js:234
 #: pkg/lib/machine-info.js:238 pkg/networkmanager/interfaces.js:538
-#: pkg/networkmanager/interfaces.js:911 pkg/networkmanager/interfaces.js:1163
-#: pkg/networkmanager/network-interface.jsx:402
-#: pkg/networkmanager/network-interface.jsx:404 pkg/storaged/swap/swap.jsx:102
+#: pkg/networkmanager/interfaces.js:911 pkg/networkmanager/interfaces.js:1165
+#: pkg/networkmanager/network-interface.jsx:320
+#: pkg/networkmanager/network-interface.jsx:322 pkg/storaged/swap/swap.jsx:102
 #: pkg/systemd/hw-detect.js:71 pkg/systemd/hw-detect.js:80
 #: pkg/systemd/hw-detect.js:87 pkg/systemd/hw-detect.js:90
 #: pkg/systemd/hw-detect.js:97 pkg/systemd/hw-detect.js:98
@@ -1725,7 +1735,7 @@ msgstr ""
 msgid "in less than a minute"
 msgstr ""
 
-#: pkg/metrics/index.html:8 pkg/metrics/metrics.jsx:1994
+#: pkg/metrics/index.html:8 pkg/metrics/metrics.jsx:1995
 msgid "Metrics and history"
 msgstr "Statystyki i historia"
 
@@ -1933,7 +1943,7 @@ msgstr "Top 5 usług używających dysku"
 
 #: pkg/metrics/metrics.jsx:929 pkg/metrics/metrics.jsx:1553
 #: pkg/metrics/metrics.jsx:1924 pkg/metrics/metrics.jsx:1937
-#: pkg/networkmanager/network-interface.jsx:1092
+#: pkg/networkmanager/network-interface.jsx:987
 msgid "Network"
 msgstr "Sieć"
 
@@ -2089,50 +2099,222 @@ msgstr "Użycie pamięci/wymiany"
 msgid "Usage"
 msgstr "Użycie"
 
-#: pkg/metrics/metrics.jsx:1970
+#: pkg/metrics/metrics.jsx:1971
 msgid "Load earlier data"
 msgstr "Wczytaj wcześniejsze dane"
 
-#: pkg/metrics/metrics.jsx:1993 pkg/systemd/hwinfo.jsx:297
+#: pkg/metrics/metrics.jsx:1994 pkg/systemd/hwinfo.jsx:297
 #: pkg/systemd/manifest.json:0
 msgid "Overview"
 msgstr "Przegląd"
 
 #: pkg/networkmanager/anaconda/anaconda-main.tsx:37
+#: pkg/networkmanager/anaconda/anaconda-network-interface.tsx:192
 #, fuzzy
 #| msgid "Connect"
 msgid "Connected"
 msgstr "Połącz"
 
-#: pkg/networkmanager/anaconda/anaconda-main.tsx:37 pkg/shell/failures.tsx:97
+#: pkg/networkmanager/anaconda/anaconda-main.tsx:37
+#: pkg/networkmanager/anaconda/anaconda-network-interface.tsx:192
+#: pkg/networkmanager/anaconda/anaconda-network-interface.tsx:267
+#: pkg/shell/failures.tsx:97
 msgid "Disconnected"
 msgstr "Rozłączono"
 
-#: pkg/networkmanager/anaconda/anaconda-main.tsx:106
+#: pkg/networkmanager/anaconda/anaconda-main.tsx:104
 msgid "Wireless"
 msgstr ""
 
-#: pkg/networkmanager/anaconda/anaconda-main.tsx:109
+#: pkg/networkmanager/anaconda/anaconda-main.tsx:107
 #, fuzzy
 #| msgid "WireGuard"
 msgid "Wired"
 msgstr "WireGuard"
 
-#: pkg/networkmanager/anaconda/anaconda-main.tsx:112
+#: pkg/networkmanager/anaconda/anaconda-main.tsx:110
 #, fuzzy
 #| msgid "Network bond"
 msgid "No networks found"
 msgstr "Wiązanie sieciowe"
 
-#: pkg/networkmanager/anaconda/anaconda-main.tsx:126
+#: pkg/networkmanager/anaconda/anaconda-main.tsx:118
 #, fuzzy
 #| msgid "No data available"
 msgid "No interface selected"
 msgstr "Brak dostępnych danych"
 
-#: pkg/networkmanager/anaconda/anaconda-main.tsx:127
+#: pkg/networkmanager/anaconda/anaconda-main.tsx:119
 msgid "Select a network interface to configure the connection."
 msgstr ""
+
+#: pkg/networkmanager/anaconda/anaconda-network-interface.tsx:70
+#: pkg/networkmanager/network-interface.jsx:407
+msgid "Unknown configuration"
+msgstr "Nieznana konfiguracja"
+
+#: pkg/networkmanager/anaconda/anaconda-network-interface.tsx:75
+#: pkg/networkmanager/anaconda/anaconda-network-interface.tsx:77
+#, fuzzy
+#| msgid "Configure"
+msgid "Not configured"
+msgstr "Skonfiguruj"
+
+#: pkg/networkmanager/anaconda/anaconda-network-interface.tsx:98
+#: pkg/networkmanager/network-main.jsx:196
+#: pkg/networkmanager/network-main.jsx:212
+msgid "IP address"
+msgstr "Adres IP"
+
+#: pkg/networkmanager/anaconda/anaconda-network-interface.tsx:103
+#, fuzzy
+#| msgid "Gateway"
+msgid "Default gateway"
+msgstr "Brama"
+
+#: pkg/networkmanager/anaconda/anaconda-network-interface.tsx:108
+#: pkg/networkmanager/ip-settings.jsx:289
+msgid "DNS"
+msgstr "DNS"
+
+#: pkg/networkmanager/anaconda/anaconda-network-interface.tsx:126
+msgid "IP configuration"
+msgstr "Konfiguracja IP"
+
+#: pkg/networkmanager/anaconda/anaconda-network-interface.tsx:187
+#: pkg/networkmanager/interfaces.js:877 pkg/networkmanager/interfaces.js:1628
+#: pkg/networkmanager/interfaces.js:1635
+#: pkg/networkmanager/network-interface.jsx:377
+msgid "Inactive"
+msgstr "Nieaktywne"
+
+#: pkg/networkmanager/anaconda/anaconda-network-interface.tsx:216
+#, fuzzy
+#| msgid "Run unattended installation"
+msgid "Enable device during installation"
+msgstr "Uruchom nienadzorowaną instalację"
+
+#: pkg/networkmanager/anaconda/anaconda-network-interface.tsx:228
+#, fuzzy
+#| msgid "Unlock automatically on boot"
+msgid "Connect automatically on reboot"
+msgstr "Automatyczne odblokowywanie podczas uruchamiania"
+
+#: pkg/networkmanager/anaconda/anaconda-network-interface.tsx:249
+#, fuzzy
+#| msgid "after network"
+msgid "Join another network"
+msgstr "po sieci"
+
+#: pkg/networkmanager/anaconda/anaconda-network-interface.tsx:260
+#: pkg/networkmanager/network-interface.jsx:386 pkg/packagekit/updates.jsx:1066
+#: pkg/systemd/service-details.jsx:727
+msgid "Status"
+msgstr "Stan"
+
+#: pkg/networkmanager/anaconda/anaconda-network-interface.tsx:266
+#, fuzzy
+#| msgid "Network bond"
+msgid "Network joined"
+msgstr "Wiązanie sieciowe"
+
+#: pkg/networkmanager/anaconda/anaconda-network-interface.tsx:273
+#, fuzzy
+#| msgid "Security"
+msgid "Security type"
+msgstr "Zabezpieczenia"
+
+#: pkg/networkmanager/anaconda/anaconda-network-interface.tsx:279
+msgid "IP settings"
+msgstr "Ustawienia IP"
+
+#: pkg/networkmanager/anaconda/anaconda-network-interface.tsx:281
+#: pkg/networkmanager/network-interface.jsx:690
+msgid "IPv4"
+msgstr "IPv4"
+
+#: pkg/networkmanager/anaconda/anaconda-network-interface.tsx:289
+#: pkg/networkmanager/network-interface.jsx:691
+msgid "IPv6"
+msgstr "IPv6"
+
+#: pkg/networkmanager/anaconda/anaconda-wireless-dialog.tsx:85
+#, fuzzy
+#| msgid "Select method"
+msgid "Select a network"
+msgstr "Wybierz metodę"
+
+#: pkg/networkmanager/anaconda/anaconda-wireless-dialog.tsx:104
+#: pkg/networkmanager/network-interface.jsx:106
+#, fuzzy
+#| msgid "The password can not be empty"
+msgid "Password can not be empty"
+msgstr "Hasło nie może być puste"
+
+#: pkg/networkmanager/anaconda/anaconda-wireless-dialog.tsx:112
+#: pkg/networkmanager/network-interface.jsx:100
+#, fuzzy
+#| msgid "Name can not be empty."
+msgid "SSID can not be empty"
+msgstr "Nazwa nie może być pusta."
+
+#: pkg/networkmanager/anaconda/anaconda-wireless-dialog.tsx:132
+#, fuzzy
+#| msgid "Connecting to the machine"
+msgid "Connect to a hidden network"
+msgstr "Łączenie z komputerem"
+
+#: pkg/networkmanager/anaconda/anaconda-wireless-dialog.tsx:153
+#, fuzzy
+#| msgid "security"
+msgid "Secured"
+msgstr "bezpieczeństwo"
+
+#: pkg/networkmanager/anaconda/anaconda-wireless-dialog.tsx:154
+#: pkg/networkmanager/utils.ts:485
+#, fuzzy
+#| msgid "security"
+msgid "Unsecured"
+msgstr "bezpieczeństwo"
+
+#: pkg/networkmanager/anaconda/anaconda-wireless-dialog.tsx:191
+#: pkg/networkmanager/network-interface.jsx:124
+#, fuzzy
+#| msgid "Failed to add zone"
+msgid "Failed to connect"
+msgstr "Dodanie strefy się nie powiodło"
+
+#: pkg/networkmanager/anaconda/anaconda-wireless-dialog.tsx:193
+#: pkg/networkmanager/network-interface.jsx:126
+#, fuzzy
+#| msgid "Key password"
+msgid "Check your password."
+msgstr "Hasło klucza"
+
+#: pkg/networkmanager/anaconda/anaconda-wireless-dialog.tsx:213
+#, fuzzy
+#| msgid "$0 network"
+msgid "Join a network"
+msgstr "Sieć $0"
+
+#: pkg/networkmanager/anaconda/anaconda-wireless-dialog.tsx:225
+#: pkg/networkmanager/network-interface.jsx:144
+#, fuzzy
+#| msgid "Network usage"
+msgid "Network name"
+msgstr "Użycie sieci"
+
+#: pkg/networkmanager/anaconda/anaconda-wireless-dialog.tsx:228
+#: pkg/networkmanager/network-interface.jsx:148
+msgid "Security"
+msgstr "Zabezpieczenia"
+
+#: pkg/networkmanager/anaconda/anaconda-wireless-dialog.tsx:249
+#: pkg/networkmanager/network-interface.jsx:165
+#: pkg/networkmanager/network-interface.jsx:886
+#: pkg/networkmanager/network-interface.jsx:887 pkg/shell/hosts_dialog.jsx:272
+msgid "Connect"
+msgstr "Połącz"
 
 #: pkg/networkmanager/bond.jsx:29 pkg/networkmanager/team.jsx:26
 msgid "Round robin"
@@ -2200,8 +2382,7 @@ msgstr "Interfejsy"
 msgid "MAC"
 msgstr "MAC"
 
-#: pkg/networkmanager/bond.jsx:164
-#: pkg/networkmanager/network-interface.jsx:1093
+#: pkg/networkmanager/bond.jsx:164 pkg/networkmanager/network-interface.jsx:988
 msgid "Mode"
 msgstr "Tryb"
 
@@ -2355,8 +2536,8 @@ msgstr "Zapisanie ustawień się nie powiodło"
 msgid "Add"
 msgstr "Dodaj"
 
-#: pkg/networkmanager/dialogs-common.jsx:242
-#: pkg/networkmanager/network-interface.jsx:553
+#: pkg/networkmanager/dialogs-common.jsx:245
+#: pkg/networkmanager/network-interface.jsx:470
 #: pkg/storaged/btrfs/volume.jsx:178 pkg/storaged/crypto/encryption.jsx:220
 #: pkg/storaged/crypto/encryption.jsx:223
 #: pkg/storaged/filesystem/filesystem.jsx:134
@@ -2372,7 +2553,7 @@ msgstr "Dodaj"
 msgid "edit"
 msgstr "modyfikuj"
 
-#: pkg/networkmanager/dialogs-common.jsx:304
+#: pkg/networkmanager/dialogs-common.jsx:307
 msgid ""
 "Creating this $0 will break the connection to the server, and will make the "
 "administration UI unavailable."
@@ -2380,7 +2561,7 @@ msgstr ""
 "Utworzenie tej sieci $0 zerwie połączenie z serwerem i uniemożliwi "
 "korzystanie z interfejsu administracji."
 
-#: pkg/networkmanager/dialogs-common.jsx:305
+#: pkg/networkmanager/dialogs-common.jsx:308
 msgid "Create it"
 msgstr "Utwórz"
 
@@ -2415,7 +2596,7 @@ msgstr "Modyfikuj usługę $0"
 
 #: pkg/networkmanager/firewall.jsx:105 pkg/networkmanager/firewall.jsx:151
 #: pkg/networkmanager/firewall.jsx:165 pkg/networkmanager/firewall.jsx:939
-#: pkg/networkmanager/network-interface.jsx:1256
+#: pkg/networkmanager/network-interface.jsx:1129
 #: pkg/sosreport/sosreport.jsx:372 pkg/sosreport/sosreport.jsx:463
 #: pkg/storaged/btrfs/subvolume.jsx:239 pkg/storaged/btrfs/subvolume.jsx:386
 #: pkg/storaged/btrfs/volume.jsx:67 pkg/storaged/legacy-vdo/legacy-vdo.jsx:108
@@ -2691,7 +2872,7 @@ msgstr "Dodaj nową strefę"
 
 #: pkg/networkmanager/firewall.jsx:1084 pkg/networkmanager/index.html:9
 #: pkg/networkmanager/manifest.json:0
-#: pkg/networkmanager/network-interface.jsx:1233
+#: pkg/networkmanager/network-interface.jsx:1106
 #: src/appstream/org.cockpit_project.cockpit_networkmanager.metainfo.xml.in:5
 msgid "Networking"
 msgstr "Sieć"
@@ -2744,12 +2925,6 @@ msgstr "Nieprawidłowy adres $0"
 msgid "Not available"
 msgstr "Niedostępne"
 
-#: pkg/networkmanager/interfaces.js:877 pkg/networkmanager/interfaces.js:1626
-#: pkg/networkmanager/interfaces.js:1633
-#: pkg/networkmanager/network-interface.jsx:459
-msgid "Inactive"
-msgstr "Nieaktywne"
-
 #: pkg/networkmanager/interfaces.js:879
 msgid "Preparing"
 msgstr "Przygotowywanie"
@@ -2800,15 +2975,15 @@ msgstr "ARP"
 msgid "Mesh"
 msgstr ""
 
-#: pkg/networkmanager/interfaces.js:1628
+#: pkg/networkmanager/interfaces.js:1630
 msgid "No carrier"
 msgstr "Brak operatora"
 
-#: pkg/networkmanager/interfaces.js:1657
+#: pkg/networkmanager/interfaces.js:1702
 msgid "Part of $0"
 msgstr "Część $0"
 
-#: pkg/networkmanager/interfaces.js:1945
+#: pkg/networkmanager/interfaces.js:1999
 msgid ""
 "Changing the settings will break the connection to the server, and will make "
 "the administration UI unavailable."
@@ -2816,14 +2991,43 @@ msgstr ""
 "Zmiana ustawień zerwie połączenie z serwerem i uniemożliwi korzystanie "
 "z interfejsu administracji."
 
-#: pkg/networkmanager/interfaces.js:1946
+#: pkg/networkmanager/interfaces.js:2000
 msgid "Change the settings"
 msgstr "Zmień ustawienia"
+
+#: pkg/networkmanager/interfaces.js:2198
+#: pkg/networkmanager/network-interface-members.jsx:64
+msgid ""
+"Switching on $0 will break the connection to the server, and will make the "
+"administration UI unavailable."
+msgstr ""
+"Włączenie $0 zerwie połączenie z serwerem i uniemożliwi korzystanie "
+"z interfejsu administracji."
+
+#: pkg/networkmanager/interfaces.js:2199
+#: pkg/networkmanager/network-interface-members.jsx:65
+msgid "Switch on $0"
+msgstr "Włącz $0"
+
+#: pkg/networkmanager/interfaces.js:2217
+#: pkg/networkmanager/network-interface-members.jsx:73
+msgid ""
+"Switching off $0 will break the connection to the server, and will make the "
+"administration UI unavailable."
+msgstr ""
+"Wyłączenie $0 zerwie połączenie z serwerem i uniemożliwi korzystanie "
+"z interfejsu administracji."
+
+#: pkg/networkmanager/interfaces.js:2218
+#: pkg/networkmanager/network-interface-members.jsx:54
+#: pkg/networkmanager/network-interface-members.jsx:74
+msgid "Switch off $0"
+msgstr "Wyłącz $0"
 
 #: pkg/networkmanager/ip-settings.jsx:28 pkg/networkmanager/ip-settings.jsx:296
 #: pkg/networkmanager/ip-settings.jsx:342
 #: pkg/networkmanager/ip-settings.jsx:388 pkg/networkmanager/mtu.jsx:65
-#: pkg/networkmanager/network-interface.jsx:582
+#: pkg/networkmanager/network-interface.jsx:499
 msgid "Automatic"
 msgstr "Automatyczne"
 
@@ -2894,10 +3098,6 @@ msgstr "Usuń element"
 #: pkg/networkmanager/ip-settings.jsx:420
 msgid "Gateway"
 msgstr "Brama"
-
-#: pkg/networkmanager/ip-settings.jsx:289
-msgid "DNS"
-msgstr "DNS"
 
 #: pkg/networkmanager/ip-settings.jsx:297
 #: pkg/networkmanager/ip-settings.jsx:302
@@ -3030,35 +3230,6 @@ msgstr "MTU ethernetu"
 msgid "Set to"
 msgstr "Ustaw na"
 
-#: pkg/networkmanager/network-interface-members.jsx:54
-#: pkg/networkmanager/network-interface-members.jsx:74
-#: pkg/networkmanager/network-interface.jsx:365
-msgid "Switch off $0"
-msgstr "Wyłącz $0"
-
-#: pkg/networkmanager/network-interface-members.jsx:64
-#: pkg/networkmanager/network-interface.jsx:345
-msgid ""
-"Switching on $0 will break the connection to the server, and will make the "
-"administration UI unavailable."
-msgstr ""
-"Włączenie $0 zerwie połączenie z serwerem i uniemożliwi korzystanie "
-"z interfejsu administracji."
-
-#: pkg/networkmanager/network-interface-members.jsx:65
-#: pkg/networkmanager/network-interface.jsx:346
-msgid "Switch on $0"
-msgstr "Włącz $0"
-
-#: pkg/networkmanager/network-interface-members.jsx:73
-#: pkg/networkmanager/network-interface.jsx:364
-msgid ""
-"Switching off $0 will break the connection to the server, and will make the "
-"administration UI unavailable."
-msgstr ""
-"Wyłączenie $0 zerwie połączenie z serwerem i uniemożliwi korzystanie "
-"z interfejsu administracji."
-
 #: pkg/networkmanager/network-interface-members.jsx:96
 msgid ""
 "Removing $0 will break the connection to the server, and will make the "
@@ -3106,64 +3277,24 @@ msgstr "Wysyłanie"
 msgid "Receiving"
 msgstr "Odbieranie"
 
-#: pkg/networkmanager/network-interface.jsx:93
-#, fuzzy
-#| msgid "Name can not be empty."
-msgid "SSID can not be empty"
-msgstr "Nazwa nie może być pusta."
+#: pkg/networkmanager/network-interface.jsx:85
+msgid "WPA/WPA2 Personal"
+msgstr ""
 
-#: pkg/networkmanager/network-interface.jsx:99
-#, fuzzy
-#| msgid "The password can not be empty"
-msgid "Password can not be empty"
-msgstr "Hasło nie może być puste"
-
-#: pkg/networkmanager/network-interface.jsx:160
-#, fuzzy
-#| msgid "Failed to add zone"
-msgid "Failed to connect"
-msgstr "Dodanie strefy się nie powiodło"
-
-#: pkg/networkmanager/network-interface.jsx:162
-#, fuzzy
-#| msgid "Key password"
-msgid "Check your password."
-msgstr "Hasło klucza"
-
-#: pkg/networkmanager/network-interface.jsx:173
+#: pkg/networkmanager/network-interface.jsx:137
 #, fuzzy
 #| msgid "Connect to"
 msgid "Connect to $0"
 msgstr "Połącz z"
 
-#: pkg/networkmanager/network-interface.jsx:173
-#: pkg/networkmanager/network-interface.jsx:1073
+#: pkg/networkmanager/network-interface.jsx:137
+#: pkg/networkmanager/network-interface.jsx:968
 #, fuzzy
 #| msgid "Connecting to the machine"
 msgid "Connect to hidden network"
 msgstr "Łączenie z komputerem"
 
-#: pkg/networkmanager/network-interface.jsx:180
-#, fuzzy
-#| msgid "Network usage"
-msgid "Network name"
-msgstr "Użycie sieci"
-
-#: pkg/networkmanager/network-interface.jsx:184
-msgid "Security"
-msgstr "Zabezpieczenia"
-
-#: pkg/networkmanager/network-interface.jsx:188
-msgid "WPA/WPA2 Personal"
-msgstr ""
-
-#: pkg/networkmanager/network-interface.jsx:204
-#: pkg/networkmanager/network-interface.jsx:991
-#: pkg/networkmanager/network-interface.jsx:992 pkg/shell/hosts_dialog.jsx:272
-msgid "Connect"
-msgstr "Połącz"
-
-#: pkg/networkmanager/network-interface.jsx:318
+#: pkg/networkmanager/network-interface.jsx:279
 msgid ""
 "Deleting $0 will break the connection to the server, and will make the "
 "administration UI unavailable."
@@ -3171,230 +3302,213 @@ msgstr ""
 "Usunięcie $0 zerwie połączenie z serwerem i uniemożliwi korzystanie "
 "z interfejsu administracji."
 
-#: pkg/networkmanager/network-interface.jsx:319
+#: pkg/networkmanager/network-interface.jsx:280
 #: pkg/users/delete-account-dialog.js:39
 msgid "Delete $0"
 msgstr "Usuń $0"
 
-#: pkg/networkmanager/network-interface.jsx:376
-#: pkg/networkmanager/network-interface.jsx:390
-#: pkg/networkmanager/network-interface.jsx:632
+#: pkg/networkmanager/network-interface.jsx:294
+#: pkg/networkmanager/network-interface.jsx:308
+#: pkg/networkmanager/network-interface.jsx:549
 msgid "Bond"
 msgstr "Wiązanie"
 
-#: pkg/networkmanager/network-interface.jsx:378
-#: pkg/networkmanager/network-interface.jsx:392
-#: pkg/networkmanager/network-interface.jsx:657
+#: pkg/networkmanager/network-interface.jsx:296
+#: pkg/networkmanager/network-interface.jsx:310
+#: pkg/networkmanager/network-interface.jsx:574
 msgid "Team"
 msgstr "Zespół"
 
-#: pkg/networkmanager/network-interface.jsx:380
-#: pkg/networkmanager/network-interface.jsx:394
-#: pkg/networkmanager/network-interface.jsx:754
+#: pkg/networkmanager/network-interface.jsx:298
+#: pkg/networkmanager/network-interface.jsx:312
+#: pkg/networkmanager/network-interface.jsx:671
 msgid "VLAN"
 msgstr "VLAN"
 
-#: pkg/networkmanager/network-interface.jsx:382
-#: pkg/networkmanager/network-interface.jsx:396
-#: pkg/networkmanager/network-interface.jsx:714
+#: pkg/networkmanager/network-interface.jsx:300
+#: pkg/networkmanager/network-interface.jsx:314
+#: pkg/networkmanager/network-interface.jsx:631
 msgid "Bridge"
 msgstr "Mostek"
 
-#: pkg/networkmanager/network-interface.jsx:386
-#: pkg/networkmanager/network-interface.jsx:400
+#: pkg/networkmanager/network-interface.jsx:304
+#: pkg/networkmanager/network-interface.jsx:318
 msgid "Unknown \"$0\""
 msgstr "Nieznane „$0”"
 
-#: pkg/networkmanager/network-interface.jsx:442
+#: pkg/networkmanager/network-interface.jsx:360
 msgid "Carrier"
 msgstr "Operator"
 
-#: pkg/networkmanager/network-interface.jsx:444
+#: pkg/networkmanager/network-interface.jsx:362
 msgid "No"
 msgstr "Nie"
 
-#: pkg/networkmanager/network-interface.jsx:444
+#: pkg/networkmanager/network-interface.jsx:362
 msgid "Yes"
 msgstr "Tak"
 
-#: pkg/networkmanager/network-interface.jsx:468 pkg/packagekit/updates.jsx:1066
-#: pkg/systemd/service-details.jsx:727
-msgid "Status"
-msgstr "Stan"
-
-#: pkg/networkmanager/network-interface.jsx:489
-msgid "Unknown configuration"
-msgstr "Nieznana konfiguracja"
-
-#: pkg/networkmanager/network-interface.jsx:498
+#: pkg/networkmanager/network-interface.jsx:416
 msgid "Additional address $val"
 msgstr "Dodatkowy adres $val"
 
-#: pkg/networkmanager/network-interface.jsx:498
+#: pkg/networkmanager/network-interface.jsx:416
 msgid "Address $val"
 msgstr "Adres $val"
 
-#: pkg/networkmanager/network-interface.jsx:503
+#: pkg/networkmanager/network-interface.jsx:421
 #, fuzzy
 #| msgid "Gateway"
 msgid "Gateway $gateway"
 msgstr "Brama"
 
-#: pkg/networkmanager/network-interface.jsx:507
+#: pkg/networkmanager/network-interface.jsx:425
 msgid "Additional DNS $val"
 msgstr "Dodatkowy DNS $val"
 
-#: pkg/networkmanager/network-interface.jsx:507
+#: pkg/networkmanager/network-interface.jsx:425
 msgid "DNS $val"
 msgstr "DNS $val"
 
-#: pkg/networkmanager/network-interface.jsx:510
+#: pkg/networkmanager/network-interface.jsx:428
 msgid "Additional DNS search domains $val"
 msgstr "Dodatkowe domeny wyszukiwania DNS $val"
 
-#: pkg/networkmanager/network-interface.jsx:510
+#: pkg/networkmanager/network-interface.jsx:428
 msgid "DNS search domains $val"
 msgstr "Domeny wyszukiwania DNS $val"
 
-#: pkg/networkmanager/network-interface.jsx:520
+#: pkg/networkmanager/network-interface.jsx:438
 msgid "General"
 msgstr "Ogólne"
 
-#: pkg/networkmanager/network-interface.jsx:528
+#: pkg/networkmanager/network-interface.jsx:445
 msgid "Connect automatically"
 msgstr "Łączenie automatyczne"
 
-#: pkg/networkmanager/network-interface.jsx:585
+#: pkg/networkmanager/network-interface.jsx:502
 msgid "MTU"
 msgstr "MTU"
 
-#: pkg/networkmanager/network-interface.jsx:605 pkg/users/accounts-list.js:359
+#: pkg/networkmanager/network-interface.jsx:522 pkg/users/accounts-list.js:359
 msgid "Group"
 msgstr "Grupa"
 
-#: pkg/networkmanager/network-interface.jsx:626
+#: pkg/networkmanager/network-interface.jsx:543
 msgid "ARP monitoring"
 msgstr "Monitorowanie ARP"
 
-#: pkg/networkmanager/network-interface.jsx:645
-#: pkg/networkmanager/network-interface.jsx:681
+#: pkg/networkmanager/network-interface.jsx:562
+#: pkg/networkmanager/network-interface.jsx:598
 msgid "Broken configuration"
 msgstr "Uszkodzona konfiguracja"
 
-#: pkg/networkmanager/network-interface.jsx:687
+#: pkg/networkmanager/network-interface.jsx:604
 msgid "Team port"
 msgstr "Port zespołu"
 
-#: pkg/networkmanager/network-interface.jsx:702
+#: pkg/networkmanager/network-interface.jsx:619
 msgid "Spanning tree protocol"
 msgstr "Protokół STP"
 
-#: pkg/networkmanager/network-interface.jsx:704
-#: pkg/networkmanager/network-interface.jsx:729
+#: pkg/networkmanager/network-interface.jsx:621
+#: pkg/networkmanager/network-interface.jsx:646
 msgid "Priority $priority"
 msgstr "Priorytet $priority"
 
-#: pkg/networkmanager/network-interface.jsx:706
+#: pkg/networkmanager/network-interface.jsx:623
 msgid "Forward delay $forward_delay"
 msgstr "Opóźnienie w przód $forward_delay"
 
-#: pkg/networkmanager/network-interface.jsx:708
+#: pkg/networkmanager/network-interface.jsx:625
 msgid "Hello time $hello_time"
 msgstr "Czas powitania $hello_time"
 
-#: pkg/networkmanager/network-interface.jsx:710
+#: pkg/networkmanager/network-interface.jsx:627
 msgid "Maximum message age $max_age"
 msgstr "Maksymalny wiek komunikatu $max_age"
 
-#: pkg/networkmanager/network-interface.jsx:731
+#: pkg/networkmanager/network-interface.jsx:648
 msgid "Path cost $path_cost"
 msgstr "Koszt ścieżki $path_cost"
 
-#: pkg/networkmanager/network-interface.jsx:733
+#: pkg/networkmanager/network-interface.jsx:650
 msgid "Hairpin mode"
 msgstr "Tryb Hairpin"
 
-#: pkg/networkmanager/network-interface.jsx:736
+#: pkg/networkmanager/network-interface.jsx:653
 msgid "Bridge port"
 msgstr "Port mostku"
 
-#: pkg/networkmanager/network-interface.jsx:750
+#: pkg/networkmanager/network-interface.jsx:667
 msgid "Parent $parent"
 msgstr "Nadrzędne $parent"
 
-#: pkg/networkmanager/network-interface.jsx:751
+#: pkg/networkmanager/network-interface.jsx:668
 msgid "ID $id"
 msgstr "Identyfikator $id"
 
-#: pkg/networkmanager/network-interface.jsx:767
+#: pkg/networkmanager/network-interface.jsx:684
 msgid "WireGuard"
 msgstr "WireGuard"
 
-#: pkg/networkmanager/network-interface.jsx:773
-msgid "IPv4"
-msgstr "IPv4"
-
-#: pkg/networkmanager/network-interface.jsx:774
-msgid "IPv6"
-msgstr "IPv6"
-
-#: pkg/networkmanager/network-interface.jsx:854
+#: pkg/networkmanager/network-interface.jsx:749
 msgid ""
 "Network password is not stored. Please forget and reconnect to this network."
 msgstr ""
 
-#: pkg/networkmanager/network-interface.jsx:857
+#: pkg/networkmanager/network-interface.jsx:752
 #, fuzzy
 #| msgid "Failed to delete alert: $0"
 msgid "Failed to connect to $0"
 msgstr "Usunięcie alarmu się nie powiodło: $0"
 
-#: pkg/networkmanager/network-interface.jsx:934
+#: pkg/networkmanager/network-interface.jsx:829
 #, fuzzy
 #| msgid "security"
 msgid "secured"
 msgstr "bezpieczeństwo"
 
-#: pkg/networkmanager/network-interface.jsx:935
+#: pkg/networkmanager/network-interface.jsx:830
 msgid "open"
 msgstr ""
 
-#: pkg/networkmanager/network-interface.jsx:948
+#: pkg/networkmanager/network-interface.jsx:843
 #, fuzzy
 #| msgid "Last checked: $0"
 msgid "Last connected: $0"
 msgstr "Ostatnio wyszukano: $0"
 
-#: pkg/networkmanager/network-interface.jsx:957
+#: pkg/networkmanager/network-interface.jsx:852
 msgid "Signal strength"
 msgstr ""
 
-#: pkg/networkmanager/network-interface.jsx:966
+#: pkg/networkmanager/network-interface.jsx:861
 #, fuzzy
 #| msgid "Not permitted to configure realms"
 msgid "Not permitted to disconnect network"
 msgstr "Brak zezwolenia na konfigurowanie obszarów"
 
-#: pkg/networkmanager/network-interface.jsx:976
-#: pkg/networkmanager/network-interface.jsx:977
+#: pkg/networkmanager/network-interface.jsx:871
+#: pkg/networkmanager/network-interface.jsx:872
 #: pkg/storaged/iscsi/session.jsx:41
 msgid "Disconnect"
 msgstr "Rozłącz"
 
-#: pkg/networkmanager/network-interface.jsx:985
+#: pkg/networkmanager/network-interface.jsx:880
 #, fuzzy
 #| msgid "Not permitted to configure realms"
 msgid "Not permitted to connect to network"
 msgstr "Brak zezwolenia na konfigurowanie obszarów"
 
-#: pkg/networkmanager/network-interface.jsx:1018
-#: pkg/networkmanager/network-interface.jsx:1021
+#: pkg/networkmanager/network-interface.jsx:913
+#: pkg/networkmanager/network-interface.jsx:916
 #, fuzzy
 #| msgid "Target"
 msgid "Forget"
 msgstr "Cel"
 
-#: pkg/networkmanager/network-interface.jsx:1040
+#: pkg/networkmanager/network-interface.jsx:935
 #, fuzzy
 #| msgid "$0 network"
 msgid "$0 hidden network"
@@ -3403,54 +3517,54 @@ msgstr[0] "Sieć $0"
 msgstr[1] "Sieć $0"
 msgstr[2] "Sieć $0"
 
-#: pkg/networkmanager/network-interface.jsx:1062
+#: pkg/networkmanager/network-interface.jsx:957
 #, fuzzy
 #| msgid "Filters"
 msgid "Filter"
 msgstr "Filtry"
 
-#: pkg/networkmanager/network-interface.jsx:1081
+#: pkg/networkmanager/network-interface.jsx:976
 msgid "Refresh"
 msgstr ""
 
-#: pkg/networkmanager/network-interface.jsx:1087
-#: pkg/networkmanager/network-interface.jsx:1089
+#: pkg/networkmanager/network-interface.jsx:982
+#: pkg/networkmanager/network-interface.jsx:984
 #, fuzzy
 #| msgid "No virtual networks"
 msgid "Available networks"
 msgstr "Brak sieci wirtualnych"
 
-#: pkg/networkmanager/network-interface.jsx:1094
+#: pkg/networkmanager/network-interface.jsx:989
 msgid "Signal"
 msgstr ""
 
-#: pkg/networkmanager/network-interface.jsx:1095
+#: pkg/networkmanager/network-interface.jsx:990
 msgid "Rate"
 msgstr ""
 
-#: pkg/networkmanager/network-interface.jsx:1096
+#: pkg/networkmanager/network-interface.jsx:991
 #, fuzzy
 #| msgid "Primary"
 msgid "Primary action"
 msgstr "Główne"
 
-#: pkg/networkmanager/network-interface.jsx:1097
+#: pkg/networkmanager/network-interface.jsx:992
 #, fuzzy
 #| msgid "Additional actions"
 msgid "Secondary actions"
 msgstr "Dodatkowe działania"
 
-#: pkg/networkmanager/network-interface.jsx:1206
+#: pkg/networkmanager/network-interface.jsx:1077
 #, fuzzy
 #| msgid "Not permitted to configure realms"
 msgid "Not permitted to configure network devices"
 msgstr "Brak zezwolenia na konfigurowanie obszarów"
 
-#: pkg/networkmanager/network-interface.jsx:1211
+#: pkg/networkmanager/network-interface.jsx:1084
 msgid "Enable or disable the device"
 msgstr "Włącz lub wyłącz urządzenie"
 
-#: pkg/networkmanager/network-interface.jsx:1277
+#: pkg/networkmanager/network-interface.jsx:1150
 msgid "This device cannot be managed here."
 msgstr "Tutaj nie można zarządzać tym urządzeniem."
 
@@ -3489,11 +3603,6 @@ msgstr[2] "$0 aktywnych stref"
 #: pkg/networkmanager/network-main.jsx:192
 msgid "Managed interfaces"
 msgstr "Zarządzane interfejsy"
-
-#: pkg/networkmanager/network-main.jsx:196
-#: pkg/networkmanager/network-main.jsx:212
-msgid "IP address"
-msgstr "Adres IP"
 
 #: pkg/networkmanager/network-main.jsx:199
 #: pkg/networkmanager/network-main.jsx:215 pkg/packagekit/updates.jsx:710
@@ -3542,13 +3651,13 @@ msgstr "Urządzenia i wykresy sieciowe wymagają usługi NetworkManager"
 msgid "Enable service"
 msgstr "Włącz usługę"
 
-#: pkg/networkmanager/networkmanager.jsx:160
+#: pkg/networkmanager/networkmanager.jsx:159
 #, fuzzy
 #| msgid "Network interfaces"
 msgid "Network interface '$0' not found"
 msgstr "Interfejsy sieciowe"
 
-#: pkg/networkmanager/networkmanager.jsx:161
+#: pkg/networkmanager/networkmanager.jsx:160
 msgid "Return to overview page"
 msgstr ""
 
@@ -3616,19 +3725,19 @@ msgstr "Lepkie"
 msgid "LACP key"
 msgstr "Klucz LACP"
 
-#: pkg/networkmanager/utils.ts:47
+#: pkg/networkmanager/utils.ts:116
 msgid "Invalid prefix $0"
 msgstr "Nieprawidłowy przedrostek $0"
 
-#: pkg/networkmanager/utils.ts:61
+#: pkg/networkmanager/utils.ts:130
 msgid "Invalid metric $0"
 msgstr "Nieprawidłowe parametry $0"
 
-#: pkg/networkmanager/utils.ts:138 pkg/networkmanager/utils.ts:243
+#: pkg/networkmanager/utils.ts:207 pkg/networkmanager/utils.ts:312
 msgid "Invalid address $0"
 msgstr "Nieprawidłowy adres $0"
 
-#: pkg/networkmanager/utils.ts:191
+#: pkg/networkmanager/utils.ts:260
 msgid "Invalid prefix or netmask $0"
 msgstr "Nieprawidłowy przedrostek lub maska sieci $0"
 
@@ -4931,7 +5040,7 @@ msgstr "Automatyczne logowanie"
 msgid "System"
 msgstr "System"
 
-#: pkg/shell/nav.tsx:178 pkg/systemd/logs.jsx:366
+#: pkg/shell/nav.tsx:178 pkg/systemd/logs.jsx:367
 msgid "Search"
 msgstr "Szukaj"
 
@@ -5043,11 +5152,11 @@ msgstr "Styl"
 msgid "Default"
 msgstr "Domyślne"
 
-#: pkg/shell/topnav.tsx:182 pkg/systemd/terminal.jsx:254
+#: pkg/shell/topnav.tsx:182 pkg/systemd/terminal.jsx:255
 msgid "Light"
 msgstr "Jasny"
 
-#: pkg/shell/topnav.tsx:185 pkg/systemd/terminal.jsx:253
+#: pkg/shell/topnav.tsx:185 pkg/systemd/terminal.jsx:254
 msgid "Dark"
 msgstr "Ciemny"
 
@@ -9307,15 +9416,15 @@ msgstr ""
 "w formie POLE=WARTOŚĆ, gdzie wartość może być listą możliwych wartości "
 "rozdzielonych przecinkami."
 
-#: pkg/systemd/logs.jsx:365 pkg/systemd/terminal.jsx:263
+#: pkg/systemd/logs.jsx:366 pkg/systemd/terminal.jsx:264
 msgid "Reset"
 msgstr "Przywróć"
 
-#: pkg/systemd/logs.jsx:372
+#: pkg/systemd/logs.jsx:373
 msgid "journalctl manpage"
 msgstr "strona podręcznika journalctl"
 
-#: pkg/systemd/logs.jsx:374
+#: pkg/systemd/logs.jsx:375
 msgid "Successfully copied to clipboard"
 msgstr "Pomyślnie skopiowano do schowka"
 
@@ -10439,43 +10548,43 @@ msgstr "Zwiększ o jedną jednostkę"
 msgid "Appearance"
 msgstr "Wygląd"
 
-#: pkg/systemd/terminal.jsx:252
+#: pkg/systemd/terminal.jsx:253
 msgid "Black"
 msgstr "Czarny"
 
-#: pkg/systemd/terminal.jsx:255
+#: pkg/systemd/terminal.jsx:256
 msgid "White"
 msgstr "Biały"
 
-#: pkg/systemd/terminal.jsx:272
+#: pkg/systemd/terminal.jsx:273
 #, fuzzy
 #| msgid "Path to directory"
 msgid "Unable to open directory"
 msgstr "Ścieżka do katalogu"
 
-#: pkg/systemd/terminal.jsx:280
+#: pkg/systemd/terminal.jsx:281
 msgid "Running process prevents directory change"
 msgstr ""
 
-#: pkg/systemd/terminal.jsx:286
+#: pkg/systemd/terminal.jsx:287
 #, fuzzy
 #| msgid "Home directory"
 msgid "Change directory"
 msgstr "Katalog domowy"
 
-#: pkg/systemd/terminal.jsx:290
+#: pkg/systemd/terminal.jsx:291
 msgid ""
 "Changing the directory will forcefully stop the currently running process. "
 "The process can also be stopped manually in the terminal before continuing."
 msgstr ""
 
-#: pkg/systemd/terminal.jsx:298
+#: pkg/systemd/terminal.jsx:299
 #, fuzzy
 #| msgid "Tuned is not available"
 msgid "Terminal not available"
 msgstr "tuned jest niedostępne"
 
-#: pkg/systemd/terminal.jsx:298
+#: pkg/systemd/terminal.jsx:299
 #, fuzzy
 #| msgid "Libvirt or hypervisor does not support UEFI"
 msgid "This browser does not support WebGL2."
@@ -12274,9 +12383,6 @@ msgstr ""
 #~ "Utworzenie tego zespołu zerwie połączenie z serwerem i uniemożliwi "
 #~ "korzystanie z interfejsu administracji."
 
-#~ msgid "IP settings"
-#~ msgstr "Ustawienia IP"
-
 #~ msgid ""
 #~ "Switching off <b>$0</b>  will break the connection to the server, and "
 #~ "will make the administration UI unavailable."
@@ -12721,9 +12827,6 @@ msgstr ""
 #~ msgid "Hypervisor details"
 #~ msgstr "Informacje o nadzorcy"
 
-#~ msgid "IP configuration"
-#~ msgstr "Konfiguracja IP"
-
 #~ msgid "IPv4 and IPv6"
 #~ msgstr "IPv4 i IPv6"
 
@@ -12930,9 +13033,6 @@ msgstr ""
 #~ msgstr ""
 #~ "Brak uruchomionych lub określonych maszyn wirtualnych na tym gospodarzu"
 
-#~ msgid "No connection available"
-#~ msgstr "Brak dostępnego połączenia"
-
 #~ msgid "No disks defined for this VM"
 #~ msgstr "Nie określono dysków dla tej maszyny wirtualnej"
 
@@ -13111,9 +13211,6 @@ msgstr ""
 
 #~ msgid "Route to $0"
 #~ msgstr "Trasa do $0"
-
-#~ msgid "Run unattended installation"
-#~ msgstr "Uruchom nienadzorowaną instalację"
 
 #~ msgid "SPICE TLS port"
 #~ msgstr "Port TLS dla SPICE"
@@ -13580,9 +13677,6 @@ msgstr ""
 
 #~ msgid "Restart now"
 #~ msgstr "Uruchom ponownie teraz"
-
-#~ msgid "Configure"
-#~ msgstr "Skonfiguruj"
 
 #~ msgid "Network boot is available only when using system connection"
 #~ msgstr ""

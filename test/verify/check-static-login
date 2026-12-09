@@ -1165,7 +1165,7 @@ matchrule = <SUBJECT>^DC=LAN,DC=COCKPIT,CN=alice$
         m.execute("mkdir -p /srv/nfshome/admin; chown admin:admin /srv/nfshome/admin")
         self.write_file("/etc/exports", "/srv/nfshome 127.0.0.0/24(rw)\n",
                         post_restore_action="systemctl restart nfs-server")
-        m.execute("systemctl restart nfs-server")
+        m.execute("exportfs -ra; systemctl restart nfs-server")
         m.execute("mount 127.0.0.1:/srv/nfshome/admin /home/admin")
         self.addCleanup(m.execute, "until umount /home/admin; do sleep 1; done")
 

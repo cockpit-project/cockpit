@@ -85,7 +85,15 @@ function Superuser() {
     function changed(allowed) {
         if (self.allowed !== allowed) {
             if (self.allowed != null && reload_on_change) {
-                window.location.reload(true);
+                cockpit.transport.wait(transport => {
+                    // Tell the Shell to not send us any messages
+                    // anymore before triggering the reload.  The
+                    // shell should figure this out automatically via
+                    // "pagehide" events, but those events are not
+                    // reliable.
+                    transport.close();
+                    window.location.reload(true);
+                });
             } else {
                 const prev = self.allowed;
                 self.allowed = allowed;

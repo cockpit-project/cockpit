@@ -203,8 +203,8 @@ export const AnacondaNetworkInterface = ({
     const Dialogs = useDialogs();
     useEvent(model, "changed");
 
-    const [isIpv4Expanded, setIsIpv4Expanded] = useState(true);
-    const [isIpv6Expanded, setIsIpv6Expanded] = useState(true);
+    const [isIpv4Expanded, setIsIpv4Expanded] = useState(false);
+    const [isIpv6Expanded, setIsIpv6Expanded] = useState(false);
 
     const devName = iface.Name;
     const dev = iface.Device;

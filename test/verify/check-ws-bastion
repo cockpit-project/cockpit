@@ -17,6 +17,7 @@ class TestWsBastionContainer(testlib.MachineCase):
         super().setUp()
         # stop ws container from previous runs
         self.machine.stop_cockpit()
+        self.machine.execute("until ! ss -Htln sport = :9090 | grep -q .; do sleep 0.2; done", timeout=10)
         # undo cockpit/ws install steps
         self.restore_file("/etc/systemd/system/cockpit.service")
         self.addCleanup(self.machine.execute, "podman rm -f --all")

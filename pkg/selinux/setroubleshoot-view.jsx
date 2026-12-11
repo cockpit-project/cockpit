@@ -9,6 +9,7 @@ import React from "react";
 import { Alert, AlertActionCloseButton, AlertGroup } from "@patternfly/react-core/dist/esm/components/Alert/index.js";
 import { Badge } from "@patternfly/react-core/dist/esm/components/Badge/index.js";
 import { Button } from "@patternfly/react-core/dist/esm/components/Button/index.js";
+import { Checkbox } from "@patternfly/react-core/dist/esm/components/Checkbox/index.js";
 import { Divider } from "@patternfly/react-core/dist/esm/components/Divider/index.js";
 import { Card, CardBody, CardHeader, CardTitle } from '@patternfly/react-core/dist/esm/components/Card/index.js';
 import { ExpandableSection } from "@patternfly/react-core/dist/esm/components/ExpandableSection/index.js";
@@ -291,6 +292,7 @@ export class SETroubleshootPage extends React.Component {
         this.state = { selected: {} };
         this.handleDismissError = this.handleDismissError.bind(this);
         this.onSelect = this.onSelect.bind(this);
+        this.onSelectAll = this.onSelectAll.bind(this);
     }
 
     handleDismissError(e) {
@@ -306,6 +308,18 @@ export class SETroubleshootPage extends React.Component {
         this.setState(prevState => ({
             selected: { ...prevState.selected, [this.props.entries[rowId].key]: isSelected }
         }));
+    }
+
+    onSelectAll(_, isSelected) {
+        if (!isSelected) {
+            this.setState({ selected: {} });
+            return;
+        }
+        const selected = {};
+        (this.props.entries || []).forEach(itm => {
+            selected[itm.key] = true;
+        });
+        this.setState({ selected });
     }
 
     render() {
@@ -327,7 +341,7 @@ export class SETroubleshootPage extends React.Component {
                                               paragraph={_("Install setroubleshoot-server to troubleshoot SELinux events.")} />;
             }
         } else {
-            entries = this.props.entries.map(function(itm, index) {
+            entries = this.props.entries.map(function(itm) {
                 itm.runFix = self.props.runFix;
                 let listingDetail;
                 if (itm.details && 'firstSeen' in itm.details) {
@@ -365,32 +379,46 @@ export class SETroubleshootPage extends React.Component {
                 } else {
                     columns.push({ title: <span />, props: { className: "pf-v6-c-table__action" } });
                 }
-                const rowId = itm.details ? itm.details.localId : index;
                 return ({
-                    props: { key: rowId, "data-row-id": rowId },
-                    selected: self.state.selected[itm.details ? itm.details.localId : index],
-                    disableSelection: !itm.details,
+                    props: { key: itm.key, "data-row-id": itm.key },
+                    selected: !!self.state.selected[itm.key],
                     columns,
                     expandedContent: <ListingPanel tabRenderers={tabRenderers}
                                                    listingDetail={listingDetail} />
                 });
             });
         }
+        const entriesList = this.props.entries || [];
         let selectedCnt = 0;
         for (const k in this.state.selected) if (this.state.selected[k]) selectedCnt++;
+        const selectedEntryCnt = entriesList.filter(itm => this.state.selected[itm.key]).length;
+        const allSelected = entriesList.length > 0 && selectedEntryCnt === entriesList.length;
+        const someSelected = selectedEntryCnt > 0;
         const onDeleteClick = () => {
             for (const k in this.state.selected)
                 if (this.state.selected[k])
-                    this.props.deleteAlert(k).then(() => this.setState(prevState => ({ selected: { ...prevState.selected, [k]: false } })));
+                    this.props.deleteAlert(k).then(() => this.setState(prevState => {
+                        const selected = { ...prevState.selected };
+                        delete selected[k];
+                        return { selected };
+                    }));
         };
         const actions = (
             !emptyState
-                ? <Button className="selinux-alert-dismiss"
-                variant="danger"
-                onClick={onDeleteClick}
-                isDisabled={ !this.props.deleteAlert || !selectedCnt}>
-                    {selectedCnt ? cockpit.format(cockpit.ngettext("Dismiss $0 alert", "Dismiss $0 alerts", selectedCnt), selectedCnt) : _("Dismiss selected alerts")}
-                </Button>
+                ? <Flex spaceItems={{ default: 'spaceItemsMd' }} alignItems={{ default: 'alignItemsCenter' }}>
+                    <Checkbox id="selinux-alerts-select-all"
+                        className="selinux-alert-select-all"
+                        isChecked={someSelected && !allSelected ? null : allSelected}
+                        isDisabled={!entriesList.length}
+                        onChange={this.onSelectAll}
+                        label={_("Select all")} />
+                    <Button className="selinux-alert-dismiss"
+                        variant="danger"
+                        onClick={onDeleteClick}
+                        isDisabled={ !this.props.deleteAlert || !selectedCnt}>
+                        {selectedCnt ? cockpit.format(cockpit.ngettext("Dismiss $0 alert", "Dismiss $0 alerts", selectedCnt), selectedCnt) : _("Dismiss selected alerts")}
+                    </Button>
+                </Flex>
                 : null
         );
         const troubleshooting = (

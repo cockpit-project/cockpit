@@ -123,6 +123,7 @@ export function proxy(name, kind) {
         enabled: null,
 
         wait,
+        close,
 
         start,
         stop,
@@ -220,6 +221,11 @@ export function proxy(name, kind) {
         ]);
     }
 
+    function on_reloading_refresh(event, reloading) {
+        if (!reloading)
+            refresh();
+    }
+
     function on_job_new_removed_refresh(event, number, path, unit_id, result) {
         if (unit_id === name)
             refresh();
@@ -247,13 +253,16 @@ export function proxy(name, kind) {
     // });
 
     // This is what we have to do:
-    systemd_manager.addEventListener("Reloading", (event, reloading) => {
-        if (!reloading)
-            refresh();
-    });
 
+    systemd_manager.addEventListener("Reloading", on_reloading_refresh);
     systemd_manager.addEventListener("JobNew", on_job_new_removed_refresh);
     systemd_manager.addEventListener("JobRemoved", on_job_new_removed_refresh);
+
+    function close() {
+        systemd_manager.removeEventListener("Reloading", on_reloading_refresh);
+        systemd_manager.removeEventListener("JobNew", on_job_new_removed_refresh);
+        systemd_manager.removeEventListener("JobRemoved", on_job_new_removed_refresh);
+    }
 
     function wait(callback) {
         wait_promise.then(callback);

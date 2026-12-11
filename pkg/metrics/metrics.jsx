@@ -1497,12 +1497,12 @@ const PCPConfig = ({ buttonVariant, firewalldRequest }) => {
     const Dialogs = useDialogs();
     const [packageInstallStatus, setPackageInstallStatus] = useState(null);
 
-    const s_pmlogger = useObject(() => service.proxy("pmlogger.service"), null, []);
-    const s_pmproxy = useObject(() => service.proxy("pmproxy.service"), null, []);
+    const s_pmlogger = useObject(() => service.proxy("pmlogger.service"), p => p.close(), []);
+    const s_pmproxy = useObject(() => service.proxy("pmproxy.service"), p => p.close(), []);
     // redis.service on Fedora/RHEL, redis-server.service on Debian/Ubuntu with an Alias=redis
-    const s_redis = useObject(() => service.proxy("redis.service"), null, []);
-    const s_redis_server = useObject(() => service.proxy("redis-server.service"), null, []);
-    const s_valkey = useObject(() => service.proxy("valkey.service"), null, []);
+    const s_redis = useObject(() => service.proxy("redis.service"), p => p.close(), []);
+    const s_redis_server = useObject(() => service.proxy("redis-server.service"), p => p.close(), []);
+    const s_valkey = useObject(() => service.proxy("valkey.service"), p => p.close(), []);
 
     useEvent(superuser, "changed");
     useEvent(s_pmlogger, "changed");

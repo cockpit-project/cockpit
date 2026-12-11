@@ -123,6 +123,7 @@ export function proxy(name, kind) {
         enabled: null,
 
         wait,
+        close,
 
         start,
         stop,
@@ -140,6 +141,7 @@ export function proxy(name, kind) {
     let unit;
     let details;
     let wait_promise_resolve;
+    let closed = false;
     const wait_promise = new Promise(resolve => { wait_promise_resolve = resolve });
 
     if (name.indexOf(".") === -1)
@@ -185,6 +187,9 @@ export function proxy(name, kind) {
     with_systemd_manager(function () {
         systemd_manager.LoadUnit(name)
                 .then(path => {
+                    if (closed)
+                        return;
+
                     unit = systemd_client.proxy('org.freedesktop.systemd1.Unit', path);
                     unit.addEventListener('changed', update_from_unit);
                     wait_valid(unit, update_from_unit);
@@ -220,6 +225,11 @@ export function proxy(name, kind) {
         ]);
     }
 
+    function on_reloading_refresh(event, reloading) {
+        if (!reloading)
+            refresh();
+    }
+
     function on_job_new_removed_refresh(event, number, path, unit_id, result) {
         if (unit_id === name)
             refresh();
@@ -247,13 +257,21 @@ export function proxy(name, kind) {
     // });
 
     // This is what we have to do:
-    systemd_manager.addEventListener("Reloading", (event, reloading) => {
-        if (!reloading)
-            refresh();
-    });
 
+    systemd_manager.addEventListener("Reloading", on_reloading_refresh);
     systemd_manager.addEventListener("JobNew", on_job_new_removed_refresh);
     systemd_manager.addEventListener("JobRemoved", on_job_new_removed_refresh);
+
+    function close() {
+        systemd_manager.removeEventListener("Reloading", on_reloading_refresh);
+        systemd_manager.removeEventListener("JobNew", on_job_new_removed_refresh);
+        systemd_manager.removeEventListener("JobRemoved", on_job_new_removed_refresh);
+        if (unit)
+            unit.removeEventListener('changed', update_from_unit);
+        if (details)
+            details.removeEventListener('changed', update_from_details);
+        closed = true;
+    }
 
     function wait(callback) {
         wait_promise.then(callback);

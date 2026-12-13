@@ -6,7 +6,6 @@
 import cockpit from 'cockpit';
 import { EventEmitter } from 'cockpit/event';
 import { useState, useEffect, useRef, useReducer } from 'react';
-import { dequal } from 'dequal/lite';
 
 /* HOOKS
  *
@@ -19,18 +18,12 @@ import { dequal } from 'dequal/lite';
  * - useLoggedInUser: For accessing information about the currently
  * logged in user.
  *
- * - useFile: For reading and watching files.
- *
  * - useObject: For maintaining arbitrary stateful objects that get
  * created from the properties of a component.
  *
  * - useEvent: For reacting to events emitted by arbitrary objects.
  *
  * - useInit: For running a function once.
- *
- * - useDeepEqualMemo: A utility hook that can help with things that
- * need deep equal comparisons in places where React only offers
- * Object identity comparisons, such as with useEffect.
  */
 
 /* - usePageLocation()
@@ -81,118 +74,6 @@ export function useLoggedInUser() {
     const [user, setUser] = useState<cockpit.UserInfo | null>(cockpit_user);
     useEffect(() => { if (!cockpit_user) cockpit_user_promise.then(setUser); }, []);
     return user;
-}
-
-/* - useDeepEqualMemo(value)
- *
- * function Component(options) {
- *   const memo_options = useDeepEqualMemo(options);
- *   useEffect(() => {
- *       const channel = cockpit.channel(..., memo_options);
- *       ...
- *       return () => channel.close();
- *   }, [memo_options]);
- *
- *   ...
- * }
- *
- * function ParentComponent() {
- *     const options = { superuser: "require", host: "localhost" };
- *     return <Component options={options}/>
- * }
- *
- * Sometimes a useEffect hook has a deeply nested object as one of its
- * dependencies, such as options for a Cockpit channel.  However,
- * React will compare dependency values with Object.is, and would run
- * the effect hook too often.  In the example above, the "options"
- * variable of Component is a different object on each render
- * according to Object.is, but we only want to open a new channel when
- * the value of a field such as "superuser" or "host" has actually
- * changed.
- *
- * A call to useDeepEqualMemo will return some object that is deeply
- * equal to its argument, and it will continue to return the same
- * object (according to Object.is) until the parameter is not deeply
- * equal to it anymore.
- *
- * For the example, this means that "memo_options" will always be the
- * very same object, and the effect hook is only run once.  If we
- * would use "options" directly as a dependency of the effect hook,
- * the channel would be closed and opened on every render. This is
- * very inefficient, doesn't give the asynchronous channel time to do
- * its job, and will also lead to infinite loops when events on the
- * channel cause re-renders (which in turn will run the effect hook
- * again, which will cause a new event, ...).
- */
-
-export function useDeepEqualMemo<T>(value: T): T {
-    const ref = useRef(value);
-    if (!dequal(ref.current, value))
-        ref.current = value;
-    return ref.current;
-}
-
-/* - useFile(path, options)
- * - useFileWithError(path, options)
- *
- * function Component() {
- *   const content = useFile("/etc/hostname", { superuser: "try" });
- *   const [content, error] = useFileWithError("/etc/hostname", { superuser: "try" });
- *
- *   ...
- * }
- *
- * The "path" and "options" parameters are passed unchanged to
- * cockpit.file().  Thus, if you need to parse the content of the
- * file, the best way to do that is via the "syntax" option.
- *
- * The "content" variable will reflect the content of the file
- * "/etc/hostname". When the file changes on disk, the component will
- * be re-rendered with the new content.
- *
- * When the file does not exist or there has been some error reading
- * it, "content" will be false.
- *
- * The "error" variable will contain any errors encountered while
- * reading the file.  It is false when there are no errors.
- *
- * When the file does not exist, "error" will be false.
- *
- * The "content" and "error" variables will be null until the file has
- * been read for the first time.
- *
- * useFile and useFileWithError are pretty much the same. useFile will
- * hide the exact error from the caller, which makes it slightly
- * cleaner to use when the exact error is not part of the UI. In the
- * case of error, useFile will log that error to the console and
- * return false.
- */
-
-type UseFileWithErrorOptions = {
-    log_errors?: boolean;
-};
-
-export function useFileWithError(path: string, options: cockpit.JsonObject, hook_options: UseFileWithErrorOptions) {
-    const [content_and_error, setContentAndError] = useState<[string | false | null, cockpit.BasicError | false | null]>([null, null]);
-    const memo_options = useDeepEqualMemo(options);
-    const memo_hook_options = useDeepEqualMemo(hook_options);
-
-    useEffect(() => {
-        const handle = cockpit.file(path, memo_options);
-        handle.watch((data, _tag, error) => {
-            setContentAndError([data || false, error || false]);
-            if (!data && memo_hook_options?.log_errors)
-                console.warn("Can't read " + path + ": " + (error ? error.toString() : "not found"));
-        });
-        return handle.close;
-    }, [path, memo_options, memo_hook_options]);
-
-    return content_and_error;
-}
-
-export function useFile(path: string, options: cockpit.JsonObject) {
-    const [content] = useFileWithError(path, options, { log_errors: true });
-    return content;
 }
 
 /* - useObject(create, destroy, dependencies, comparators)

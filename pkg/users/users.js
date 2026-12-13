@@ -6,7 +6,7 @@ import '../lib/patternfly/patternfly-6-cockpit.scss';
 import 'polyfills'; // once per application
 import 'cockpit-dark-theme'; // once per page
 
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 
 import { debounce } from 'throttle-debounce';
@@ -14,7 +14,7 @@ import { debounce } from 'throttle-debounce';
 import cockpit from 'cockpit';
 import { superuser } from "superuser";
 import { getLastlog2 } from "logins";
-import { usePageLocation, useLoggedInUser, useFile, useInit } from "hooks.js";
+import { usePageLocation, useLoggedInUser, useInit } from "hooks.js";
 import { etc_passwd_syntax, etc_group_syntax, etc_shells_syntax } from "pam_user_parser.js";
 import { EmptyStatePanel } from "cockpit-components-empty-state.jsx";
 
@@ -37,12 +37,28 @@ const sortGroups = groups => {
     });
 };
 
+function useFile(path, syntax) {
+    const [content, setContent] = useState(/** @type {any} */ (null));
+
+    useEffect(() => {
+        const handle = cockpit.file(path, { syntax });
+        handle.watch((data, _tag, error) => {
+            setContent(data || false);
+            if (!data)
+                console.warn("Can't read " + path + ": " + (error ? error.toString() : "not found"));
+        });
+        return handle.close;
+    }, [path, syntax]);
+
+    return content;
+}
+
 function AccountsPage() {
     const [isGroupsExpanded, setIsGroupsExpanded] = useState(false);
     const { path } = usePageLocation();
-    const accounts = useFile("/etc/passwd", { syntax: etc_passwd_syntax });
-    const groups = useFile("/etc/group", { syntax: etc_group_syntax });
-    const shells = useFile("/etc/shells", { syntax: etc_shells_syntax });
+    const accounts = useFile("/etc/passwd", etc_passwd_syntax);
+    const groups = useFile("/etc/group", etc_group_syntax);
+    const shells = useFile("/etc/shells", etc_shells_syntax);
     const current_user_info = useLoggedInUser();
 
     // Handle the case where logindef == null, i.e. the file does not exist.

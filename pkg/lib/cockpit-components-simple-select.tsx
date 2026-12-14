@@ -137,7 +137,7 @@ export function SimpleSelect<T>({
   };
 
   const _onSelect = (_event: React.MouseEvent<Element, MouseEvent> | undefined, value: T | undefined) => {
-    if (value) {
+    if (value !== undefined) {
       onSelect(value);
     }
     onToggle && onToggle(true);
@@ -147,7 +147,7 @@ export function SimpleSelect<T>({
   let content: React.ReactNode = placeholder;
   if (toggleContent)
     content = toggleContent;
-  else if (selected)
+  else if (selected !== undefined)
     content = options.find((o): o is SimpleSelectMenuOption<T> => !o.decorator && o.value === selected)?.content;
 
   const toggle = (toggleRef: React.Ref<MenuToggleElement>) => (

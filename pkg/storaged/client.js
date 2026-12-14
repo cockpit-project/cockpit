@@ -24,7 +24,7 @@ import { reset_pages } from "./pages.jsx";
 import { make_overview_page } from "./overview/overview.jsx";
 import { export_mount_point_mapping } from "./anaconda.jsx";
 
-import { dequal } from 'dequal/lite';
+import { dequal } from 'cockpit/dequal';
 
 import btrfs_tool_py from "./btrfs/btrfs-tool.py";
 

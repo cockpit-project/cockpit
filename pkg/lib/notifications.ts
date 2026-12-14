@@ -102,7 +102,7 @@ Usage:
 */
 
 import cockpit, { JsonValue, JsonObject } from "cockpit";
-import { dequal } from 'dequal/lite';
+import { dequal } from 'cockpit/dequal';
 
 export interface Status {
     type?: string | null;

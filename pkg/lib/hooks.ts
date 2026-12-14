@@ -6,7 +6,7 @@
 import cockpit from 'cockpit';
 import { EventEmitter } from 'cockpit/event';
 import { useState, useEffect, useRef, useReducer } from 'react';
-import { dequal } from 'dequal/lite';
+import { dequal } from 'cockpit/dequal';
 
 /* HOOKS
  *

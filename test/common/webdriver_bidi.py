@@ -361,6 +361,9 @@ class ChromiumBidi(WebdriverBidi):
                         # HACK: For Cockpit-Files downloading uses `window.open` which is sometimes allowed depending
                         # on unpredictable and unknown heuristics
                         "--disable-popup-blocking",
+                        # Chromium 159 stopped enabling SwiftShader in headless mode, which provides WebGL2 support needed for xterm.js
+                        # https://chromium-review.googlesource.com/c/chromium/src/+/8639171
+                        "--enable-unsafe-swiftshader",
                     ] + (["--headless"] if self.headless else []),
                 },
             }

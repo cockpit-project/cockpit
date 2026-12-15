@@ -19,6 +19,21 @@ class TestNetworkingWifi(netlib.NetworkCase):
         super().setUp()
         self.setup_wireless_networks()
 
+    def edit_wifi_success_test(self):
+        m = self.machine
+        b = self.browser
+
+        self.configure_iface_setting('IPv4')
+        b.wait_visible("#network-ip-settings-dialog")
+        b.click("#network-ip-settings-dns-add")
+        b.set_input_text('#network-ip-settings-dns-server-0', "8.8.8.8")
+        b.click("#network-ip-settings-save")
+        b.wait_not_present("#network-ip-settings-dialog")
+        # Ensure connection is up and new DNS is set
+        self.wait_for_iface_setting("Status", "10.0.42")
+        self.wait_for_iface_setting("IPv4", "AutomaticAdditional DNS 8.8.8.8")
+        testlib.wait(lambda: m.execute("nmcli --get GENERAL.STATE dev sh wlan1").strip() == "100 (connected)")
+
     def testWifi(self):
         m = self.machine
         b = self.browser
@@ -191,6 +206,9 @@ class TestNetworkingWifi(netlib.NetworkCase):
         b.wait_visible("tr[data-ssid='ZE WIFI!'] button[aria-label='Disconnect']")
         b.wait_visible("tr[data-ssid='ZE WIFI!'] .nm-icon-connected")
 
+        # Test editing secured network
+        self.edit_wifi_success_test()
+
         # connecting to OpenNet disconnects from ZE WIFI!
         self.assertIn("ZE WIFI!", m.execute("nmcli d show wlan1 | grep GENERAL.CONNECTION"))
         b.click("tr[data-ssid='OpenNet'] button[aria-label='Connect']")
@@ -206,6 +224,9 @@ class TestNetworkingWifi(netlib.NetworkCase):
         b.wait_visible("tr[data-ssid='ZE WIFI!'] .nm-icon-known")
         b.wait_not_present("tr[data-ssid='ZE WIFI!'] .nm-icon-connected")
         self.assertIn("OpenNet", m.execute("nmcli d show wlan1 | grep GENERAL.CONNECTION"))
+
+        # Test editing open network
+        self.edit_wifi_success_test()
 
         b.click("tr[data-ssid='OpenNet'] button[aria-label='Disconnect']")
         self.wait_for_iface_setting("Status", "Inactive")
@@ -340,6 +361,9 @@ class TestNetworkingWifi(netlib.NetworkCase):
         self.wait_for_iface_setting("Status", "10.0.42")
         # Should not show (hidden network) anymore, only HiddenNet
         b.wait_not_present("tr[data-hidden]")
+
+        # Test editing a hidden network
+        self.edit_wifi_success_test()
 
         # Disconnect from hidden network - it remains known with its SSID
         b.click("tr[data-ssid='HiddenNet'] button[aria-label='Disconnect']")

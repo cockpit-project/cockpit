@@ -620,6 +620,12 @@ export function NetworkManagerModel() {
             };
         }
 
+        if (settings["802-11-wireless-security"]) {
+            result["802-11-wireless-security"] = {
+                "key-mgmt": get("802-11-wireless-security", "key-mgmt", "none"),
+            };
+        }
+
         return result;
     }
 

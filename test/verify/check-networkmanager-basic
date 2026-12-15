@@ -338,7 +338,7 @@ class TestNetworkingBasic(netlib.NetworkCase):
         b.wait_visible("#network-ip-settings-dialog")
         b.wait_attr_contains("#network-ip-settings-gateway", "value", "2001:db8:cafe::10")
 
-        b.go("/network")
+        b.go("/network#/")
         # Create a bridge interface and disable it to test if disabled connections can be modified.
         # Connection exists, is down and the device itself does not exist as long as the connection is down
         m.execute("nmcli con add con-name cockpitbr type bridge ifname cockpitbr ipv4.meth disab ipv6.meth disab")
@@ -631,7 +631,7 @@ class TestNetworkingBasic(netlib.NetworkCase):
         b.wait_in_text("#statuses", "Running")
 
         # networking page should notice start from Services page
-        b.go("/network")
+        b.go("/network#/")
         b.enter_page("/network")
         assert_running()
 

@@ -231,9 +231,9 @@ class TestWireGuard(packagelib.PackageCase, netlib.NetworkCase):
             raise
 
         # IPv6 over IPv6
-        b.go("/network")
+        b.go("/network#/")
         b.wait_visible("#networking")
-        b2.go("/network")
+        b2.go("/network#/")
         b2.wait_visible("#networking")
 
         b.click("button:contains('Add VPN')")
@@ -372,7 +372,7 @@ class TestWireGuard(packagelib.PackageCase, netlib.NetworkCase):
             m2.execute("set -x; ip a >&2; ip -6 route >&2; nmcli c >&2; wg >&2")
             raise
 
-        b.go("/network")
+        b.go("/network#/")
         # install wireguard-tools from the install dialog
         if not m1.ostree_image:
             self.removePackages(["wireguard-tools"])

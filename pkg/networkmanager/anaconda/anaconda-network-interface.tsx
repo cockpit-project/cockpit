@@ -274,28 +274,26 @@ export const AnacondaNetworkInterface = ({
                         dlDescription={apSecurityFlagsToString(activeAP.Flags, activeAP.WpaFlags, activeAP.RsnFlags)}
                     />
                 }
-                { !isWireless &&
-                    <DescriptionListWithAction id="network-interface-ip-settings"
-                        dlTerm={_("IP settings")}
-                        dlDescription={<>
-                            <IPConfigExpandable toggleText={_("IPv4")}
-                                onToggle={setIsIpv4Expanded}
-                                isExpanded={isIpv4Expanded}
-                                iface={iface}
-                                settings={connectionSettings}
-                                topic="ipv4"
-                            />
+                <DescriptionListWithAction id="network-interface-ip-settings"
+                    dlTerm={_("IP settings")}
+                    dlDescription={<>
+                        <IPConfigExpandable toggleText={_("IPv4")}
+                            onToggle={setIsIpv4Expanded}
+                            isExpanded={isIpv4Expanded}
+                            iface={iface}
+                            settings={connectionSettings}
+                            topic="ipv4"
+                        />
 
-                            <IPConfigExpandable toggleText={_("IPv6")}
-                                onToggle={setIsIpv6Expanded}
-                                isExpanded={isIpv6Expanded}
-                                iface={iface}
-                                settings={connectionSettings}
-                                topic="ipv6"
-                            />
-                        </>}
-                    />
-                }
+                        <IPConfigExpandable toggleText={_("IPv6")}
+                            onToggle={setIsIpv6Expanded}
+                            isExpanded={isIpv6Expanded}
+                            iface={iface}
+                            settings={connectionSettings}
+                            topic="ipv6"
+                        />
+                    </>}
+                />
             </CardBody>
         </Card>
     );

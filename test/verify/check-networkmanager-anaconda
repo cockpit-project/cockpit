@@ -116,6 +116,30 @@ class TestNetworkingAnaconda(netlib.AnacondaNetworkCase):
         self.wait_iface_status("Active")
         self.wait_wireless_settings("ZE WIFI!", "WPA2")
 
+        # Edit IPv4 settings on WiFi connection
+        self.edit_ip_settings("ipv4")
+        b.wait_visible(f"{ip_dlg_prefix}-dialog")
+        b.select_from_dropdown(f"{ip_dlg_prefix}-select-method", "manual")
+        b.set_input_text(f"{ip_dlg_prefix}-address-0", "10.11.12.23")
+        b.set_input_text(f"{ip_dlg_prefix}-netmask-0", "24")
+        b.click(f"{ip_dlg_prefix}-dns-add")
+        b.set_input_text(f"{ip_dlg_prefix}-dns-server-0", "8.8.8.8")
+        b.click(f"{ip_dlg_prefix}-save")
+        b.wait_not_present(f"{ip_dlg_prefix}-dialog")
+        self.wait_iface_ip_setting("ipv4", address="10.11.12.23/24", gateway="10.11.12.1", dns="8.8.8.8")
+
+        # Edit IPv6 settings on WiFi connection
+        self.edit_ip_settings("ipv6")
+        b.wait_visible(f"{ip_dlg_prefix}-dialog")
+        b.select_from_dropdown(f"{ip_dlg_prefix}-select-method", "manual")
+        b.set_input_text(f"{ip_dlg_prefix}-address-0", "2001:db8::20bc")
+        b.set_input_text(f"{ip_dlg_prefix}-netmask-0", "64")
+        b.click(f"{ip_dlg_prefix}-dns-add")
+        b.set_input_text(f"{ip_dlg_prefix}-dns-server-0", "2001:db8::1fff")
+        b.click(f"{ip_dlg_prefix}-save")
+        b.wait_not_present(f"{ip_dlg_prefix}-dialog")
+        self.wait_iface_ip_setting("ipv6", address="2001:db8::20bc/64", gateway="2001:db8::1", dns="2001:db8::1fff")
+
         # Switch to OpenNet using the wireless dialog
         wifi_dlg = self.open_wifi_dialog()
         wifi_dlg.select_ap("OpenNet")

@@ -118,7 +118,7 @@ class TestNetworkingSettings(netlib.NetworkCase):
         # Check that IPv4/IPv6 settings dialogs only show the supported IP methods for wireguard
         # Skip images without the wireguard-tools package
         if not m.image.startswith("rhel-8"):
-            b.go("/network")
+            b.go("/network#/")
             b.click("#networking-add-wg")
             b.set_input_text("#network-wireguard-settings-addresses-input", "1.2.3.4/24")
             wg_iface = b.val("#network-wireguard-settings-interface-name-input")
@@ -207,7 +207,7 @@ class TestNetworkingSettings(netlib.NetworkCase):
         # Test editing connection without a hardcoded interface
         iface = self.add_iface(activate=False)
         con_name = "cockpit-test-con"
-        b.go("/network")
+        b.go("/network#/")
         b.wait_visible("#networking")
 
         m.execute(f"""
@@ -231,7 +231,7 @@ class TestNetworkingSettings(netlib.NetworkCase):
         self.wait_for_iface_setting("IPv4", "AutomaticAdditional DNS 8.8.8.8")
 
         # Test multiconnect connection
-        b.go("/network")
+        b.go("/network#/")
         b.wait_visible("#networking")
         iface1 = self.add_iface(activate=False)
         iface2 = self.add_iface(activate=False)
@@ -274,7 +274,7 @@ class TestNetworkingSettings(netlib.NetworkCase):
         m.execute(f'[ $(nmcli --get ipv4.dns con sh {iface1}) == "1.1.1.1" ]')
 
         # Editing auto-connect also creates new connection when necessary
-        b.go("/network")
+        b.go("/network#/")
         b.wait_visible("#networking")
         self.select_iface(iface2)
         b.wait_visible("#network-interface")

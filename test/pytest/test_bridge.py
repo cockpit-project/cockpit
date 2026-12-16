@@ -188,7 +188,7 @@ async def test_dbus_bus_unavailable(
     monkeypatch.setattr(bus.Bus, f'{connect}_instance', None)
 
     # The first open fails cleanly.  The second one used to kill the bridge:
-    # systemd_ctypes keeps the failed connection attempt cached, and attaching
+    # systemd_ctypes kept the failed connection attempt cached, and attaching
     # it to the event loop raised EINVAL out of do_open().
     for _ in range(2):
         await transport.check_open('dbus-json3', bus=bus_type, problem='protocol-error')

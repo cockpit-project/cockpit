@@ -1267,7 +1267,7 @@ http.server.ThreadingHTTPServer(("127.0.0.1", int(port)), Handler).serve_forever
         b.click("#available-updates button#install-all")
         m.execute(f"while [ ! -e {stalled} ]; do sleep 1; done", timeout=60)
 
-        if self.backend == "apt":
+        if self.backend in ["apt", "dnf5"]:
             b.click("#app button:contains('Cancel')")
             # back to the available update, which did not get installed
             with b.wait_timeout(30):
@@ -1275,8 +1275,7 @@ http.server.ThreadingHTTPServer(("127.0.0.1", int(port)), Handler).serve_forever
             b.wait_in_text("#status", "1 update available")
             m.execute("test -e /stamp-vapor-1-1; test ! -e /stamp-vapor-1-2")
         else:
-            # these backends accept a Cancel and carry on with the update, so Cockpit offers none
-            # (https://github.com/PackageKit/PackageKit/pull/1035)
+            # these backends may accept a Cancel and carry on with the update, so Cockpit offers none
             self.assertFalse(b.is_present("#app button:contains('Cancel')"))
             m.execute(f"touch {release}")
             b.wait_in_text(".pf-v6-c-empty-state__title", "Update was successful")

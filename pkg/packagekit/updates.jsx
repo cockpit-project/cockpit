@@ -102,10 +102,11 @@ export function is_partial_updates_supported(backend) {
 
 /**
  * Backends that stop an update when it gets cancelled. Others may report AllowCancel
- * and then carry on, for example dnf5: https://github.com/PackageKit/PackageKit/pull/1035
+ * and then carry on, like dnf5 before https://github.com/PackageKit/PackageKit/pull/1035
  */
 const SUPPORTED_CANCEL_BACKEND = [
     "apt",
+    "dnf5",
 ];
 
 function init() {

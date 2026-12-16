@@ -174,6 +174,40 @@ async def test_dbus_watch(bridge: Bridge, transport: MockTransport) -> None:
     assert notify['notify']['/foo'] == {'test.iface': {'Prop': 'xyz'}}
 
 
+@pytest.mark.asyncio
+@pytest.mark.parametrize(('bus_type', 'connect'), [('session', '_default_user'), ('system', '_default_system')])
+async def test_dbus_bus_unavailable(
+    transport: MockTransport, monkeypatch: pytest.MonkeyPatch, bus_type: str, connect: str
+) -> None:
+    def fail_to_connect(_ret: object) -> None:
+        raise OSError(errno.ECONNREFUSED, f'sd_bus{connect}: Connection refused')
+
+    # Make the connection attempt fail and forget any cached bus.  monkeypatch
+    # restores both for the other tests.
+    monkeypatch.setattr(bus.Bus, connect, staticmethod(fail_to_connect))
+    monkeypatch.setattr(bus.Bus, f'{connect}_instance', None)
+
+    # The first open fails cleanly.  The second one used to kill the bridge:
+    # systemd_ctypes keeps the failed connection attempt cached, and attaching
+    # it to the event loop raised EINVAL out of do_open().
+    for _ in range(2):
+        await transport.check_open('dbus-json3', bus=bus_type, problem='protocol-error')
+
+
+@pytest.mark.asyncio
+async def test_dbus_attach_event_failure(transport: MockTransport, monkeypatch: pytest.MonkeyPatch) -> None:
+    def fail_to_attach(_bus: object, _event: object, _priority: int) -> None:
+        raise OSError(errno.EINVAL, 'sd_bus_attach_event: Invalid argument')
+
+    # A failing attach_event() on an existing bus used to raise straight out
+    # of do_open() and take the bridge down with it.
+    monkeypatch.setattr(bus.Bus, 'attach_event', fail_to_attach)
+    await transport.check_open('dbus-json3', bus='internal', problem='protocol-error')
+
+    # The bridge is still serving
+    await transport.check_close(await transport.check_open('null'))
+
+
 async def verify_root_bridge_not_running(bridge: Bridge, transport: MockTransport) -> None:
     assert bridge.superuser_rule.peer is None
     await transport.assert_bus_props('/superuser', 'cockpit.Superuser',

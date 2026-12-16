@@ -2426,6 +2426,19 @@ class MachineCase(unittest.TestCase):
         """Check if file exists on test machine"""
         return self.machine.execute(f"if test -e {path}; then echo yes; fi").strip() != ""
 
+    def cockpit_sessions(self) -> list[str]:
+        """Return list of users who have a running Cockpit session"""
+        m = self.machine
+        # unfortunately the session type isn't part of the list view/query
+        # --json=short is very recent, not yet available in Fedora 40 and older; so parse lines
+        users = []
+        for line in m.execute("loginctl --no-legend list-sessions").strip().splitlines():
+            fields = line.split()
+            info = m.execute(f"loginctl show-session {fields[0]}")
+            if "Type=web" in info and "State=closing" not in info:
+                users.append(fields[2])
+        return users
+
     def restore_dir(
         self,
         path: str,

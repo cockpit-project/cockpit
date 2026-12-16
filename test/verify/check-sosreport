@@ -31,10 +31,9 @@ class TestSOS(testlib.MachineCase):
 
         m.execute(f"rm -rf {self.report_dir}/*sos*")
 
-        self.restore_file("/etc/sos/sos.conf")
-        m.execute(r"sed -i -e '/\[global\]/a threads=1' "
-                  r"-e '/\[report\]/a only-plugins=release,date,host,cgroups,networking' "
-                  r"/etc/sos/sos.conf")
+        self.sed_file("/\\[global\\]/a threads=1\n"
+                      "/\\[report\\]/a only-plugins=release,date,host,cgroups,networking",
+                      "/etc/sos/sos.conf")
 
     def testBasic(self, urlroot: str = "") -> None:
         b = self.browser

@@ -77,7 +77,6 @@ class PackageCase(MachineCase):
             self.restore_dir("/etc/pacman.d", reboot_safe=True)
             self.restore_dir("/var/lib/PackageKit/alpm", reboot_safe=True)
             self.restore_file("/etc/pacman.conf")
-            self.restore_file("/etc/pacman.d/mirrorlist")
             self.restore_file("/usr/share/libalpm/hooks/90-packagekit-refresh.hook")
 
             self.machine.execute("rm -r /var/lib/pacman/sync/*")

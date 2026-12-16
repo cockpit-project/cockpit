@@ -25,9 +25,9 @@ class TestStorageIgnored(storagelib.StorageCase):
             b.wait_text(self.card_desc("ext2 filesystem", "Name"), "TESTLABEL")
 
         # Hide it via a udev rule.
-        m.write("/run/udev/rules.d/99-ignore.rules",
-                'SUBSYSTEM=="block", ENV{ID_FS_LABEL}=="TESTLABEL", ENV{UDISKS_IGNORE}="1"\n')
-        self.addCleanup(m.execute, "rm /run/udev/rules.d/99-ignore.rules; udevadm control --reload; udevadm trigger")
+        self.write_file("/run/udev/rules.d/99-ignore.rules",
+                'SUBSYSTEM=="block", ENV{ID_FS_LABEL}=="TESTLABEL", ENV{UDISKS_IGNORE}="1"\n',
+                post_restore_action="udevadm control --reload; udevadm trigger")
         m.execute("udevadm control --reload; udevadm trigger")
 
         b.wait_in_text(".pf-v6-c-breadcrumb", "Not found")

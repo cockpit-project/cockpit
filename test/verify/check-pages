@@ -247,9 +247,6 @@ OnCalendar=daily
         m = self.machine
         b = self.browser
 
-        def line_sel(i):
-            return '.terminal .xterm-accessibility-tree div:nth-child(%d)' % i
-
         pages = ["/system", "/system/logs", "/network", "/users", "/system/services", "/system/terminal"]
 
         self.login_and_go('/system')
@@ -285,9 +282,9 @@ OnCalendar=daily
             # locale = f"{locale[0]}_{locale[1].upper()}.UTF-8"
 
             # b.wait_visible(".terminal .xterm-accessibility-tree")
-            # b.wait_in_text(line_sel(1), "admin")
+            # b.wait_in_text(b.terminal_line_sel(".terminal", 1), "admin")
             # b.input_text("echo $LANG\n")
-            # b.wait_in_text(line_sel(2), locale)
+            # b.wait_in_text(b.terminal_line_sel(".terminal", 2), locale)
 
             b.switch_to_top()
 

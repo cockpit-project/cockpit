@@ -2,17 +2,42 @@
 
 @use "../../lib/anaconda/anaconda" as anaconda;
 
-#networking.anaconda,
-#network-interface.anaconda {
-  @include anaconda.embedded-page-shell;
-}
-
-@include anaconda.anaconda-body-overflow-hack;
-
 #networking.anaconda {
+  @include anaconda.embedded-page-shell;
+
+  .pf-v6-c-page__main {
+    padding-inline: 0;
+  }
+
+  // Align "enable interface" switch to center
+  .pf-v6-c-card__actions {
+    align-self: center;
+  }
+
+  // let the interface list use the full width of its container
+  // so move the title all the way to the left (start).
+  // Can't do this for buttons as well because that breaks
+  // the highlight when the item in list is selected.
+  .pf-v6-c-simple-list {
+    --pf-v6-c-simple-list__title--PaddingInlineStart: 0;
+    --pf-v6-c-simple-list__title--PaddingInlineEnd: 0;
+
+    min-inline-size: 16rem;
+
+    // Increase font-size of the group title
+    .pf-v6-c-simple-list__title {
+      font-size: var(--pf-t--global--font--size--sm);
+    }
+
+    // Add more padding to the first simple-list-group,
+    // improves alignment with interface detail view heading
+    .pf-v6-c-simple-list__section:first-of-type .pf-v6-c-simple-list__title {
+      padding-block-start: 0.75rem;
+    }
+  }
+
   // Add padding between each description list
-  .description-list-with-action:not(:first-of-type),
-  #ip-settings {
+  .description-list-with-action:not(:first-of-type) {
     margin-block-start: var(--pf-t--global--spacer--lg);
   }
 
@@ -21,4 +46,10 @@
   .ip-expandable:not(:first-of-type) {
     margin-block-start: var(--pf-t--global--spacer--md);
   }
+
+  #anaconda-network-interface .pf-v6-c-card__header {
+    padding-block-start: var(--pf-t--global--spacer--sm);
+  }
 }
+
+@include anaconda.anaconda-body-overflow-hack;

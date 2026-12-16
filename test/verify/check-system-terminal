@@ -8,10 +8,6 @@
 import testlib
 
 
-def line_sel(i: int) -> str:
-    return f'.terminal .xterm-accessibility-tree div:nth-child({i})'
-
-
 @testlib.nondestructive
 class TestTerminal(testlib.MachineCase):
     def setUp(self) -> None:
@@ -29,11 +25,11 @@ PROMPT_COMMAND='printf "\033]0;%s@%s:%s\007" "${USER}" "${HOSTNAME%%.*}" "${PWD/
     def wait_line(self, lineno: int, text: str) -> None:
         b = self.browser
         try:
-            b.wait_text(line_sel(lineno), text)
+            b.wait_text(b.terminal_line_sel(".terminal", lineno), text)
         except Exception as e:
             print("-----")
             for j in range(max(1, lineno - 5), lineno + 5):
-                print(b.text(line_sel(j)))
+                print(b.text(b.terminal_line_sel(".terminal", j)))
             print("-----")
             raise e
 
@@ -63,14 +59,14 @@ PROMPT_COMMAND='printf "\033]0;%s@%s:%s\007" "${USER}" "${HOSTNAME%%.*}" "${PWD/
         n = 1
         b.wait_visible(".terminal .xterm-accessibility-tree")
         function_str = "(function (sel) { return ph_text(sel).trim() != '%s'})" % blank_state
-        b.wait_js_func(function_str, line_sel(n))
+        b.wait_js_func(function_str, b.terminal_line_sel(".terminal", n))
 
         self.clear_terminal()
         # now we should get a clean prompt
-        b.wait_in_text(line_sel(n), '$')
+        b.wait_in_text(b.terminal_line_sel(".terminal", n), '$')
 
         # cut trailing non-breaking spaces
-        prompt = b.text(line_sel(n))
+        prompt = b.text(b.terminal_line_sel(".terminal", n))
 
         # Make sure we are started in home directory
         # Account for non-standard prompting
@@ -111,7 +107,7 @@ PROMPT_COMMAND='printf "\033]0;%s@%s:%s\007" "${USER}" "${HOSTNAME%%.*}" "${PWD/
 
         # assert that the output from earlier is gone
         self.wait_line(n + 1, blank_state)
-        self.assertNotIn('admin', b.text(line_sel(n + 1)))
+        self.assertNotIn('admin', b.text(b.terminal_line_sel(".terminal", n + 1)))
 
         # Check that when we `exit` we can still reconnect with the 'Reset' button
         b.input_text("exit\n")
@@ -139,7 +135,7 @@ PROMPT_COMMAND='printf "\033]0;%s@%s:%s\007" "${USER}" "${HOSTNAME%%.*}" "${PWD/
 
             self.wait_line(echo_result_line, "XYZ")
 
-            sel = line_sel(echo_result_line)
+            sel = b.terminal_line_sel(".terminal", echo_result_line)
 
             # Highlight 40px (3 letters, never wider that ~14px)
             select_line(sel, 40)
@@ -157,7 +153,7 @@ PROMPT_COMMAND='printf "\033]0;%s@%s:%s\007" "${USER}" "${HOSTNAME%%.*}" "${PWD/
             # Wait for text to show up
             self.wait_line(echo_result_line + 1, prompt + "XYZ")
             b.key('Enter')
-            b.wait_in_text(line_sel(echo_result_line + 2), 'XYZ')
+            b.wait_in_text(b.terminal_line_sel(".terminal", echo_result_line + 2), 'XYZ')
 
         # now reset terminal
         b.click('button:contains("Reset")')
@@ -172,7 +168,7 @@ PROMPT_COMMAND='printf "\033]0;%s@%s:%s\007" "${USER}" "${HOSTNAME%%.*}" "${PWD/
 
         self.wait_line(echo_result_line, "foo")
 
-        sel = line_sel(echo_result_line)
+        sel = b.terminal_line_sel(".terminal", echo_result_line)
         # Highlight 40px (3 letters, never wider that ~14px)
         select_line(sel, 40)
 
@@ -220,7 +216,7 @@ PROMPT_COMMAND='printf "\033]0;%s@%s:%s\007" "${USER}" "${HOSTNAME%%.*}" "${PWD/
 
         # clear terminal to compare font styling on a clean terminal page
         self.clear_terminal()
-        b.wait_in_text(line_sel(n), '$')
+        b.wait_in_text(b.terminal_line_sel(".terminal", n), '$')
 
         # Test changing of font size
         b.wait_val("#toolbar input", "16")
@@ -244,7 +240,7 @@ PROMPT_COMMAND='printf "\033]0;%s@%s:%s\007" "${USER}" "${HOSTNAME%%.*}" "${PWD/
         b.go("/system/terminal")
         b.enter_page("/system/terminal")
         b.wait_visible('.terminal')
-        b.wait_in_text(line_sel(n), '$')
+        b.wait_in_text(b.terminal_line_sel(".terminal", n), '$')
         b.wait_attr_contains(".xterm-scrollable-element", "style", white_style)
         b.wait_val("#toolbar input", "17")
         b.wait_attr(".xterm-accessibility-tree div:first-child", "style", new_style)
@@ -273,7 +269,7 @@ PROMPT_COMMAND='printf "\033]0;%s@%s:%s\007" "${USER}" "${HOSTNAME%%.*}" "${PWD/
         # wait until first line is not empty
         n = 1
         b.wait_visible(".terminal .xterm-accessibility-tree")
-        b.wait_js_func("(function (sel) { return ph_text(sel).trim() != ' '})", line_sel(n))
+        b.wait_js_func("(function (sel) { return ph_text(sel).trim() != ' '})", b.terminal_line_sel(".terminal", n))
 
         # execute a command we can see the effect of
         b.wait_js_cond("ph_text('.terminal').indexOf('uid=') == -1")
@@ -292,7 +288,7 @@ PROMPT_COMMAND='printf "\033]0;%s@%s:%s\007" "${USER}" "${HOSTNAME%%.*}" "${PWD/
         # Wait until first line is not empty
         b.wait_visible(".terminal .xterm-accessibility-tree")
         function_str = "(function (sel) { return ph_text(sel).trim() != '%s'})" % blank_state
-        b.wait_js_func(function_str, line_sel(1))
+        b.wait_js_func(function_str, b.terminal_line_sel(".terminal", 1))
 
         self.clear_terminal()
 
@@ -328,8 +324,8 @@ PROMPT_COMMAND='printf "\033]0;%s@%s:%s\007" "${USER}" "${HOSTNAME%%.*}" "${PWD/
 
         # Prompt for change if terminal busy
         b.input_text("sh -c 'echo busybusybusy; echo $$; exec sleep infinity'\n")
-        b.wait_in_text(line_sel(8), 'busybusybusy')
-        pid = b.text(line_sel(9))
+        b.wait_in_text(b.terminal_line_sel(".terminal", 8), 'busybusybusy')
+        pid = b.text(b.terminal_line_sel(".terminal", 9))
         b.go("#/?path=/tmp")
         b.wait_in_text(".pf-v6-c-alert.pf-m-danger", "Running process prevents directory change")
         # Cancel change
@@ -338,7 +334,7 @@ PROMPT_COMMAND='printf "\033]0;%s@%s:%s\007" "${USER}" "${HOSTNAME%%.*}" "${PWD/
         b.wait_js_cond('window.location.hash == "#/"')
         # Check busy process is still running
         m.execute(f"kill -0 {pid}")
-        b.wait_in_text(line_sel(8), 'busybusybusy')
+        b.wait_in_text(b.terminal_line_sel(".terminal", 8), 'busybusybusy')
         # Confirm change
         b.go("#/?path=/var")
         b.wait_in_text(".pf-v6-c-alert.pf-m-danger", "Running process prevents directory change")
@@ -360,9 +356,9 @@ PROMPT_COMMAND='printf "\033]0;%s@%s:%s\007" "${USER}" "${HOSTNAME%%.*}" "${PWD/
         b.wait_text('.pf-v6-c-toggle-group__button.pf-m-selected', "Terminal 1")
 
         # Run something in Terminal 1
-        b.wait_in_text(line_sel(1), "admin@local")
+        b.wait_in_text(b.terminal_line_sel(".terminal", 1), "admin@local")
         b.input_text("echo Terminal 1\n")
-        b.wait_text(line_sel(2), "Terminal 1")
+        b.wait_text(b.terminal_line_sel(".terminal", 2), "Terminal 1")
 
         # Switch to Terminal 2
         b.click('.pf-v6-c-toggle-group__button:contains("Terminal 2")')
@@ -370,29 +366,29 @@ PROMPT_COMMAND='printf "\033]0;%s@%s:%s\007" "${USER}" "${HOSTNAME%%.*}" "${PWD/
         b.wait_not_in_text(".terminal .xterm-accessibility-tree", "Terminal 1")
 
         # Run something else there
-        b.wait_in_text(line_sel(1), "admin@local")
+        b.wait_in_text(b.terminal_line_sel(".terminal", 1), "admin@local")
         b.input_text("echo Terminal 2\n")
-        b.wait_text(line_sel(2), "Terminal 2")
+        b.wait_text(b.terminal_line_sel(".terminal", 2), "Terminal 2")
 
         # Switch back to Terminal 1, old output should still be there
         b.click('.pf-v6-c-toggle-group__button:contains("Terminal 1")')
         b.wait_text('.pf-v6-c-toggle-group__button.pf-m-selected', "Terminal 1")
-        b.wait_text(line_sel(2), "Terminal 1")
+        b.wait_text(b.terminal_line_sel(".terminal", 2), "Terminal 1")
 
         # Reset, this will output "disconnected" and start a new shell
         # process
 
         b.input_text("echo $$\n")
-        b.wait_in_text(line_sel(5), "admin@local")
-        old_pid = b.text(line_sel(4))
+        b.wait_in_text(b.terminal_line_sel(".terminal", 5), "admin@local")
+        old_pid = b.text(b.terminal_line_sel(".terminal", 4))
 
         b.click('button:contains("Reset")')
         b.click(".terminal")  # Focus the terminal again
-        b.wait_in_text(line_sel(1), "disconnected")
-        b.wait_in_text(line_sel(2), "admin@local")
+        b.wait_in_text(b.terminal_line_sel(".terminal", 1), "disconnected")
+        b.wait_in_text(b.terminal_line_sel(".terminal", 2), "admin@local")
         b.input_text("echo $$\n")
-        b.wait_in_text(line_sel(4), "admin@local")
-        new_pid = b.text(line_sel(3))
+        b.wait_in_text(b.terminal_line_sel(".terminal", 4), "admin@local")
+        new_pid = b.text(b.terminal_line_sel(".terminal", 3))
 
         # Converting the pid string to int will throw an error if we
         # have picked up anything other than a number.

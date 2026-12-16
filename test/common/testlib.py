@@ -648,6 +648,15 @@ class Browser:
         self.wait_visible(selector)
         return self.call_js_func('ph_text', selector) or ''
 
+    @staticmethod
+    def terminal_line_sel(selector: str, lineno: int) -> str:
+        """Get the selector for a line of an xterm.js terminal.
+
+        :param selector: the terminal, or an element which contains only that terminal
+        :param lineno: the line in the visible part of the terminal, starting at 1
+        """
+        return f"{selector} .xterm-accessibility-tree > div:nth-child({lineno})"
+
     def attr(self, selector: str, attr: str) -> Any:
         """Get the value of a given attribute of an element.
 

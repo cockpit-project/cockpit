@@ -216,6 +216,15 @@ export class Dnf5DaemonManager implements PackageManager {
         if (pkgnames.length === 0)
             return data;
 
+        // Report right away that packages are being checked
+        if (progress_cb) {
+            progress_cb({
+                waiting: false,
+                percentage: 0,
+                cancel: null,
+            });
+        }
+
         async function resolve(session: string) {
             const installed_names = new Set();
             const seen_names = new Set();

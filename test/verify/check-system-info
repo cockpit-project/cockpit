@@ -487,8 +487,11 @@ machine         : 8561
         self.restore_dir("/usr/local/bin")
         m.start_cockpit()
 
-        def spoof_threads(threads_per_core, expect_link_present, expect_smt_state=None, cmdline=None):
-            m.write('/usr/local/bin/lscpu', lscpu.format(threads_per_core))
+        def spoof_threads(threads_per_core, expect_link_present, expect_smt_state=None, cmdline=None, l1tf=None):
+            output = lscpu.format(threads_per_core)
+            if l1tf:
+                output += f"echo 'Vulnerability L1tf:  {l1tf}'\n"
+            m.write('/usr/local/bin/lscpu', output)
             m.execute('chmod +x /usr/local/bin/lscpu')
             if cmdline:
                 m.write('/run/cmdline', cmdline)
@@ -515,6 +518,8 @@ machine         : 8561
                     m.execute('while ! umount /proc/cmdline; do sleep 1; done')
 
         spoof_threads(1, expect_link_present=False)
+        spoof_threads(2, expect_link_present=False, l1tf="Not affected")
+        spoof_threads(2, expect_link_present=True, l1tf="Mitigation; PTE Inversion")
         spoof_threads(2, expect_link_present=True, expect_smt_state=True, cmdline='param1 param2 nosmt param3=value3')
         spoof_threads(2, expect_link_present=True, expect_smt_state=True, cmdline='param1 param2 nosmt=force param3=value3')
         spoof_threads(2, expect_link_present=True, expect_smt_state=True, cmdline='param1 mitigations=auto,nosmt param3=value3')

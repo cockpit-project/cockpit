@@ -132,8 +132,9 @@ function availableMitigations() {
         }
         /* "nosmt" and "nosmt=force" are valid */
         const nosmt_enabled = (values[1].indexOf("nosmt") !== -1 && values[1].indexOf("nosmt=") === -1) || values[1].indexOf("nosmt=force") !== -1;
-        /* available if threads>1 and the cmdline is valid */
-        const nosmt_available = threads_per_core > 1 && (values[1].indexOf("nosmt=") === -1 || values[1].indexOf("nosmt=force") !== -1);
+        const l1tf_unaffected = /^\s*(?:Vulnerability )?L1tf:\s*Not affected\s*$/im.test(values[0]);
+        const nosmt_available = threads_per_core > 1 && !l1tf_unaffected &&
+            (values[1].indexOf("nosmt=") === -1 || values[1].indexOf("nosmt=force") !== -1);
         const mitigations_match = values[1].match(/\bmitigations=(\S*)\b/);
 
         cachedMitigations = {

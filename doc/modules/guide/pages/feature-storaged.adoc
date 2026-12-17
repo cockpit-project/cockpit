@@ -8,8 +8,12 @@ Support for LVM, iSCSI and Btrfs is provided by optional `+udisks+` modules,
 which are often packaged separately in Linux distributions. Cockpit hides these
 features when the corresponding module is not available.
 
-To perform similar tasks from the command line, use the `+udisksctl+`
-command:
+Stratis pools are managed through the D-Bus API of `+stratisd+`, and NFS mounts
+require the NFS client utilities to be installed. If these are missing, Cockpit
+offers to install them on supported distributions.
+
+To inspect storage devices, or to mount and unlock them from the command
+line, use the `+udisksctl+` command:
 
 ....
 $ udisksctl status

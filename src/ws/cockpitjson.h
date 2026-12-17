@@ -26,6 +26,8 @@ JsonObject *   cockpit_json_parse_bytes       (GBytes *data,
 gchar *        cockpit_json_write             (JsonNode *node,
                                                gsize *length);
 
+gchar *        cockpit_json_write_object      (JsonObject *object,
+                                               gsize      *length);
 GBytes *       cockpit_json_write_bytes       (JsonObject *object);
 
 gboolean       cockpit_json_get_int           (JsonObject *object,

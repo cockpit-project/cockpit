@@ -193,12 +193,14 @@ export const NetworkAction = ({ buttonText, iface, connectionSettings, type, but
 
                 try {
                     await getPackageManager();
-                    // RHEL 8 does not have wireguard-tools
-                    if (os_release.PLATFORM_ID !== "platform:el8")
-                        await install_dialog("wireguard-tools");
-                } catch (exc) {
+                } catch {
                     console.log("no package manager support");
+                    return;
                 }
+
+                // RHEL 8 does not have wireguard-tools
+                if (os_release.PLATFORM_ID !== "platform:el8")
+                    await install_dialog("wireguard-tools");
             }
         }
     }
@@ -231,7 +233,11 @@ export const NetworkAction = ({ buttonText, iface, connectionSettings, type, but
         if (dlg)
             resolveDeps(type)
                     .then(() => Dialogs.show(dlg))
-                    .catch(err => console.error("NetworkAction Dialog failed:", err)); // not-covered: OS error
+                    .catch(err => {
+                        // Cancelling the install dialog rejects without an error.
+                        if (err !== undefined)
+                            console.error("NetworkAction Dialog failed:", err); // not-covered: OS error
+                    });
     }
 
     const variant = buttonVariant ?? (!iface ? "secondary" : "link");

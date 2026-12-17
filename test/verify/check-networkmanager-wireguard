@@ -380,6 +380,12 @@ class TestWireGuard(packagelib.PackageCase, netlib.NetworkCase):
             self.enableRepo()
             b.click("button:contains('Add VPN')")
             b.wait_visible("#dialog button:contains('Install'):enabled")
+            b.click("#dialog button:contains('Cancel')")
+            b.wait_not_present("#dialog")
+            b.wait_not_present("#network-wireguard-settings-dialog")
+
+            b.click("button:contains('Add VPN')")
+            b.wait_visible("#dialog button:contains('Install'):enabled")
             b.click("#dialog button:contains('Install')")
             b.wait_not_present("#dialog")
             b.wait_visible("#network-wireguard-settings-dialog")

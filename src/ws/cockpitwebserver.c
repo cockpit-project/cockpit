@@ -896,6 +896,37 @@ cockpit_web_request_parse_and_process (CockpitWebRequest *self)
       g_message ("received HTTP request without Host header");
       self->delayed_reply = 400;
     }
+  /* https://www.rfc-editor.org/rfc/rfc9110.html#name-host-and-authority
+   *   Host = uri-host [ ":" port ] ; Section 4
+   *
+   * uri-host = <host, see [URI], Section 3.2.2>
+   * [URL] RFC 3986
+   *
+   * https://www.rfc-editor.org/rfc/rfc3986.html#section-3.2.2
+   *
+   * The host subcomponent of authority is identified by an IP literal
+   * encapsulated within square brackets, an IPv4 address in dotted-
+   * decimal form, or a registered name.  The host subcomponent is
+   * case-insensitive.
+   *
+   * ...where "registered name" can be a hostname with Unicode
+   * characters encoded as %-escaped UTF-8.
+   *
+   * That's one heck of a regexp, so let's just consider characters that
+   * we consider valid for the entire field:
+   *
+   * [ ] : [0-9] [A-Z] [a-z] _ - % .
+   */
+  else if (strlen (str) != strspn (str,
+                                   "[" "]" ":"
+                                   "0123456789"
+                                   "ABCDEFGHIJKLMNOPQRSTUVWXYZ"
+                                   "abcdefghijklmnopqrstuvwxyz"
+                                   "_" "-" "%" "."))
+    {
+      g_message ("received HTTP request with invalid Host header");
+      self->delayed_reply = 400;
+    }
 
   g_byte_array_remove_range (self->buffer, 0, off1 + off2);
   cockpit_web_request_process (self, method, path, str, headers);

@@ -56,3 +56,21 @@ that all logical volumes in it are encrypted:
   and need to be unlocked first.
 . Open the new volume group and choose _Create new logical volume_.
 . Format the logical volume with a filesystem and set a mount point.
+
+[[feature-storaged-raid1]]
+=== RAID 1 on two disks
+
+Cockpit can combine two disks into a software RAID 1 (mirror) device, so that
+the data is still available when one of the disks fails:
+
+. On the _Storage_ page, choose _Create MDRAID device_ from the menu.
+. Enter a name and set _RAID level_ to _RAID 1 (mirror)_.
+. Select both disks and choose _Create_. Only unformatted devices and
+  unpartitioned space are listed, a disk which is already in use has to be
+  formatted with _Type_ set to _No filesystem_ first. This erases all data on
+  the disk.
+. Open the new MDRAID device, format it with a filesystem and set a mount
+  point.
+
+The disks are synchronized in the background after creation, and the device can
+already be used during that time.

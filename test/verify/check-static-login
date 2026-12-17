@@ -67,6 +67,16 @@ account    required     pam_succeed_if.so user ingroup %s""" % m.get_admin_group
         b.wait_visible("#banner")
         self.assertEqual(b.text("#banner-message"), m.execute("cat /etc/issue").rstrip())
 
+        # Make sure the environment gets properly escaped inside of the <script> tag
+        # We have to be a bit more creative here because it's a symlink to a file in
+        # /usr which is read-only on coreos (and we shouldn't modify elsewhere).
+        self.restore_file("/etc/issue")
+        m.execute("rm /etc/issue && printf 'boom </script><script> <!-- crash -->' > /etc/issue")
+        b.reload()
+        b.wait_visible("#login-user-input")
+        b.wait_visible("#banner")
+        self.assertEqual(b.text("#banner-message"), "boom </script><script> <!-- crash -->")
+
         # Test non existent file
         m.execute("printf '[Session]\nBanner = /etc/non-existing-file\n' > /etc/cockpit/cockpit.conf")
         self.allow_journal_messages("error loading contents of banner: Failed to open file “/etc/non-existing-file”: No such file or directory")

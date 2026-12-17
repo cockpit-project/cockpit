@@ -308,7 +308,7 @@ cockpit_json_parse_bytes (GBytes *data,
  *
  * Returns: (transfer full): the encoded data
  */
-static gchar *
+gchar *
 cockpit_json_write_object (JsonObject *object,
                            gsize *length)
 {

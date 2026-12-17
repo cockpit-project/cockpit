@@ -328,12 +328,7 @@ build_environment (CockpitAuth *auth, GHashTable *request_headers)
   static const gchar *prefix = "\n    <script>\nvar environment = ";
   static const gchar *suffix = ";\n    </script>";
 
-  GByteArray *buffer;
-  GBytes *bytes;
-  JsonObject *object;
-  gchar *hostname;
-
-  object = json_object_new ();
+  g_autoptr(JsonObject) object = json_object_new ();
 
   gboolean is_cockpit_client = cockpit_conf_bool ("WebService", "X-For-CockpitClient", FALSE);
   json_object_set_boolean_member (object, "is_cockpit_client", is_cockpit_client);
@@ -341,11 +336,10 @@ build_environment (CockpitAuth *auth, GHashTable *request_headers)
   add_page_to_environment (object, is_cockpit_client);
   add_logged_into_to_environment (object, auth, request_headers);
 
-  hostname = g_malloc0 (HOST_NAME_MAX + 1);
+  g_autofree gchar *hostname = g_malloc0 (HOST_NAME_MAX + 1);
   gethostname (hostname, HOST_NAME_MAX);
   hostname[HOST_NAME_MAX] = '\0';
   json_object_set_string_member (object, "hostname", hostname);
-  g_free (hostname);
 
   add_oauth_to_environment (object);
 
@@ -368,13 +362,24 @@ build_environment (CockpitAuth *auth, GHashTable *request_headers)
         json_object_set_string_member (object, "banner", contents);
     }
 
-  bytes = cockpit_json_write_bytes (object);
-  json_object_unref (object);
+  g_autofree gchar *environment_json = cockpit_json_write_object (object, NULL);
 
-  buffer = g_bytes_unref_to_array (bytes);
-  g_byte_array_prepend (buffer, (const guint8 *)prefix, strlen (prefix));
-  g_byte_array_append (buffer, (const guint8 *)suffix, strlen (suffix));
-  return g_byte_array_free_to_bytes (buffer);
+  /* We need to take a great deal of care with <!-- and </script> even
+   * inside quotes. In fact, in JSON, the only place "<" can appear is
+   * inside quotes, which makes our job a bit easier: if we see a < then
+   * we can assume it's quoted, and escape it accordingly.
+   */
+  g_autoptr(GString) script = g_string_new (prefix);
+  for (const gchar *c = environment_json; *c; c++)
+    {
+      if (*c == '<')
+        g_string_append (script, "\\u003c");
+      else
+        g_string_append_c (script, *c);
+    }
+  g_string_append (script, suffix);
+
+  return g_string_free_to_bytes (g_steal_pointer (&script));
 }
 
 static void

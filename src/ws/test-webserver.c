@@ -713,8 +713,21 @@ test_webserver_host_header (Fixture *fixture,
   gssize off;
   gchar *resp;
 
+  /* Missing Host */
   cockpit_expect_log ("cockpit-protocol", G_LOG_LEVEL_MESSAGE, "received HTTP request without Host header");
   resp = perform_http_request (fixture->localport, "GET /index.html HTTP/1.0\r\n\r\n", &length);
+  g_assert (resp != NULL);
+  g_assert_cmpuint (length, >, 0);
+
+  off = web_socket_util_parse_status_line (resp, length, NULL, &status, NULL);
+  g_assert_cmpuint (off, >, 0);
+  g_assert_cmpint (status, ==, 400);
+
+  g_free (resp);
+
+  /* Invalid Host */
+  cockpit_expect_log ("cockpit-protocol", G_LOG_LEVEL_MESSAGE, "received HTTP request with invalid Host header");
+  resp = perform_http_request (fixture->localport, "GET /index.html HTTP/1.0\r\nHost: x y\r\n\r\n", &length);
   g_assert (resp != NULL);
   g_assert_cmpuint (length, >, 0);
 

@@ -32,3 +32,27 @@ you can control multipath features with the `+mpathconf+`,
 
 To manage iSCSI initiators from the command line, you can use
 `+iscsiadm+` and related tools.
+
+[[feature-storaged-tasks]]
+== Common tasks
+
+Some more complex storage setups require multiple steps to complete and are
+documented below.
+
+[[feature-storaged-lvm-on-luks]]
+=== LVM on LUKS
+
+Cockpit can create an LVM volume group on top of LUKS encrypted devices, so
+that all logical volumes in it are encrypted:
+
+. On the _Storage_ page, select an empty disk or partition and choose
+  _Format_. This erases all data on the device.
+. Set _Type_ to _No filesystem_ and _Encryption_ to either _LUKS1_ or _LUKS2_,
+  and enter a passphrase. After formatting, the device is unlocked and shown as
+  _Unformatted data_. Repeat this for every disk which should be part of the
+  volume group.
+. Back on the _Storage_ page, choose _Create LVM2 volume group_ from the menu
+  and select the encrypted devices. Devices which are locked are not listed
+  and need to be unlocked first.
+. Open the new volume group and choose _Create new logical volume_.
+. Format the logical volume with a filesystem and set a mount point.

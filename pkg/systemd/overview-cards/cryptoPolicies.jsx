@@ -4,7 +4,7 @@
  */
 
 import cockpit from "cockpit";
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { Button } from "@patternfly/react-core/dist/esm/components/Button/index.js";
 import { Flex, FlexItem } from "@patternfly/react-core/dist/esm/layouts/Flex/index.js";
 import {
@@ -83,19 +83,36 @@ export const CryptoPolicyRow = () => {
     );
 };
 
-const setPolicy = async (policy, setError, setInProgress, fipsConfigurable) => {
+const get_isTransactional = () => cockpit.spawn(["findmnt", "-no", "FSTYPE,OPTIONS", "/"])
+        .then(output => {
+            const [fstype, options = ""] = output.trim().split(/\s+/, 2);
+            return fstype === "btrfs" && options.split(",").includes("ro");
+        }).then(read_only => {
+            if (!read_only)
+                return false;
+            return cockpit.spawn(["test", "-f", "/usr/sbin/transactional-update"]).then(() => true);
+        })
+        .catch(() => false);
+
+const setPolicy = async (policy, setError, setInProgress, fipsConfigurable, isTransactional) => {
     setInProgress(true);
 
     try {
+        let command;
         if (policy === "FIPS") {
             cockpit.assert(fipsConfigurable, "calling setPolicy(FIPS) without fips-mode-setup");
-            await cockpit.spawn(["fips-mode-setup", "--enable"], { superuser: "require", err: "message" });
+            command = ["fips-mode-setup", "--enable"];
         } else {
-            if (fipsConfigurable)
-                await cockpit.spawn(["fips-mode-setup", "--disable"], { superuser: "require", err: "message" });
-            await cockpit.spawn(["update-crypto-policies", "--set", policy], { superuser: "require", err: "message" });
+            if (fipsConfigurable) {
+                command = ["sh", "-c", `fips-mode-setup --disable && exec update-crypto-policies --set "${policy}"`];
+            } else {
+                command = ["update-crypto-policies", "--set", policy];
+            }
         }
+        if (isTransactional)
+            command = ["/usr/sbin/transactional-update", "--no-selfupdate", "run", ...command];
 
+        await cockpit.spawn(command, { superuser: "require", err: "message" });
         await cockpit.spawn(["shutdown", "--reboot", "now"], { superuser: "require", err: "message" });
     } catch (error) {
         setError(error);
@@ -115,6 +132,13 @@ const CryptoPolicyDialog = ({
     const [error, setError] = useState();
     const [inProgress, setInProgress] = useState(false);
     const [selected, setSelected] = useState(currentCryptoPolicy);
+    const [transactional, setTransactional] = useState(null);
+
+    useEffect(() => {
+        let cancelled = false;
+        get_isTransactional().then(value => !cancelled && setTransactional(value));
+        return () => { cancelled = true };
+    }, []);
 
     // Found in /usr/share/crypto-policies/policies/
     const cryptopolicies = {
@@ -208,8 +232,8 @@ const CryptoPolicyDialog = ({
                     {_("Applying new policy... This may take a few minutes.")}
                 </Flex>}
                 <Button id="crypto-policy-save-reboot" variant='primary'
-                        onClick={() => setPolicy(selected, setError, setInProgress, fipsConfigurable)}
-                        isDisabled={inProgress} isLoading={inProgress}
+                        onClick={() => setPolicy(selected, setError, setInProgress, fipsConfigurable, transactional)}
+                        isDisabled={inProgress || transactional === null} isLoading={inProgress}
                 >
                     {reApply ? _("Reapply and reboot") : _("Apply and reboot")}
                 </Button>

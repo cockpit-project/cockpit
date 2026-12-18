@@ -94,7 +94,9 @@ else:
 
     # start SSH agent, unless we already got pointed to one
     if 'SSH_AUTH_SOCK' not in env:
-        result = subprocess.run(['ssh-agent'], capture_output=True, text=True, check=True)
+        # OpenSSH 10.1 moved the default socket to ~/.ssh/agent/, which fails with a read-only root file system
+        result = subprocess.run(['ssh-agent', '-a', '/run/cockpit/ssh-agent.sock'],
+                                capture_output=True, text=True, check=True)
         for line in result.stdout.splitlines():
             if '=' in line and ';' in line:
                 var, value = line.split(';')[0].split('=', 1)

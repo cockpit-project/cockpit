@@ -229,14 +229,15 @@ class DBusChannel(Channel):
                     self.bus = Bus.default_system()
                 else:
                     raise ChannelError('protocol-error', message=f'invalid bus "{bus}"')
+
+            try:
+                self.bus.attach_event(None, 0)
+            except OSError as exc:
+                # EBUSY: the (shared) bus is already attached to the event loop
+                if exc.errno != errno.EBUSY:
+                    raise
         except OSError as exc:
             raise ChannelError('protocol-error', message=f'failed to connect to {bus} bus: {exc}') from exc
-
-        try:
-            self.bus.attach_event(None, 0)
-        except OSError as err:
-            if err.errno != errno.EBUSY:
-                raise
 
         # This needs to be a fair mutex so that outgoing messages don't
         # get re-ordered.  asyncio.Lock is fair.

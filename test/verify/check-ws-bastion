@@ -91,6 +91,15 @@ class TestWsBastionContainer(testlib.MachineCase):
         self.assertNotIn("Applications", b.text("#host-apps"))
         b.logout()
 
+    def testReadOnly(self):
+        m = self.machine
+
+        # podman mounts tmpfs on /run and /tmp
+        m.execute("podman run -d --name cockpit-bastion -p 9090:9090 --read-only "
+                  "--tmpfs /etc/cockpit -v /etc/os-release:/etc/os-release:ro "
+                  "localhost/cockpit/ws")
+        m.execute("until curl --fail --head -k https://localhost:9090/; do sleep 1; done", timeout=10)
+
     def testKnownHosts(self):
         m = self.machine
         b = self.browser

@@ -199,6 +199,23 @@ class TestStoragePartitions(storagelib.StorageCase):
         self.dialog_wait_close()
         b.wait_text(self.card_desc("Partition", "Type"), "7d0359a3-02b3-4f0a-865c-654403e70625")
 
+        # Types of other operating systems are named, but only offered as custom types
+        apfs = "7c3457ef-0000-11aa-aa11-00306543ecac"
+        b.click(self.card_desc_action("Partition", "Type"))
+        self.dialog_wait_open()
+        b.wait_not_present(self.dialog_field("type") + f" option[value='{apfs}']")
+        self.dialog_set_val("type", "custom")
+        self.dialog_set_val("custom", apfs.upper())
+        self.dialog_apply()
+        self.dialog_wait_close()
+        b.wait_text(self.card_desc("Partition", "Type"), "Apple APFS container")
+        b.click(self.card_desc_action("Partition", "Type"))
+        self.dialog_wait_open()
+        self.dialog_wait_val("type", "custom")
+        self.dialog_wait_val("custom", apfs)
+        self.dialog_cancel()
+        self.dialog_wait_close()
+
         # DOS
 
         b.click(self.card_parent_link())
@@ -224,6 +241,15 @@ class TestStoragePartitions(storagelib.StorageCase):
         self.dialog_apply()
         self.dialog_wait_close()
         b.wait_text(self.card_desc("Partition", "Type"), "c7")
+
+        b.click(self.card_desc_action("Partition", "Type"))
+        self.dialog_wait_open()
+        b.wait_not_present(self.dialog_field("type") + " option[value='0c']")
+        self.dialog_set_val("type", "custom")
+        self.dialog_set_val("custom", "0C")
+        self.dialog_apply()
+        self.dialog_wait_close()
+        b.wait_text(self.card_desc("Partition", "Type"), "FAT32 (LBA)")
 
 
 if __name__ == '__main__':

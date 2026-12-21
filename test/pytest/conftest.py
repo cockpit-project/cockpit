@@ -7,7 +7,7 @@ from typing import AsyncGenerator
 import pytest
 import pytest_asyncio
 
-from cockpit._vendor.systemd_ctypes import EventLoopPolicy
+from cockpit._vendor.systemd_ctypes.event import selector_event_loop_factory
 
 collect_ignore: list[str] = []
 if sys.version_info < (3, 12):
@@ -36,8 +36,13 @@ else:
     pytest_plugins = "js_coverage"
 
 
-@pytest.fixture
 # AbstractEventLoopPolicy is deprecated in 3.14 and will be removed in 3.16
+class EventLoopPolicy(asyncio.DefaultEventLoopPolicy):  # type: ignore[name-defined]
+    def new_event_loop(self) -> asyncio.AbstractEventLoop:
+        return selector_event_loop_factory()
+
+
+@pytest.fixture
 def event_loop_policy() -> asyncio.AbstractEventLoopPolicy:  # type: ignore[name-defined]
     return EventLoopPolicy()
 

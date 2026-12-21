@@ -94,7 +94,7 @@ main (int argc, char **argv)
   if (!runtimedir)
     errx (EXIT_FAILURE, "$RUNTIME_DIRECTORY environment variable must be set to a private directory");
 
-  unsigned int max_connections = cockpit_conf_uint ("WebService", "MaxConcurrentConnections", 500, 10, UINT_MAX);
+  unsigned int max_connections = cockpit_conf_uint ("WebService", "MaxConcurrentConnections", 500, UINT_MAX, 10);
 
   server_init ("/run/cockpit/wsinstance", runtimedir, arguments.idle_timeout, arguments.port, max_connections);
 

@@ -44,10 +44,12 @@ export class RealmdClient {
         this.detected = null;
         this.error = null;
         this.install_realmd = false;
+        this.samba_dc = false;
         this.callSerial = 1;
 
         cockpit.event_target(this);
         this.initProxy();
+        this.checkSambaDC();
         superuser.addEventListener("changed", () => this.initProxy());
     }
 
@@ -104,6 +106,23 @@ export class RealmdClient {
 
         this.realms = this.dbus_realmd.proxies(REALM, MANAGER);
         this.realms.addEventListener("changed", this.onRealmsChanged);
+    }
+
+    // A Samba AD domain controller must not join a domain (it would break
+    // replication between DCs). Checked once at page load; a missing or
+    // inactive unit is not an error.
+    checkSambaDC() {
+        const systemd = cockpit.dbus("org.freedesktop.systemd1");
+        systemd.call("/org/freedesktop/systemd1", "org.freedesktop.systemd1.Manager",
+                     "GetUnit", ["samba-ad-dc.service"])
+                .then(([path]) => systemd.call(path, "org.freedesktop.DBus.Properties", "Get",
+                                               ["org.freedesktop.systemd1.Unit", "ActiveState"]))
+                .then(([state]) => {
+                    this.samba_dc = state.v === "active";
+                    this.dispatchEvent("changed");
+                })
+                .catch(() => { /* unit not loaded: not a DC */ })
+                .finally(() => systemd.close());
     }
 
     checkRealm(name) {
@@ -449,9 +468,14 @@ export const RealmButton = ({ realmd_client }) => {
     useEvent(realmd_client, "changed");
     useEvent(superuser, "changed");
 
-    const buttonTooltip = superuser.allowed ? realmd_client.error : _("Not permitted to configure realms");
+    const sambaDC = realmd_client.samba_dc && realmd_client.joined.length === 0;
+    const buttonTooltip = !superuser.allowed
+        ? _("Not permitted to configure realms")
+        : (sambaDC
+            ? _("This system is a Samba Active Directory domain controller and cannot join a domain")
+            : realmd_client.error);
     const buttonText = !realmd_client.install_realmd ? (realmd_client.joined.length ? realmd_client.joined.map(r => r.Name).join(", ") : _("Join domain")) : _("Install realmd support");
-    const buttonDisabled = !superuser.allowed || (realmd_client.error && !realmd_client.install_realmd);
+    const buttonDisabled = !superuser.allowed || sambaDC || (realmd_client.error && !realmd_client.install_realmd);
 
     const onClicked = () => {
         // handle on-demand realmd package install
@@ -467,7 +491,7 @@ export const RealmButton = ({ realmd_client }) => {
     };
 
     return (
-        <Privileged allowed={ superuser.allowed && !realmd_client.error }
+        <Privileged allowed={ superuser.allowed && !sambaDC && !realmd_client.error }
                     tooltipId="system_information_domain_tooltip"
                     excuse={ buttonTooltip }>
             <Button id="system_information_domain_button" variant="link"

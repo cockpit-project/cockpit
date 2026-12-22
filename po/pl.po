@@ -11,9 +11,9 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-07 02:47+0000\n"
-"PO-Revision-Date: 2024-06-14 18:36+0000\n"
-"Last-Translator: Wojciech Teichert <wojtekt99@gmail.com>\n"
+"POT-Creation-Date: 2026-12-21 02:47+0000\n"
+"PO-Revision-Date: 2026-12-21 23:16+0000\n"
+"Last-Translator: Piotr Drąg <piotrdrag@gmail.com>\n"
 "Language-Team: Polish <https://translate.fedoraproject.org/projects/cockpit/"
 "cockpit/pl/>\n"
 "Language: pl\n"
@@ -22,7 +22,7 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=3; plural=n==1 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 "
 "|| n%100>=20) ? 1 : 2;\n"
-"X-Generator: Weblate 5.5.5\n"
+"X-Generator: Weblate 2026.12.2\n"
 
 #: pkg/apps/application-list.jsx:130
 #, fuzzy
@@ -67,7 +67,7 @@ msgstr "Zainstaluj"
 msgid "Applications list"
 msgstr "Lista aplikacji"
 
-#: pkg/apps/application.jsx:41 pkg/packagekit/updates.jsx:112
+#: pkg/apps/application.jsx:41 pkg/packagekit/updates.jsx:113
 msgid "Installing"
 msgstr "Instalowanie"
 
@@ -146,7 +146,7 @@ msgstr "Oczekiwanie, aż inne programy skończą korzystać z menedżera pakiet
 #: pkg/networkmanager/firewall.jsx:728 pkg/networkmanager/firewall.jsx:918
 #: pkg/networkmanager/firewall.jsx:942 pkg/packagekit/autoupdates.jsx:441
 #: pkg/packagekit/kpatch.tsx:331 pkg/packagekit/restartservices-dialog.tsx:125
-#: pkg/packagekit/updates.jsx:754 pkg/shell/active-pages-modal.tsx:112
+#: pkg/packagekit/updates.jsx:766 pkg/shell/active-pages-modal.tsx:112
 #: pkg/shell/credentials.tsx:179 pkg/shell/hosts_dialog.jsx:275
 #: pkg/shell/hosts_dialog.jsx:477 pkg/shell/hosts_dialog.jsx:574
 #: pkg/shell/hosts_dialog.jsx:710 pkg/shell/hosts_dialog.jsx:1089
@@ -170,14 +170,14 @@ msgstr "Nie odnaleziono pakietu instalacji dla tego programu."
 #: pkg/apps/utils.tsx:120 pkg/sosreport/sosreport.jsx:393
 #: pkg/storaged/multipath.jsx:46 pkg/storaged/overview/overview.jsx:80
 #: pkg/storaged/storage-controls.jsx:92 pkg/storaged/storage-controls.jsx:145
-#: pkg/systemd/service-details.jsx:292 pkg/systemd/services.jsx:209
+#: pkg/systemd/service-details.jsx:292 pkg/systemd/services.jsx:210
 msgid "Error"
 msgstr "Błąd"
 
 #: pkg/apps/utils.tsx:126 pkg/lib/cockpit-components-modifications.tsx:68
 #: pkg/lib/cockpit-components-terminal.tsx:353
 #: pkg/lib/cockpit-connect-ssh.tsx:513 pkg/lib/superuser-dialogs.tsx:221
-#: pkg/lib/superuser-dialogs.tsx:229 pkg/networkmanager/interfaces.js:29
+#: pkg/lib/superuser-dialogs.tsx:229 pkg/networkmanager/interfaces.js:31
 #: pkg/shell/credentials.tsx:326 pkg/shell/hosts_dialog.jsx:206
 #: pkg/shell/shell-modals.tsx:198 pkg/storaged/dialog.jsx:490
 #: pkg/systemd/overview-cards/configurationCard.jsx:188
@@ -421,13 +421,13 @@ msgstr "stan kdump"
 #: pkg/networkmanager/firewall-switch.jsx:60
 #: pkg/networkmanager/ip-settings.jsx:34 pkg/packagekit/autoupdates.jsx:456
 #: pkg/packagekit/kpatch.tsx:263 pkg/systemd/service-details.jsx:504
-#: pkg/systemd/services.jsx:231 pkg/systemd/services.jsx:680
+#: pkg/systemd/services.jsx:232 pkg/systemd/services.jsx:680
 msgid "Disabled"
 msgstr "Wyłączone"
 
 #: pkg/kdump/kdump-view.jsx:568 pkg/networkmanager/firewall-switch.jsx:50
 #: pkg/networkmanager/firewall-switch.jsx:60 pkg/packagekit/kpatch.tsx:266
-#: pkg/systemd/services.jsx:229 pkg/systemd/services.jsx:230
+#: pkg/systemd/services.jsx:230 pkg/systemd/services.jsx:231
 #: pkg/systemd/services.jsx:679
 msgid "Enabled"
 msgstr "Włączone"
@@ -1143,76 +1143,76 @@ msgstr "Cockpit nie jest zainstalowany"
 msgid "A compatible version of Cockpit is not installed on $0."
 msgstr "Na $0 nie zainstalowano zgodnej wersji Cockpit."
 
-#: pkg/lib/cockpit.js:1219
+#: pkg/lib/cockpit.js:1222
 msgid "$0 killed with signal $1"
 msgstr "$0 zostało zakończone z sygnałem $1"
 
-#: pkg/lib/cockpit.js:1221
+#: pkg/lib/cockpit.js:1224
 msgid "$0 exited with code $1"
 msgstr "$0 zakończyło działanie z kodem $1"
 
-#: pkg/lib/cockpit.js:1223
+#: pkg/lib/cockpit.js:1226
 msgid "$0 failed"
 msgstr "$0 się nie powiodło"
 
-#: pkg/lib/cockpit.js:2412
+#: pkg/lib/cockpit.js:2415
 msgid "Your session has been terminated."
 msgstr "Sesja została zakończona."
 
-#: pkg/lib/cockpit.js:2414
+#: pkg/lib/cockpit.js:2417
 msgid "Your session has expired. Please log in again."
 msgstr "Sesja wygasła. Proszę zalogować się ponownie."
 
-#: pkg/lib/cockpit.js:2416
+#: pkg/lib/cockpit.js:2419
 msgid "Not permitted to perform this action."
 msgstr "Brak uprawnień do wykonania tego działania."
 
-#: pkg/lib/cockpit.js:2418
+#: pkg/lib/cockpit.js:2421
 msgid "Login failed"
 msgstr "Logowanie się nie powiodło"
 
-#: pkg/lib/cockpit.js:2420
+#: pkg/lib/cockpit.js:2423
 msgid "The server refused to authenticate using any supported methods."
 msgstr ""
 "Serwer odmówił uwierzytelnienia za pomocą wszystkich obsługiwanych metod."
 
-#: pkg/lib/cockpit.js:2422 pkg/lib/cockpit.js:2424
+#: pkg/lib/cockpit.js:2425 pkg/lib/cockpit.js:2427
 msgid "Untrusted host"
 msgstr "Niezaufany komputer"
 
-#: pkg/lib/cockpit.js:2426
+#: pkg/lib/cockpit.js:2429
 msgid "Host key is incorrect"
 msgstr "Klucz komputera jest niepoprawny"
 
-#: pkg/lib/cockpit.js:2428
+#: pkg/lib/cockpit.js:2431
 msgid "Internal error"
 msgstr "Wewnętrzny błąd"
 
-#: pkg/lib/cockpit.js:2430
+#: pkg/lib/cockpit.js:2433
 msgid "Connection has timed out."
 msgstr "Połączenie przekroczyło czas oczekiwania."
 
-#: pkg/lib/cockpit.js:2432
+#: pkg/lib/cockpit.js:2435
 msgid "Cockpit is not installed on the system."
 msgstr "Cockpit nie jest zainstalowany w systemie."
 
-#: pkg/lib/cockpit.js:2434
+#: pkg/lib/cockpit.js:2437
 msgid "Cannot forward login credentials"
 msgstr "Nie można przekazać danych uwierzytelniania logowania"
 
-#: pkg/lib/cockpit.js:2436
+#: pkg/lib/cockpit.js:2439
 msgid "Server has closed the connection."
 msgstr "Serwer zamknął połączenie."
 
-#: pkg/lib/cockpit.js:2438
+#: pkg/lib/cockpit.js:2441
 msgid "Cockpit is not compatible with the software on the system."
 msgstr "Cockpit nie jest zgodny z oprogramowaniem w systemie."
 
-#: pkg/lib/cockpit.js:2440
+#: pkg/lib/cockpit.js:2443
 msgid "Cockpit could not contact the given host."
 msgstr "Cockpit nie może skontaktować się z podanym komputerem."
 
-#: pkg/lib/cockpit.js:2442
+#: pkg/lib/cockpit.js:2445
 msgid "Too much data"
 msgstr "Za dużo danych"
 
@@ -1221,7 +1221,7 @@ msgid "Error during initialization"
 msgstr ""
 
 #: pkg/lib/cockpit/dialog.tsx:1536 pkg/lib/cockpit/dialog.tsx:1539
-#: pkg/networkmanager/interfaces.js:895 pkg/storaged/mdraid/mdraid-disk.jsx:57
+#: pkg/networkmanager/interfaces.js:888 pkg/storaged/mdraid/mdraid-disk.jsx:57
 msgid "Failed"
 msgstr "Niepowodzenie"
 
@@ -1241,7 +1241,7 @@ msgstr ""
 msgid "Downloads"
 msgstr "Pobierz"
 
-#: pkg/lib/cockpit/react/FileChooser.tsx:238 pkg/static/login.js:1032
+#: pkg/lib/cockpit/react/FileChooser.tsx:238 pkg/static/login.js:1033
 msgid "Permission denied"
 msgstr "Odmowa dostępu"
 
@@ -1426,8 +1426,8 @@ msgstr "Inne"
 #: pkg/lib/machine-info.js:49 pkg/lib/machine-info.js:215
 #: pkg/lib/machine-info.js:223 pkg/lib/machine-info.js:225
 #: pkg/lib/machine-info.js:232 pkg/lib/machine-info.js:234
-#: pkg/lib/machine-info.js:238 pkg/networkmanager/interfaces.js:538
-#: pkg/networkmanager/interfaces.js:911 pkg/networkmanager/interfaces.js:1165
+#: pkg/lib/machine-info.js:238 pkg/networkmanager/interfaces.js:525
+#: pkg/networkmanager/interfaces.js:904 pkg/networkmanager/interfaces.js:1158
 #: pkg/networkmanager/network-interface.jsx:320
 #: pkg/networkmanager/network-interface.jsx:322 pkg/storaged/swap/swap.jsx:102
 #: pkg/systemd/hw-detect.js:71 pkg/systemd/hw-detect.js:80
@@ -2182,8 +2182,8 @@ msgid "IP configuration"
 msgstr "Konfiguracja IP"
 
 #: pkg/networkmanager/anaconda/anaconda-network-interface.tsx:187
-#: pkg/networkmanager/interfaces.js:877 pkg/networkmanager/interfaces.js:1628
-#: pkg/networkmanager/interfaces.js:1635
+#: pkg/networkmanager/interfaces.js:870 pkg/networkmanager/interfaces.js:1621
+#: pkg/networkmanager/interfaces.js:1628
 #: pkg/networkmanager/network-interface.jsx:377
 msgid "Inactive"
 msgstr "Nieaktywne"
@@ -2207,7 +2207,7 @@ msgid "Join another network"
 msgstr "po sieci"
 
 #: pkg/networkmanager/anaconda/anaconda-network-interface.tsx:260
-#: pkg/networkmanager/network-interface.jsx:386 pkg/packagekit/updates.jsx:1066
+#: pkg/networkmanager/network-interface.jsx:386 pkg/packagekit/updates.jsx:1077
 #: pkg/systemd/service-details.jsx:727
 msgid "Status"
 msgstr "Stan"
@@ -2224,16 +2224,16 @@ msgstr "Wiązanie sieciowe"
 msgid "Security type"
 msgstr "Zabezpieczenia"
 
-#: pkg/networkmanager/anaconda/anaconda-network-interface.tsx:279
+#: pkg/networkmanager/anaconda/anaconda-network-interface.tsx:278
 msgid "IP settings"
 msgstr "Ustawienia IP"
 
-#: pkg/networkmanager/anaconda/anaconda-network-interface.tsx:281
+#: pkg/networkmanager/anaconda/anaconda-network-interface.tsx:280
 #: pkg/networkmanager/network-interface.jsx:690
 msgid "IPv4"
 msgstr "IPv4"
 
-#: pkg/networkmanager/anaconda/anaconda-network-interface.tsx:289
+#: pkg/networkmanager/anaconda/anaconda-network-interface.tsx:288
 #: pkg/networkmanager/network-interface.jsx:691
 msgid "IPv6"
 msgstr "IPv6"
@@ -2493,7 +2493,7 @@ msgstr "$0. rdzeń"
 
 #: pkg/networkmanager/dialogs-common.jsx:120
 #: pkg/networkmanager/network-main.jsx:195
-#: pkg/networkmanager/network-main.jsx:211 pkg/packagekit/updates.jsx:707
+#: pkg/networkmanager/network-main.jsx:211 pkg/packagekit/updates.jsx:719
 #: pkg/shell/credentials.tsx:278 pkg/storaged/block/format-dialog.jsx:279
 #: pkg/storaged/btrfs/subvolume.jsx:143 pkg/storaged/btrfs/subvolume.jsx:456
 #: pkg/storaged/btrfs/volume.jsx:131 pkg/storaged/filesystem/filesystem.jsx:108
@@ -2884,106 +2884,106 @@ msgstr ""
 "Żądania przychodzące są domyślnie blokowane. Żądania wychodzące nie są "
 "blokowane."
 
-#: pkg/networkmanager/interfaces.js:36 pkg/shell/shell-modals.tsx:187
+#: pkg/networkmanager/interfaces.js:38 pkg/shell/shell-modals.tsx:187
 #: pkg/users/dialog-utils.js:51
 msgid "Unexpected error"
 msgstr "Nieoczekiwany błąd"
 
-#: pkg/networkmanager/interfaces.js:43
+#: pkg/networkmanager/interfaces.js:45
 msgid "Connection will be lost"
 msgstr "Połączenie zostanie utracone"
 
-#: pkg/networkmanager/interfaces.js:55
+#: pkg/networkmanager/interfaces.js:57
 msgid "Keep connection"
 msgstr "Utrzymywanie połączenia"
 
-#: pkg/networkmanager/interfaces.js:459
+#: pkg/networkmanager/interfaces.js:446
 #, fuzzy
 #| msgid "Invalid address $0"
 msgid "Invalid IP address: $0"
 msgstr "Nieprawidłowy adres $0"
 
-#: pkg/networkmanager/interfaces.js:482
+#: pkg/networkmanager/interfaces.js:469
 #, fuzzy
 #| msgid "Invalid address $0"
 msgid "Invalid destination address: $0"
 msgstr "Nieprawidłowy adres $0"
 
-#: pkg/networkmanager/interfaces.js:493 pkg/networkmanager/interfaces.js:666
+#: pkg/networkmanager/interfaces.js:480 pkg/networkmanager/interfaces.js:659
 #, fuzzy
 #| msgid "Invalid address $0"
 msgid "Invalid gateway address: $0"
 msgstr "Nieprawidłowy adres $0"
 
-#: pkg/networkmanager/interfaces.js:678
+#: pkg/networkmanager/interfaces.js:671
 #, fuzzy
 #| msgid "Invalid address $0"
 msgid "Invalid DNS address: $0"
 msgstr "Nieprawidłowy adres $0"
 
-#: pkg/networkmanager/interfaces.js:875 pkg/packagekit/kpatch.tsx:251
+#: pkg/networkmanager/interfaces.js:868 pkg/packagekit/kpatch.tsx:251
 msgid "Not available"
 msgstr "Niedostępne"
 
-#: pkg/networkmanager/interfaces.js:879
+#: pkg/networkmanager/interfaces.js:872
 msgid "Preparing"
 msgstr "Przygotowywanie"
 
-#: pkg/networkmanager/interfaces.js:881
+#: pkg/networkmanager/interfaces.js:874
 msgid "Configuring"
 msgstr "Konfigurowanie"
 
-#: pkg/networkmanager/interfaces.js:883
+#: pkg/networkmanager/interfaces.js:876
 msgid "Authenticating"
 msgstr "Uwierzytelnianie"
 
-#: pkg/networkmanager/interfaces.js:885
+#: pkg/networkmanager/interfaces.js:878
 msgid "Configuring IP"
 msgstr "Konfigurowanie IP"
 
-#: pkg/networkmanager/interfaces.js:887
+#: pkg/networkmanager/interfaces.js:880
 msgid "Checking IP"
 msgstr "Sprawdzanie IP"
 
-#: pkg/networkmanager/interfaces.js:889
+#: pkg/networkmanager/interfaces.js:882
 msgid "Waiting"
 msgstr "Oczekiwanie"
 
-#: pkg/networkmanager/interfaces.js:891 pkg/networkmanager/team.jsx:36
+#: pkg/networkmanager/interfaces.js:884 pkg/networkmanager/team.jsx:36
 msgid "Active"
 msgstr "Aktywne"
 
-#: pkg/networkmanager/interfaces.js:893
+#: pkg/networkmanager/interfaces.js:886
 msgid "Deactivating"
 msgstr "Dezaktywowanie"
 
-#: pkg/networkmanager/interfaces.js:903
+#: pkg/networkmanager/interfaces.js:896
 msgid "Adhoc"
 msgstr ""
 
-#: pkg/networkmanager/interfaces.js:905
+#: pkg/networkmanager/interfaces.js:898
 msgid "Infra"
 msgstr ""
 
-#: pkg/networkmanager/interfaces.js:907
+#: pkg/networkmanager/interfaces.js:900
 #, fuzzy
 #| msgid "ARP"
 msgid "AP"
 msgstr "ARP"
 
-#: pkg/networkmanager/interfaces.js:909
+#: pkg/networkmanager/interfaces.js:902
 msgid "Mesh"
 msgstr ""
 
-#: pkg/networkmanager/interfaces.js:1630
+#: pkg/networkmanager/interfaces.js:1623
 msgid "No carrier"
 msgstr "Brak operatora"
 
-#: pkg/networkmanager/interfaces.js:1702
+#: pkg/networkmanager/interfaces.js:1695
 msgid "Part of $0"
 msgstr "Część $0"
 
-#: pkg/networkmanager/interfaces.js:1999
+#: pkg/networkmanager/interfaces.js:1992
 msgid ""
 "Changing the settings will break the connection to the server, and will make "
 "the administration UI unavailable."
@@ -2991,11 +2991,11 @@ msgstr ""
 "Zmiana ustawień zerwie połączenie z serwerem i uniemożliwi korzystanie "
 "z interfejsu administracji."
 
-#: pkg/networkmanager/interfaces.js:2000
+#: pkg/networkmanager/interfaces.js:1993
 msgid "Change the settings"
 msgstr "Zmień ustawienia"
 
-#: pkg/networkmanager/interfaces.js:2198
+#: pkg/networkmanager/interfaces.js:2191
 #: pkg/networkmanager/network-interface-members.jsx:64
 msgid ""
 "Switching on $0 will break the connection to the server, and will make the "
@@ -3004,12 +3004,12 @@ msgstr ""
 "Włączenie $0 zerwie połączenie z serwerem i uniemożliwi korzystanie "
 "z interfejsu administracji."
 
-#: pkg/networkmanager/interfaces.js:2199
+#: pkg/networkmanager/interfaces.js:2192
 #: pkg/networkmanager/network-interface-members.jsx:65
 msgid "Switch on $0"
 msgstr "Włącz $0"
 
-#: pkg/networkmanager/interfaces.js:2217
+#: pkg/networkmanager/interfaces.js:2210
 #: pkg/networkmanager/network-interface-members.jsx:73
 msgid ""
 "Switching off $0 will break the connection to the server, and will make the "
@@ -3018,7 +3018,7 @@ msgstr ""
 "Wyłączenie $0 zerwie połączenie z serwerem i uniemożliwi korzystanie "
 "z interfejsu administracji."
 
-#: pkg/networkmanager/interfaces.js:2218
+#: pkg/networkmanager/interfaces.js:2211
 #: pkg/networkmanager/network-interface-members.jsx:54
 #: pkg/networkmanager/network-interface-members.jsx:74
 msgid "Switch off $0"
@@ -3043,8 +3043,8 @@ msgstr "Link-local"
 msgid "Manual"
 msgstr "Ręczne"
 
-#: pkg/networkmanager/ip-settings.jsx:32 pkg/packagekit/updates.jsx:830
-#: pkg/packagekit/updates.jsx:914
+#: pkg/networkmanager/ip-settings.jsx:32 pkg/packagekit/updates.jsx:841
+#: pkg/packagekit/updates.jsx:925
 msgid "Ignore"
 msgstr "Ignorowanie"
 
@@ -3605,7 +3605,7 @@ msgid "Managed interfaces"
 msgstr "Zarządzane interfejsy"
 
 #: pkg/networkmanager/network-main.jsx:199
-#: pkg/networkmanager/network-main.jsx:215 pkg/packagekit/updates.jsx:710
+#: pkg/networkmanager/network-main.jsx:215 pkg/packagekit/updates.jsx:722
 #: pkg/shell/credentials.tsx:286 pkg/systemd/overview-cards/realmd.jsx:404
 msgid "Details"
 msgstr "Szczegóły"
@@ -3800,7 +3800,7 @@ msgstr "Modyfikuj VPN WireGuard"
 msgid "Private key"
 msgstr "Klucz prywatny"
 
-#: pkg/networkmanager/wireguard.jsx:239 pkg/systemd/services.jsx:240
+#: pkg/networkmanager/wireguard.jsx:239 pkg/systemd/services.jsx:241
 msgid "Generated"
 msgstr "Utworzone"
 
@@ -4087,8 +4087,8 @@ msgstr "pakiet"
 msgid "packagekit"
 msgstr "PackageKit"
 
-#: pkg/packagekit/manifest.json:0 pkg/packagekit/updates.jsx:429
-#: pkg/packagekit/updates.jsx:556
+#: pkg/packagekit/manifest.json:0 pkg/packagekit/updates.jsx:430
+#: pkg/packagekit/updates.jsx:568
 msgid "security"
 msgstr "bezpieczeństwo"
 
@@ -4122,11 +4122,11 @@ msgstr[2] "Te usługi zostaną ponownie uruchomione:"
 msgid "Restart services"
 msgstr "Ponownie uruchom usługi"
 
-#: pkg/packagekit/restartservices-dialog.tsx:113 pkg/packagekit/updates.jsx:271
+#: pkg/packagekit/restartservices-dialog.tsx:113 pkg/packagekit/updates.jsx:272
 msgid "Web Console will restart"
 msgstr "Konsola internetowa zostanie ponownie uruchomiona"
 
-#: pkg/packagekit/restartservices-dialog.tsx:116 pkg/packagekit/updates.jsx:276
+#: pkg/packagekit/restartservices-dialog.tsx:116 pkg/packagekit/updates.jsx:277
 msgid ""
 "When the Web Console is restarted, you will no longer see progress "
 "information. However, the update process will continue in the background. "
@@ -4136,263 +4136,263 @@ msgstr ""
 "nie będą widoczne. Proces aktualizacji będzie kontynuowany w tle. Ponowne "
 "połączenie umożliwi obserwowanie procesu aktualizacji."
 
-#: pkg/packagekit/updates.jsx:103
+#: pkg/packagekit/updates.jsx:104
 msgid "Loading available updates, please wait..."
 msgstr "Wczytywanie dostępnych aktualizacji, proszę czekać…"
 
-#: pkg/packagekit/updates.jsx:104
+#: pkg/packagekit/updates.jsx:105
 msgid ""
 "Some other program is currently using the package manager, please wait..."
 msgstr "Inny program obecnie używa menedżera pakietów, proszę czekać…"
 
-#: pkg/packagekit/updates.jsx:105
+#: pkg/packagekit/updates.jsx:106
 msgid "Refreshing package information"
 msgstr "Odświeżanie informacji o pakietach"
 
-#: pkg/packagekit/updates.jsx:106
+#: pkg/packagekit/updates.jsx:107
 msgid "System is up to date"
 msgstr "System jest aktualny"
 
-#: pkg/packagekit/updates.jsx:107
+#: pkg/packagekit/updates.jsx:108
 msgid "Applying updates"
 msgstr "Zastosowywanie aktualizacji"
 
-#: pkg/packagekit/updates.jsx:108
+#: pkg/packagekit/updates.jsx:109
 msgid "Applying updates failed"
 msgstr "Zastosowanie aktualizacji się nie powiodło"
 
-#: pkg/packagekit/updates.jsx:109
+#: pkg/packagekit/updates.jsx:110
 msgid "Loading available updates failed"
 msgstr "Wczytanie dostępnych aktualizacji się nie powiodło"
 
-#: pkg/packagekit/updates.jsx:111
+#: pkg/packagekit/updates.jsx:112
 msgid "Downloading"
 msgstr "Pobieranie"
 
-#: pkg/packagekit/updates.jsx:113
+#: pkg/packagekit/updates.jsx:114
 msgid "Updating"
 msgstr "Aktualizowanie"
 
-#: pkg/packagekit/updates.jsx:114
+#: pkg/packagekit/updates.jsx:115
 msgid "Setting up"
 msgstr "Ustawianie"
 
-#: pkg/packagekit/updates.jsx:115
+#: pkg/packagekit/updates.jsx:116
 msgid "Verifying"
 msgstr "Weryfikowanie"
 
-#: pkg/packagekit/updates.jsx:117
+#: pkg/packagekit/updates.jsx:118
 msgid "Downloaded"
 msgstr "Pobrano"
 
-#: pkg/packagekit/updates.jsx:118
+#: pkg/packagekit/updates.jsx:119
 msgid "Installed"
 msgstr "Zainstalowano"
 
-#: pkg/packagekit/updates.jsx:119
+#: pkg/packagekit/updates.jsx:120
 msgid "Updated"
 msgstr "Zaktualizowano"
 
-#: pkg/packagekit/updates.jsx:120
+#: pkg/packagekit/updates.jsx:121
 msgid "Set up"
 msgstr "Ustaw"
 
-#: pkg/packagekit/updates.jsx:121
+#: pkg/packagekit/updates.jsx:122
 msgid "Verified"
 msgstr "Zweryfikowano"
 
-#: pkg/packagekit/updates.jsx:206 pkg/packagekit/updates.jsx:1534
+#: pkg/packagekit/updates.jsx:207 pkg/packagekit/updates.jsx:1532
 msgid "Install security updates"
 msgstr "Zainstaluj aktualizacje zabezpieczeń"
 
-#: pkg/packagekit/updates.jsx:208
+#: pkg/packagekit/updates.jsx:209
 msgid "Install all updates"
 msgstr "Zainstaluj wszystkie aktualizacje"
 
-#: pkg/packagekit/updates.jsx:211
+#: pkg/packagekit/updates.jsx:212
 #, fuzzy
 #| msgid "Install security updates"
 msgid "Install selected updates"
 msgstr "Zainstaluj aktualizacje zabezpieczeń"
 
-#: pkg/packagekit/updates.jsx:270
+#: pkg/packagekit/updates.jsx:271
 msgid "Danger alert:"
 msgstr "Alarm niebezpieczeństwa:"
 
-#: pkg/packagekit/updates.jsx:277
+#: pkg/packagekit/updates.jsx:278
 msgid "More info..."
 msgstr "Więcej informacji…"
 
-#: pkg/packagekit/updates.jsx:431 pkg/packagekit/updates.jsx:564
+#: pkg/packagekit/updates.jsx:432 pkg/packagekit/updates.jsx:576
 msgid "bug fix"
 msgstr "poprawka błędu"
 
-#: pkg/packagekit/updates.jsx:433 pkg/packagekit/updates.jsx:564
+#: pkg/packagekit/updates.jsx:434 pkg/packagekit/updates.jsx:576
 msgid "enhancement"
 msgstr "ulepszenie"
 
-#: pkg/packagekit/updates.jsx:589
+#: pkg/packagekit/updates.jsx:601
 msgid "patches"
 msgstr "łaty"
 
-#: pkg/packagekit/updates.jsx:610
+#: pkg/packagekit/updates.jsx:622
 msgid "Packages"
 msgstr "Pakiety"
 
-#: pkg/packagekit/updates.jsx:615
+#: pkg/packagekit/updates.jsx:627
 msgid "CVE"
 msgstr "CVE"
 
-#: pkg/packagekit/updates.jsx:621 pkg/packagekit/updates.jsx:709
+#: pkg/packagekit/updates.jsx:633 pkg/packagekit/updates.jsx:721
 msgid "Severity"
 msgstr "Ważność"
 
-#: pkg/packagekit/updates.jsx:627
+#: pkg/packagekit/updates.jsx:639
 msgid "Errata"
 msgstr "Poprawka"
 
-#: pkg/packagekit/updates.jsx:633
+#: pkg/packagekit/updates.jsx:645
 msgid "Bugs"
 msgstr "Błędy"
 
-#: pkg/packagekit/updates.jsx:699
+#: pkg/packagekit/updates.jsx:711
 #, fuzzy
 #| msgid "Select unit state"
 msgid "Select update"
 msgstr "Wybierz stan jednostki"
 
-#: pkg/packagekit/updates.jsx:703 pkg/packagekit/updates.jsx:1085
+#: pkg/packagekit/updates.jsx:715 pkg/packagekit/updates.jsx:1096
 msgid "Available updates"
 msgstr "Dostępne aktualizacje"
 
-#: pkg/packagekit/updates.jsx:708 pkg/systemd/hwinfo.jsx:79
+#: pkg/packagekit/updates.jsx:720 pkg/systemd/hwinfo.jsx:79
 msgid "Version"
 msgstr "Wersja"
 
-#: pkg/packagekit/updates.jsx:758
+#: pkg/packagekit/updates.jsx:770
 msgid "Initializing..."
 msgstr "Inicjowanie…"
 
-#: pkg/packagekit/updates.jsx:779
+#: pkg/packagekit/updates.jsx:790
 msgid "Time remaining: "
 msgstr ""
 
-#: pkg/packagekit/updates.jsx:779
+#: pkg/packagekit/updates.jsx:790
 #, fuzzy
 #| msgid "Update log"
 msgid "Update progress"
 msgstr "Dziennik aktualizacji"
 
-#: pkg/packagekit/updates.jsx:789
+#: pkg/packagekit/updates.jsx:800
 msgid "Reboot after completion"
 msgstr "Ponowne uruchomienie po ukończeniu"
 
-#: pkg/packagekit/updates.jsx:794
+#: pkg/packagekit/updates.jsx:805
 msgid "View update log"
 msgstr "Dziennik aktualizacji"
 
-#: pkg/packagekit/updates.jsx:825
+#: pkg/packagekit/updates.jsx:836
 msgid "Updated packages may require a reboot to take effect."
 msgstr "Zaktualizowane pakiety mogą wymagać ponownego uruchomienia."
 
-#: pkg/packagekit/updates.jsx:827 pkg/packagekit/updates.jsx:915
+#: pkg/packagekit/updates.jsx:838 pkg/packagekit/updates.jsx:926
 msgid "Continue"
 msgstr "Kontynuuj"
 
-#: pkg/packagekit/updates.jsx:829 pkg/packagekit/updates.jsx:911
-#: pkg/packagekit/updates.jsx:977
+#: pkg/packagekit/updates.jsx:840 pkg/packagekit/updates.jsx:922
+#: pkg/packagekit/updates.jsx:988
 msgid "Reboot system..."
 msgstr "Ponownie uruchom komputer…"
 
-#: pkg/packagekit/updates.jsx:835 pkg/packagekit/updates.jsx:901
+#: pkg/packagekit/updates.jsx:846 pkg/packagekit/updates.jsx:912
 msgid "Update was successful"
 msgstr "Aktualizacja była pomyślna"
 
-#: pkg/packagekit/updates.jsx:841 pkg/packagekit/updates.jsx:921
+#: pkg/packagekit/updates.jsx:852 pkg/packagekit/updates.jsx:932
 msgid "Package information"
 msgstr "Informacje o pakiecie"
 
-#: pkg/packagekit/updates.jsx:855 pkg/packagekit/updates.jsx:971
+#: pkg/packagekit/updates.jsx:866 pkg/packagekit/updates.jsx:982
 msgid "$0 package needs a system reboot"
 msgid_plural "$0 packages need a system reboot"
 msgstr[0] "$0 pakiet wymaga ponownego uruchomienia komputera"
 msgstr[1] "$0 pakiety wymagają ponownego uruchomienia komputera"
 msgstr[2] "$0 pakietów wymaga ponownego uruchomienia komputera"
 
-#: pkg/packagekit/updates.jsx:872 pkg/packagekit/updates.jsx:983
+#: pkg/packagekit/updates.jsx:883 pkg/packagekit/updates.jsx:994
 msgid "$0 service needs to be restarted"
 msgid_plural "$0 services need to be restarted"
 msgstr[0] "$0 usługa musi zostać ponownie uruchomiona"
 msgstr[1] "$0 usługi muszą zostać ponownie uruchomione"
 msgstr[2] "$0 usług musi zostać ponownie uruchomionych"
 
-#: pkg/packagekit/updates.jsx:889 pkg/packagekit/updates.jsx:997
-#: pkg/packagekit/updates.jsx:1648
+#: pkg/packagekit/updates.jsx:900 pkg/packagekit/updates.jsx:1008
+#: pkg/packagekit/updates.jsx:1642
 msgid "Some software needs to be restarted manually"
 msgstr "Część oprogramowania musi zostać ręcznie uruchomiona ponownie"
 
-#: pkg/packagekit/updates.jsx:905
+#: pkg/packagekit/updates.jsx:916
 msgid "Update Success Table"
 msgstr "Zaktualizuj tabelę powodzenia"
 
-#: pkg/packagekit/updates.jsx:906
+#: pkg/packagekit/updates.jsx:917
 msgid "Info"
 msgstr "Informacje"
 
-#: pkg/packagekit/updates.jsx:912 pkg/packagekit/updates.jsx:989
+#: pkg/packagekit/updates.jsx:923 pkg/packagekit/updates.jsx:1000
 msgid "Restart services..."
 msgstr "Ponownie uruchom usługi…"
 
-#: pkg/packagekit/updates.jsx:938
+#: pkg/packagekit/updates.jsx:949
 msgid "Last checked: $0"
 msgstr "Ostatnio wyszukano: $0"
 
-#: pkg/packagekit/updates.jsx:943
+#: pkg/packagekit/updates.jsx:954
 msgid "$0 security fix available"
 msgid_plural "$0 security fixes available"
 msgstr[0] "$0 poprawka zabezpieczeń jest dostępna"
 msgstr[1] "$0 poprawki zabezpieczeń są dostępne"
 msgstr[2] "$0 poprawek zabezpieczeń jest dostępnych"
 
-#: pkg/packagekit/updates.jsx:951
+#: pkg/packagekit/updates.jsx:962
 msgid "$0 update available"
 msgid_plural "$0 updates available"
 msgstr[0] "$0 aktualizacja jest dostępna"
 msgstr[1] "$0 aktualizacje są dostępne"
 msgstr[2] "$0 aktualizacji jest dostępnych"
 
-#: pkg/packagekit/updates.jsx:953
+#: pkg/packagekit/updates.jsx:964
 msgid ", including $1 security fix"
 msgid_plural ", including $1 security fixes"
 msgstr[0] ", w tym $1 poprawka zabezpieczeń"
 msgstr[1] ", w tym $1 poprawki zabezpieczeń"
 msgstr[2] ", w tym $1 poprawek zabezpieczeń"
 
-#: pkg/packagekit/updates.jsx:1067
+#: pkg/packagekit/updates.jsx:1078
 msgid "Check for updates"
 msgstr "Wyszukaj aktualizacje"
 
-#: pkg/packagekit/updates.jsx:1077
+#: pkg/packagekit/updates.jsx:1088
 msgid "Settings"
 msgstr "Ustawienia"
 
-#: pkg/packagekit/updates.jsx:1104
+#: pkg/packagekit/updates.jsx:1115
 msgid "Update history"
 msgstr "Historia aktualizacji"
 
-#: pkg/packagekit/updates.jsx:1327
+#: pkg/packagekit/updates.jsx:1338
 msgid "PackageKit is not installed"
 msgstr "Usługa PackageKit nie jest zainstalowana"
 
-#: pkg/packagekit/updates.jsx:1482
+#: pkg/packagekit/updates.jsx:1491
 msgid "Not registered"
 msgstr "Nie zarejestrowano"
 
-#: pkg/packagekit/updates.jsx:1489
+#: pkg/packagekit/updates.jsx:1494
 msgid "This system is not registered"
 msgstr "Ten system nie jest zarejestrowany"
 
-#: pkg/packagekit/updates.jsx:1491
+#: pkg/packagekit/updates.jsx:1496
 msgid ""
 "To get software updates, this system needs to be registered with Red Hat, "
 "either using the Red Hat Customer Portal or a local subscription server."
@@ -4401,47 +4401,47 @@ msgstr ""
 "zarejestrowany w firmie Red Hat za pomocą serwisu Red Hat Customer Portal "
 "lub lokalnego serwera subskrypcji."
 
-#: pkg/packagekit/updates.jsx:1493
+#: pkg/packagekit/updates.jsx:1498
 msgid "Register…"
 msgstr "Zarejestruj…"
 
-#: pkg/packagekit/updates.jsx:1504
+#: pkg/packagekit/updates.jsx:1507
 msgid "Checking for package updates..."
 msgstr "Wyszukiwanie aktualizacji pakietów…"
 
-#: pkg/packagekit/updates.jsx:1514
+#: pkg/packagekit/updates.jsx:1512
 msgid "Checking software status"
 msgstr "Sprawdzanie stanu oprogramowania"
 
-#: pkg/packagekit/updates.jsx:1541
+#: pkg/packagekit/updates.jsx:1539
 msgid "Install kpatch updates"
 msgstr "Zainstaluj aktualizacje kpatch"
 
-#: pkg/packagekit/updates.jsx:1547
+#: pkg/packagekit/updates.jsx:1545
 msgid "Security updates available"
 msgstr "Dostępne są aktualizacje zabezpieczeń"
 
-#: pkg/packagekit/updates.jsx:1549
+#: pkg/packagekit/updates.jsx:1547
 msgid "Bug fix updates available"
 msgstr "Dostępne są aktualizacje naprawiające błędy"
 
-#: pkg/packagekit/updates.jsx:1551
+#: pkg/packagekit/updates.jsx:1549
 msgid "Enhancement updates available"
 msgstr "Dostępne są aktualizacje z ulepszeniami"
 
-#: pkg/packagekit/updates.jsx:1553
+#: pkg/packagekit/updates.jsx:1551
 msgid "Updates available"
 msgstr "Dostępne są aktualizacje"
 
-#: pkg/packagekit/updates.jsx:1606
+#: pkg/packagekit/updates.jsx:1600
 msgid "Please resolve the issue and reload this page."
 msgstr "Proszę rozwiązać problem i odświeżyć tę stronę."
 
-#: pkg/packagekit/updates.jsx:1637
+#: pkg/packagekit/updates.jsx:1631
 msgid "Reboot recommended"
 msgstr "Zalecane jest ponowne uruchomienie"
 
-#: pkg/packagekit/updates.jsx:1640
+#: pkg/packagekit/updates.jsx:1634
 msgid "A package needs a system reboot for the updates to take effect:"
 msgid_plural ""
 "Some packages need a system reboot for the updates to take effect:"
@@ -4455,7 +4455,7 @@ msgstr[2] ""
 "Część pakietów wymaga ponownego uruchomienia komputera, aby aktualizacje "
 "zostały uwzględnione:"
 
-#: pkg/packagekit/updates.jsx:1644
+#: pkg/packagekit/updates.jsx:1638
 msgid "A service needs to be restarted for the updates to take effect:"
 msgid_plural ""
 "Some services need to be restarted for the updates to take effect:"
@@ -4468,11 +4468,11 @@ msgstr[2] ""
 "Część usług wymaga ponownego uruchomienia, aby aktualizacje zostały "
 "uwzględnione:"
 
-#: pkg/packagekit/updates.jsx:1685
+#: pkg/packagekit/updates.jsx:1676
 msgid "Restarting"
 msgstr "Ponowne uruchamianie"
 
-#: pkg/packagekit/updates.jsx:1687
+#: pkg/packagekit/updates.jsx:1678
 msgid ""
 "Your server will close the connection soon. You can reconnect after it has "
 "restarted."
@@ -5372,7 +5372,7 @@ msgstr "Zaloguj ponownie"
 msgid "Logout successful"
 msgstr "Pomyślnie wylogowano"
 
-#: pkg/static/login.js:460 pkg/static/login.js:1045
+#: pkg/static/login.js:460 pkg/static/login.js:1046
 msgid "$0 error"
 msgstr "błąd $0"
 
@@ -5414,11 +5414,11 @@ msgstr "Nowy komputer"
 msgid "Internal protocol error"
 msgstr "Wewnętrzny błąd"
 
-#: pkg/static/login.js:980
+#: pkg/static/login.js:981
 msgid "Internal error: Invalid challenge header"
 msgstr "Wewnętrzny błąd: nieprawidłowy nagłówek wyzwania"
 
-#: pkg/static/login.js:1003
+#: pkg/static/login.js:1004
 msgid ""
 "The server refused to authenticate '$0' using password authentication, and "
 "no other supported authentication methods are available."
@@ -5426,60 +5426,60 @@ msgstr ""
 "Serwer odmówił uwierzytelnienia „$0” za pomocą hasła, a żadne inne "
 "obsługiwane metody uwierzytelniania nie są dostępne."
 
-#: pkg/static/login.js:1005 pkg/static/login.js:1025 pkg/static/login.js:1027
-#: pkg/static/login.js:1040
+#: pkg/static/login.js:1006 pkg/static/login.js:1026 pkg/static/login.js:1028
+#: pkg/static/login.js:1041
 msgid "Authentication failed"
 msgstr "Uwierzytelnienie się nie powiodło"
 
-#: pkg/static/login.js:1005
+#: pkg/static/login.js:1006
 #, fuzzy
 #| msgid "Server has closed the connection."
 msgid "Server closed connection"
 msgstr "Serwer zamknął połączenie."
 
-#: pkg/static/login.js:1007
+#: pkg/static/login.js:1008
 msgid "Unable to connect to that address"
 msgstr "Nie można połączyć z tym adresem"
 
-#: pkg/static/login.js:1009
+#: pkg/static/login.js:1010
 #, fuzzy
 #| msgid "Host key is incorrect"
 msgid "Hostkey is unknown"
 msgstr "Klucz komputera jest niepoprawny"
 
-#: pkg/static/login.js:1009 pkg/static/login.js:1011 pkg/static/login.js:1022
+#: pkg/static/login.js:1010 pkg/static/login.js:1012 pkg/static/login.js:1023
 #, fuzzy
 #| msgid "Restoring connection"
 msgid "Refusing to connect"
 msgstr "Przywracanie połączenia"
 
-#: pkg/static/login.js:1011
+#: pkg/static/login.js:1012
 #, fuzzy
 #| msgid "unknown"
 msgid "Host is unknown"
 msgstr "nieznane"
 
-#: pkg/static/login.js:1022
+#: pkg/static/login.js:1023
 #, fuzzy
 #| msgid "Refusing to connect. Hostkey does not match"
 msgid "Hostkey does not match"
 msgstr "Odmowa połączenia. Klucze komputera się nie zgadzają"
 
-#: pkg/static/login.js:1027
+#: pkg/static/login.js:1028
 msgid "Wrong user name or password"
 msgstr "Błędna nazwa użytkownika lub hasło"
 
-#: pkg/static/login.js:1035
+#: pkg/static/login.js:1036
 msgid ""
 "Install the cockpit-system package (and optionally other cockpit packages) "
 "on $0 to enable web console access."
 msgstr ""
 
-#: pkg/static/login.js:1038
+#: pkg/static/login.js:1039
 msgid "Packageless session unavailable"
 msgstr ""
 
-#: pkg/static/login.js:1041
+#: pkg/static/login.js:1042
 msgid "Unsupported shell. Check the journal for details."
 msgstr ""
 
@@ -5905,7 +5905,7 @@ msgid "Mount Point"
 msgstr "Punkt montowania"
 
 #: pkg/storaged/btrfs/subvolume.jsx:221 pkg/storaged/manifest.json:0
-#: pkg/storaged/utils.js:853 pkg/storaged/utils.js:866
+#: pkg/storaged/utils.js:834 pkg/storaged/utils.js:847
 msgid "unmount"
 msgstr "odmontowanie"
 
@@ -5985,7 +5985,7 @@ msgstr "Brak migawek"
 msgid "snapshot"
 msgstr "Migawka"
 
-#: pkg/storaged/btrfs/utils.jsx:71 pkg/storaged/utils.js:199
+#: pkg/storaged/btrfs/utils.jsx:71 pkg/storaged/utils.js:180
 msgid "Name cannot be empty."
 msgstr "Nazwa nie może być pusta."
 
@@ -7328,7 +7328,7 @@ msgid "Jobs"
 msgstr "Zadania"
 
 #: pkg/storaged/legacy-vdo/legacy-vdo.jsx:32 pkg/storaged/mdraid/mdraid.jsx:45
-#: pkg/storaged/utils.js:903
+#: pkg/storaged/utils.js:884
 msgid "stop"
 msgstr "zatrzymaj"
 
@@ -7347,7 +7347,7 @@ msgstr "Zatrzymaj"
 msgid "Deleting erases all data on a VDO device."
 msgstr "Usunięcie usuwa wszystkie dane na urządzeniu VDO."
 
-#: pkg/storaged/legacy-vdo/legacy-vdo.jsx:125 pkg/storaged/utils.js:335
+#: pkg/storaged/legacy-vdo/legacy-vdo.jsx:125 pkg/storaged/utils.js:316
 msgid "VDO device $0"
 msgstr "Urządzenie VDO $0"
 
@@ -8000,7 +8000,7 @@ msgstr "LVM2"
 msgid "mkfs"
 msgstr "mkfs"
 
-#: pkg/storaged/manifest.json:0 pkg/storaged/utils.js:866
+#: pkg/storaged/manifest.json:0 pkg/storaged/utils.js:847
 msgid "mount"
 msgstr "montowanie"
 
@@ -8259,13 +8259,13 @@ msgid "Add a bitmap"
 msgstr "Dodaj mapę bitową"
 
 #: pkg/storaged/mdraid/mdraid.jsx:290 pkg/systemd/service-details.jsx:540
-#: pkg/systemd/services.jsx:219 pkg/systemd/services.jsx:222
+#: pkg/systemd/services.jsx:220 pkg/systemd/services.jsx:223
 #: pkg/systemd/services.jsx:693
 msgid "Not running"
 msgstr "Niedziałające"
 
 #: pkg/storaged/mdraid/mdraid.jsx:290 pkg/systemd/service-details.jsx:530
-#: pkg/systemd/services.jsx:217 pkg/systemd/services.jsx:221
+#: pkg/systemd/services.jsx:218 pkg/systemd/services.jsx:222
 #: pkg/systemd/services.jsx:692
 msgid "Running"
 msgstr "Działające"
@@ -8412,7 +8412,7 @@ msgid "No storage found"
 msgstr "Brak urządzeń do przechowywania danych"
 
 #: pkg/storaged/pages.jsx:271 pkg/storaged/pages.jsx:276
-#: pkg/systemd/services.jsx:207
+#: pkg/systemd/services.jsx:208
 msgid "Not found"
 msgstr "Nie odnaleziono"
 
@@ -9039,103 +9039,103 @@ msgstr "Pula o tej nazwie już istnieje."
 msgid "A filesystem with this name exists already in this pool."
 msgstr "System plików o tej nazwie już istnieje w tej puli."
 
-#: pkg/storaged/utils.js:161
+#: pkg/storaged/utils.js:142
 msgctxt "format-bytes"
 msgid "bytes"
 msgstr "B"
 
-#: pkg/storaged/utils.js:201
+#: pkg/storaged/utils.js:182
 msgid "Name cannot be longer than 127 characters."
 msgstr "Nazwa nie może być dłuższa niż 127 znaków."
 
-#: pkg/storaged/utils.js:205
+#: pkg/storaged/utils.js:186
 msgid "Name cannot contain the character '$0'."
 msgstr "Nazwa nie może zawierać znaku „$0”."
 
-#: pkg/storaged/utils.js:207
+#: pkg/storaged/utils.js:188
 msgid "Name cannot contain whitespace."
 msgstr "Nazwa nie może zawierać spacji."
 
-#: pkg/storaged/utils.js:226
+#: pkg/storaged/utils.js:207
 msgid "Name cannot be longer than $0 characters"
 msgstr "Nazwa nie może być dłuższa niż $0 znaków"
 
-#: pkg/storaged/utils.js:228
+#: pkg/storaged/utils.js:209
 msgid "Name cannot be longer than $0 bytes"
 msgstr "Nazwa nie może być dłuższa niż $0 B"
 
-#: pkg/storaged/utils.js:261
+#: pkg/storaged/utils.js:242
 msgid "$name (from $host)"
 msgstr "$name (z $host)"
 
-#: pkg/storaged/utils.js:271
+#: pkg/storaged/utils.js:252
 msgid "Pool for thin logical volumes"
 msgstr "Pula dla cienkich woluminów logicznych"
 
-#: pkg/storaged/utils.js:273
+#: pkg/storaged/utils.js:254
 msgid "Thin logical volume"
 msgstr "Cienki wolumin logiczny"
 
-#: pkg/storaged/utils.js:275
+#: pkg/storaged/utils.js:256
 msgid "Logical volume (snapshot)"
 msgstr "Wolumin logiczny (migawka)"
 
-#: pkg/storaged/utils.js:277
+#: pkg/storaged/utils.js:258
 msgid "Logical volume"
 msgstr "Wolumin logiczny"
 
-#: pkg/storaged/utils.js:324
+#: pkg/storaged/utils.js:305
 #, fuzzy
 #| msgid "RAID device $0"
 msgid "MDRAID device $0"
 msgstr "Urządzenie RAID $0"
 
-#: pkg/storaged/utils.js:330
+#: pkg/storaged/utils.js:311
 msgid "LVM2 volume group $0"
 msgstr "Grupa woluminów LVM2 $0"
 
-#: pkg/storaged/utils.js:348
+#: pkg/storaged/utils.js:329
 msgid "Encrypted logical volume of $0"
 msgstr "Zaszyfrowany wolumin logiczny $0"
 
-#: pkg/storaged/utils.js:350
+#: pkg/storaged/utils.js:331
 msgid "Encrypted partition of $0"
 msgstr "Zaszyfrowana partycja $0"
 
-#: pkg/storaged/utils.js:352
+#: pkg/storaged/utils.js:333
 msgid "Logical volume of $0"
 msgstr "Wolumin logiczny $0"
 
-#: pkg/storaged/utils.js:354
+#: pkg/storaged/utils.js:335
 msgid "Partition of $0"
 msgstr "Partycja $0"
 
-#: pkg/storaged/utils.js:356
+#: pkg/storaged/utils.js:337
 msgid "Encrypted $0"
 msgstr "Zaszyfrowane $0"
 
-#: pkg/storaged/utils.js:477
+#: pkg/storaged/utils.js:458
 msgid "unpartitioned space on $0"
 msgstr "nieprzydzielone miejsce na $0"
 
-#: pkg/storaged/utils.js:884
+#: pkg/storaged/utils.js:865
 #, fuzzy
 #| msgid "remove from LVM2"
 msgid "remove from btrfs volume"
 msgstr "usuń z LVM2"
 
-#: pkg/storaged/utils.js:914
+#: pkg/storaged/utils.js:895
 #, fuzzy
 #| msgid "remove from RAID"
 msgid "remove from MDRAID"
 msgstr "usuń z RAID"
 
-#: pkg/storaged/utils.js:925
+#: pkg/storaged/utils.js:906
 msgid "remove from LVM2"
 msgstr "usuń z LVM2"
 
-#: pkg/systemd/hw-detect.js:115 pkg/systemd/services.jsx:541
-#: pkg/systemd/services.jsx:551
+#: pkg/systemd/hw-detect.js:115 pkg/systemd/services.jsx:542
+#: pkg/systemd/services.jsx:552
 msgid "unknown"
 msgstr "nieznane"
 
@@ -10194,8 +10194,8 @@ msgstr "Uwaga"
 msgid "This unit is not designed to be enabled explicitly."
 msgstr "Ta jednostka nie została zaprojektowana do bezpośredniego włączania."
 
-#: pkg/systemd/service-details.jsx:492 pkg/systemd/services.jsx:235
-#: pkg/systemd/services.jsx:236
+#: pkg/systemd/service-details.jsx:492 pkg/systemd/services.jsx:236
+#: pkg/systemd/services.jsx:237
 msgid "Masked"
 msgstr "Zamaskowana"
 
@@ -10203,7 +10203,7 @@ msgstr "Zamaskowana"
 msgid "Forbidden from running"
 msgstr "Zabronione uruchamianie"
 
-#: pkg/systemd/service-details.jsx:515 pkg/systemd/services.jsx:220
+#: pkg/systemd/service-details.jsx:515 pkg/systemd/services.jsx:221
 msgid "Failed to start"
 msgstr "Uruchomienie się nie powiodło"
 
@@ -10211,7 +10211,7 @@ msgstr "Uruchomienie się nie powiodło"
 msgid "Active since "
 msgstr "Aktywna od "
 
-#: pkg/systemd/service-details.jsx:552 pkg/systemd/services.jsx:237
+#: pkg/systemd/service-details.jsx:552 pkg/systemd/services.jsx:238
 #: pkg/systemd/services.jsx:681
 msgid "Static"
 msgstr "Statyczne"
@@ -10427,63 +10427,63 @@ msgstr "Nie uruchamia się automatycznie"
 msgid "Cannot be enabled"
 msgstr "Nie można włączyć"
 
-#: pkg/systemd/services.jsx:205
+#: pkg/systemd/services.jsx:206
 msgid "Stub"
 msgstr "Pozostałość"
 
-#: pkg/systemd/services.jsx:208
+#: pkg/systemd/services.jsx:209
 msgid "Bad setting"
 msgstr "Błędne ustawienie"
 
-#: pkg/systemd/services.jsx:210
+#: pkg/systemd/services.jsx:211
 msgid "Merged"
 msgstr "Połączone"
 
-#: pkg/systemd/services.jsx:218
+#: pkg/systemd/services.jsx:219
 msgid "Reloading"
 msgstr "Wczytywanie ponownie"
 
-#: pkg/systemd/services.jsx:223
+#: pkg/systemd/services.jsx:224
 msgid "Maintenance"
 msgstr "Konserwacja"
 
-#: pkg/systemd/services.jsx:232 pkg/systemd/services.jsx:233
+#: pkg/systemd/services.jsx:233 pkg/systemd/services.jsx:234
 msgid "Linked"
 msgstr "Powiązane"
 
-#: pkg/systemd/services.jsx:234
+#: pkg/systemd/services.jsx:235
 msgid "Alias"
 msgstr "Alias"
 
-#: pkg/systemd/services.jsx:238
+#: pkg/systemd/services.jsx:239
 msgid "Invalid"
 msgstr "Nieprawidłowe"
 
-#: pkg/systemd/services.jsx:239
+#: pkg/systemd/services.jsx:240
 msgid "Indirect"
 msgstr "Niebezpośrednie"
 
-#: pkg/systemd/services.jsx:241
+#: pkg/systemd/services.jsx:242
 msgid "Transient"
 msgstr "Przejściowe"
 
-#: pkg/systemd/services.jsx:242
+#: pkg/systemd/services.jsx:243
 msgid "Bad"
 msgstr "Błędne"
 
-#: pkg/systemd/services.jsx:274
+#: pkg/systemd/services.jsx:275
 msgid "Subscribing to systemd signals failed: $0"
 msgstr "Subskrypcja sygnałów systemd się nie powiodła: $0"
 
-#: pkg/systemd/services.jsx:277
+#: pkg/systemd/services.jsx:278
 msgid "Connecting to dbus failed: $0"
 msgstr "Połączenie z usługą D-Bus się nie powiodło: $0"
 
-#: pkg/systemd/services.jsx:489
+#: pkg/systemd/services.jsx:490
 msgid "Listing units failed: $0"
 msgstr "Wyświetlenie jednostek się nie powiodło: $0"
 
-#: pkg/systemd/services.jsx:593
+#: pkg/systemd/services.jsx:592
 msgid "$0 service has failed"
 msgid_plural "$0 services have failed"
 msgstr[0] "$0 usługa się nie powiodła"

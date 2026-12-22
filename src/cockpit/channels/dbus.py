@@ -412,6 +412,8 @@ class DBusChannel(Channel):
             async with self.watch_processing_lock:
                 path = message.get_path()
                 name, props, invalids = message.get_body()
+                if interface_name is not None and name != interface_name:
+                    return
                 logger.debug('NOTIFY: %s %s %s %s', path, name, props, invalids)
                 for inv in invalids:
                     try:

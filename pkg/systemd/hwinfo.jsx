@@ -119,7 +119,13 @@ function availableMitigations() {
     if (cachedMitigations !== undefined)
         return Promise.resolve(cachedMitigations);
     /* nosmt */
-    const promises = [cockpit.spawn(["lscpu"], { environ: ["LC_ALL=C.UTF-8"], }), cockpit.file("/proc/cmdline").read()];
+    const promises = [
+        cockpit.spawn(["lscpu"], { environ: ["LC_ALL=C.UTF-8"], }),
+        cockpit.file("/proc/cmdline").read(),
+        cockpit.spawn(["systemd-detect-virt", "--quiet"])
+                .then(() => true)
+                .catch(() => false),
+    ];
     return Promise.all(promises).then(values => {
         let threads_per_core;
         try {
@@ -132,8 +138,11 @@ function availableMitigations() {
         }
         /* "nosmt" and "nosmt=force" are valid */
         const nosmt_enabled = (values[1].indexOf("nosmt") !== -1 && values[1].indexOf("nosmt=") === -1) || values[1].indexOf("nosmt=force") !== -1;
-        /* available if threads>1 and the cmdline is valid */
-        const nosmt_available = threads_per_core > 1 && (values[1].indexOf("nosmt=") === -1 || values[1].indexOf("nosmt=force") !== -1);
+        const l1tf_unaffected = /^\s*(?:Vulnerability )?L1tf:\s*Not affected\s*$/im.test(values[0]);
+        const virtualized = values[2];
+        /* available if threads>1 and the cmdline is valid; in a VM or container it is up to the host */
+        const nosmt_available = threads_per_core > 1 && !l1tf_unaffected && !virtualized &&
+            (values[1].indexOf("nosmt=") === -1 || values[1].indexOf("nosmt=force") !== -1);
         const mitigations_match = values[1].match(/\bmitigations=(\S*)\b/);
 
         cachedMitigations = {

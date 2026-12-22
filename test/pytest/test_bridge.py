@@ -41,6 +41,14 @@ class test_iface(bus.Object):
         return self.prop
 
 
+class test_iface2(bus.Interface):
+    prop2 = bus.Interface.Property('s', value='none')
+
+
+class test_multi(test_iface2, test_iface):
+    pass
+
+
 @pytest.fixture
 def bridge() -> Bridge:
     bridge = Bridge(argparse.Namespace(privileged=False, beipack=False))
@@ -171,6 +179,34 @@ async def test_dbus_watch(bridge: Bridge, transport: MockTransport) -> None:
     my_object.prop = 'xyz'
     notify = await transport.next_msg(internal)
     assert 'notify' in notify
+    assert notify['notify']['/foo'] == {'test.iface': {'Prop': 'xyz'}}
+
+
+@pytest.mark.asyncio
+async def test_dbus_watch_interface_filter(bridge: Bridge, transport: MockTransport) -> None:
+    # Two watches on the same path, each for a different interface: a change
+    # to one interface must only be reported once, to its own watch.
+    my_object = test_multi()
+    bridge.internal_bus.export('/foo', my_object)
+
+    internal = await transport.ensure_internal_bus()
+
+    for iface, cookie in [('test.iface', '4'), ('test.iface2', '5')]:
+        transport.send_json(internal, watch={'path': '/foo', 'interface': iface}, id=cookie)
+        meta = await transport.next_msg(internal)
+        assert list(meta['meta']) == [iface]
+        notify = await transport.next_msg(internal)
+        assert list(notify['notify']['/foo']) == [iface]
+        reply = await transport.next_msg(internal)
+        assert reply == {'id': cookie, 'reply': []}
+
+    my_object.prop2 = 'abc'
+    notify = await transport.next_msg(internal)
+    assert notify['notify']['/foo'] == {'test.iface2': {'Prop2': 'abc'}}
+
+    # The next message must be for the next change, not a duplicate of the above
+    my_object.prop = 'xyz'
+    notify = await transport.next_msg(internal)
     assert notify['notify']['/foo'] == {'test.iface': {'Prop': 'xyz'}}
 
 

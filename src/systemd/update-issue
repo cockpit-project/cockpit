@@ -4,10 +4,18 @@
 # each argument can be given as the empty string to use the default
 
 # port number from cmdline, then systemctl file, then 9090
-# take the last Listen line; this will be the user-specified one
-port=${1:-$(systemctl show --property Listen cockpit.socket |
-              sed -E '$!d;$s/.*[^0-9]([0-9]+).*/\1/;')}
-port=${port:-9090}
+# take the last Listen line with a TCP port; this will be the user-specified one
+# unix sockets (e.g. "Listen=/run/cockpit.sock (Stream)") have no port and are ignored
+listen=$(systemctl show --property Listen cockpit.socket || true)
+port=${1:-$(echo "$listen" | sed -nE 's/^Listen=.*:([0-9]+) \(.*$/\1/p' | tail -n1)}
+if [ -z "$port" ]; then
+    if echo "$listen" | grep -q '^Listen='; then
+        # only non-TCP sockets: there is no URL to advertise
+        : > /run/cockpit/active.issue
+        exit 0
+    fi
+    port=9090
+fi
 
 # hostname from cmdline, then `hostname -f`
 hostname=${2:-$(hostname -f || hostname)}

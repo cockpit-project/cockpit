@@ -487,12 +487,13 @@ machine         : 8561
         self.restore_dir("/usr/local/bin")
         m.start_cockpit()
 
-        def spoof_threads(threads_per_core, expect_link_present, expect_smt_state=None, cmdline=None, l1tf=None):
+        def spoof_threads(threads_per_core, expect_link_present, expect_smt_state=None, cmdline=None, l1tf=None, virt=False):
             output = lscpu.format(threads_per_core)
             if l1tf:
                 output += f"echo 'Vulnerability L1tf:  {l1tf}'\n"
             m.write('/usr/local/bin/lscpu', output)
             m.execute('chmod +x /usr/local/bin/lscpu')
+            m.write('/usr/local/bin/systemd-detect-virt', f"#!/bin/sh\nexit {0 if virt else 1}\n", perm="755")
             if cmdline:
                 m.write('/run/cmdline', cmdline)
                 m.execute('if selinuxenabled 2>/dev/null; then chcon --reference /proc/cmdline /run/cmdline; fi')
@@ -520,6 +521,7 @@ machine         : 8561
         spoof_threads(1, expect_link_present=False)
         spoof_threads(2, expect_link_present=False, l1tf="Not affected")
         spoof_threads(2, expect_link_present=True, l1tf="Mitigation; PTE Inversion")
+        spoof_threads(2, expect_link_present=False, l1tf="Mitigation; PTE Inversion", virt=True)
         spoof_threads(2, expect_link_present=True, expect_smt_state=True, cmdline='param1 param2 nosmt param3=value3')
         spoof_threads(2, expect_link_present=True, expect_smt_state=True, cmdline='param1 param2 nosmt=force param3=value3')
         spoof_threads(2, expect_link_present=True, expect_smt_state=True, cmdline='param1 mitigations=auto,nosmt param3=value3')
@@ -534,9 +536,10 @@ machine         : 8561
         b = self.browser
         m = self.machine
 
-        # spoof SMT
+        # spoof SMT on bare metal
         m.write('/usr/local/bin/lscpu', lscpu.format(2))
         m.execute('chmod +x /usr/local/bin/lscpu')
+        m.write('/usr/local/bin/systemd-detect-virt', "#!/bin/sh\nexit 1\n", perm="755")
 
         # Switch nosmt option
         self.login_and_go('/system/hwinfo')

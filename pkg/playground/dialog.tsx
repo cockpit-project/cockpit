@@ -363,7 +363,15 @@ const ExampleDialog = ({
                         debounce={0}
                         excuse={!dlg.values.flag && "Disabled"}
                         explanation="Explanation"
-                        warning={dlg.values.text === "warn" ? "Warning" : null}
+                        warning={
+                            dlg.values.text === "warn"
+                                ? "Warning"
+                                : (
+                                    dlg.values.text === "warn2"
+                                        ? ["Warning 1", null, "Warning 2"]
+                                        : null
+                                )
+                        }
                     />
                     <DialogTextInput
                         label="Text2"

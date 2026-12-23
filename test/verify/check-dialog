@@ -52,6 +52,9 @@ class TestDialog(testlib.MachineCase):
         d.set_TextInput("text", "warn")
         self.assertEqual(d.get_TextInput("text"), "warn")
         b.wait_in_text(d.helper_text("text"), "Warning")
+        d.set_TextInput("text", "warn2")
+        b.wait_in_text(d.helper_text("text") + " .pf-v6-c-helper-text__item:nth-child(1)", "Warning 1")
+        b.wait_in_text(d.helper_text("text") + " .pf-v6-c-helper-text__item:nth-child(2)", "Warning 2")
 
         # Excuse should have priority over Warning
         d.set_Checkbox("flag", val=False)

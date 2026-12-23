@@ -621,7 +621,7 @@ import { TextInput, type TextInputProps } from "@patternfly/react-core/dist/esm/
 import { Alert } from "@patternfly/react-core/dist/esm/components/Alert/index.js";
 import { EmptyState } from "@patternfly/react-core/dist/esm/components/EmptyState/index.js";
 import {
-    HelperText, HelperTextItem, type HelperTextItemProps
+    HelperText, HelperTextItem
 } from "@patternfly/react-core/dist/esm/components/HelperText";
 import { Checkbox } from "@patternfly/react-core/dist/esm/components/Checkbox";
 import {
@@ -1642,30 +1642,59 @@ export function DialogHelperText<V>({
     warning?: React.ReactNode;
     explanation?: React.ReactNode;
 }) {
-    let text: React.ReactNode = field.validation_text();
-    let variant: HelperTextItemProps["variant"] = "error";
-    if (!text && excuse) {
-        text = excuse;
-        variant = "default";
-    }
-    if (!text && warning) {
-        text = warning;
-        variant = "warning";
-    }
-    if (!text) {
-        text = explanation;
-        variant = "default";
+    const items = [];
+
+    if (field.validation_text()) {
+        items.push(
+            <HelperTextItem key="validation" variant="error">
+                {field.validation_text()}
+            </HelperTextItem>
+        );
     }
 
-    if (!text)
+    if (excuse) {
+        items.push(
+            <HelperTextItem key="excuse" variant="default">
+                {excuse}
+            </HelperTextItem>
+        );
+    }
+
+    if (warning) {
+        if (Array.isArray(warning)) {
+            for (let i = 0; i < warning.length; i++) {
+                if (warning[i]) {
+                    items.push(
+                        <HelperTextItem key={"warning-" + String(i)} variant="warning">
+                            {warning[i]}
+                        </HelperTextItem>
+                    );
+                }
+            }
+        } else {
+            items.push(
+                <HelperTextItem key="warning" variant="warning">
+                    {warning}
+                </HelperTextItem>
+            );
+        }
+    }
+
+    if (explanation) {
+        items.push(
+            <HelperTextItem key="explanation" variant="default">
+                {explanation}
+            </HelperTextItem>
+        );
+    }
+
+    if (items.length === 0)
         return null;
 
     return (
         <FormHelperText>
-            <HelperText>
-                <HelperTextItem data-ouia-component-id={field.ouia_id("helper-text")} variant={variant}>
-                    {text}
-                </HelperTextItem>
+            <HelperText data-ouia-component-id={field.ouia_id("helper-text")}>
+                {items}
             </HelperText>
         </FormHelperText>
     );

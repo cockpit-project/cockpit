@@ -209,8 +209,9 @@ class CockpitClient(Gtk.Application):
         ])
 
         self.set_accels_for_action("app.new-window", ["<Ctrl>N"])
-        self.set_accels_for_action("win.reload", ["<Primary>r"])
-        self.set_accels_for_action("win.reload-bypass-cache", ["<Primary><Shift>r"])
+        # Leave plain Ctrl+R and F-keys to the page: the terminal needs Ctrl+R (reverse search) and F5 (mc)
+        self.set_accels_for_action("win.reload", ["<Primary><Shift>r"])
+        self.set_accels_for_action("win.reload-bypass-cache", ["<Primary><Shift>F5"])
         self.set_accels_for_action("win.go-back", ["<Alt>Left"])
         self.set_accels_for_action("win.go-forward", ["<Alt>Right"])
         self.set_accels_for_action("win.zoom::in", ["<Primary>equal"])

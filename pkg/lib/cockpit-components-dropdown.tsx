@@ -49,7 +49,7 @@ export const KebabDropdown = ({ dropdownItems, position = "end", isDisabled = fa
                 </MenuToggle>
             )}
             isOpen={isKebabOpen}
-            popperProps={{ position }}
+            popperProps={{ position, preventOverflow: true }}
         >
             <DropdownList>
                 {dropdownItems}

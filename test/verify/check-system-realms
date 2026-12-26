@@ -1203,6 +1203,18 @@ class TestPackageInstall(packagelib.PackageCase):
         # domain" dialog won't ever appear; just check that it was installed
         m.execute("test -e /realmd-stub")
 
+    def testSambaDomainController(self):
+        m = self.machine
+        b = self.browser
+
+        # a stand-in for a running Samba AD DC; the check only looks at the unit state
+        m.execute("systemd-run --unit=samba-ad-dc sleep infinity")
+        self.addCleanup(m.execute, "systemctl stop samba-ad-dc")
+
+        self.login_and_go("/system")
+        b.wait_visible(self.domain_sel + "[disabled]")
+        self.waitTooltip("Samba Active Directory domain controller")
+
     @testlib.nondestructive
     def testDialogTransition(self):
         m = self.machine

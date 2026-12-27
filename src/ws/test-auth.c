@@ -223,6 +223,74 @@ test_userpass_cookie_check (Test *test,
   json_object_unref (response);
 }
 
+typedef struct {
+  const gchar *protocol_header;
+  const gchar *forwarded_proto;
+  gboolean expect_secure;
+} SecureCookieFixture;
+
+static const SecureCookieFixture fixture_cookie_proxy_https = {
+  .protocol_header = "X-Forwarded-Proto",
+  .forwarded_proto = "https",
+  .expect_secure = TRUE,
+};
+
+static const SecureCookieFixture fixture_cookie_proxy_http = {
+  .protocol_header = "X-Forwarded-Proto",
+  .forwarded_proto = "http",
+};
+
+static const SecureCookieFixture fixture_cookie_proxy_no_header = {
+  .protocol_header = "X-Forwarded-Proto",
+};
+
+/* the header must be ignored unless ProtocolHeader is configured */
+static const SecureCookieFixture fixture_cookie_unconfigured = {
+  .forwarded_proto = "https",
+};
+
+static void
+test_login_cookie_secure (Test *test,
+                          gconstpointer data)
+{
+  const SecureCookieFixture *fix = data;
+  g_autoptr(GError) error = NULL;
+
+  g_autoptr(CockpitWebServer) web_server = cockpit_web_server_new (COCKPIT_WEB_SERVER_NONE);
+  cockpit_web_server_set_protocol_header (web_server, fix->protocol_header);
+
+  /* a plain socket, like the connection from a reverse proxy */
+  g_autoptr(GSocket) socket = g_socket_new (G_SOCKET_FAMILY_UNIX, G_SOCKET_TYPE_STREAM,
+                                            G_SOCKET_PROTOCOL_DEFAULT, &error);
+  g_assert_no_error (error);
+  g_autoptr(GSocketConnection) connection = g_socket_connection_factory_create_connection (socket);
+
+  g_autoptr(GHashTable) in_headers = mock_auth_basic_header ("me", "this is the password");
+  if (fix->forwarded_proto)
+    g_hash_table_insert (in_headers, g_strdup ("X-Forwarded-Proto"), g_strdup (fix->forwarded_proto));
+
+  g_autoptr(GAsyncResult) result = NULL;
+  cockpit_auth_login_async (test->auth,
+                            WebRequest(.path="/cockpit", .headers=in_headers, .web_server=web_server),
+                            on_ready_get_result, &result);
+
+  while (result == NULL)
+    g_main_context_iteration (NULL, TRUE);
+
+  g_autoptr(GHashTable) out_headers = web_socket_util_new_headers ();
+  g_autoptr(JsonObject) response = cockpit_auth_login_finish (test->auth, result, G_IO_STREAM (connection),
+                                                              out_headers, &error);
+  g_assert_no_error (error);
+  g_assert_nonnull (response);
+
+  const gchar *cookie = g_hash_table_lookup (out_headers, "Set-Cookie");
+  g_assert_nonnull (cookie);
+  if (fix->expect_secure)
+    cockpit_assert_strmatch (cookie, "cockpit=*; Secure;*");
+  else
+    g_assert_null (strstr (cookie, "Secure"));
+}
+
 static void
 test_userpass_bad (Test *test,
                    gconstpointer data)
@@ -1255,6 +1323,10 @@ main (int argc,
   g_test_add ("/auth/application", Test, NULL, NULL, test_application, NULL);
   g_test_add ("/auth/userpass-header-check", Test, NULL, setup, test_userpass_cookie_check, teardown);
   g_test_add ("/auth/userpass-store-check", Test, &fixture_superuser_any, setup, test_userpass_cookie_check, teardown);
+  g_test_add ("/auth/login-cookie-proxy-https", Test, &fixture_cookie_proxy_https, setup, test_login_cookie_secure, teardown);
+  g_test_add ("/auth/login-cookie-proxy-http", Test, &fixture_cookie_proxy_http, setup, test_login_cookie_secure, teardown);
+  g_test_add ("/auth/login-cookie-proxy-no-header", Test, &fixture_cookie_proxy_no_header, setup, test_login_cookie_secure, teardown);
+  g_test_add ("/auth/login-cookie-unconfigured", Test, &fixture_cookie_unconfigured, setup, test_login_cookie_secure, teardown);
   g_test_add ("/auth/userpass-bad", Test, NULL, setup, test_userpass_bad, teardown);
   g_test_add ("/auth/userpass-emptypass", Test, NULL, setup, test_userpass_emptypass, teardown);
   g_test_add ("/auth/headers-bad", Test, NULL, setup, test_headers_bad, teardown);

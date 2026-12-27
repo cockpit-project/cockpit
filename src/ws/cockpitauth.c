@@ -109,6 +109,9 @@ typedef struct {
   /* An open /login request from client */
   GTask *login_task;
 
+  /* Whether that request reached us (or our reverse proxy) through https */
+  gboolean login_https;
+
   /* An authorization header from client */
   gchar *authorization;
 
@@ -1504,6 +1507,7 @@ cockpit_auth_login_async (CockpitAuth *self,
 
   cockpit_session_reset (session);
   session->login_task = g_steal_pointer (&task);
+  session->login_https = g_strcmp0 (cockpit_web_request_get_protocol (request), "https") == 0;
 
   session->authorization = authorization;
   authorization = NULL;
@@ -1574,7 +1578,7 @@ cockpit_auth_login_finish (CockpitAuth *self,
         {
           gboolean force_secure;
 
-          if (self->flags & COCKPIT_AUTH_FOR_TLS_PROXY)
+          if ((self->flags & COCKPIT_AUTH_FOR_TLS_PROXY) || session->login_https)
             force_secure = TRUE;
           else
             force_secure = connection ? !G_IS_SOCKET_CONNECTION (connection) : TRUE;

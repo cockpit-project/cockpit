@@ -679,6 +679,97 @@ class TestStorageBtrfs(storagelib.StorageCase):
         b.click(self.card_button("btrfs subvolume", "subdir"))
         b.wait_text(self.card_desc("btrfs subvolume", "Name"), "subdir")
 
+        # Snapshots of the top-level subvolume work as well
+        b.click(self.card_parent_link())
+        b.wait_text(self.card_desc("btrfs subvolume", "Name"), "top-level")
+        b.wait_not_present(self.card_row("btrfs subvolume", table_index=2, name="snap-1"))
+        self.click_card_row("btrfs subvolume", table_index=2, name="snap-2")
+        b.wait_text(self.card_desc("btrfs subvolume", "Name"), "snapshots/snap-2")
+        b.wait_text(self.card_desc("btrfs subvolume", "Snapshot origin"), "top-level")
+        b.click(self.card_button("btrfs subvolume", "top-level"))
+        b.wait_text(self.card_desc("btrfs subvolume", "Name"), "top-level")
+
+    def testSnapshotOverview(self):
+        m = self.machine
+        b = self.browser
+
+        disk = self.add_ram_disk(size=140)
+        mount_point = "/run/butter"
+
+        # "snap-nested" contains a regular subvolume, "snap-mounted" is
+        # mounted without being in fstab, "snap-snap" is a snapshot of a snapshot
+        m.execute(f"""
+            mkfs.btrfs -L butter {disk}
+            mkdir -p {mount_point}
+            mount {disk} {mount_point}
+            echo '{disk} {mount_point} auto defaults 0 0' >> /etc/fstab
+            cd {mount_point}
+            btrfs subvolume create data other snapshots
+            btrfs subvolume snapshot -r data snapshots/snap-1
+            btrfs subvolume snapshot data snapshots/snap-2
+            btrfs subvolume snapshot snapshots/snap-1 snapshots/snap-snap
+            btrfs subvolume snapshot data snapshots/snap-nested
+            btrfs subvolume create snapshots/snap-nested/inner
+            btrfs subvolume snapshot data snapshots/snap-mounted
+            btrfs subvolume snapshot other snapshots/snap-other
+            mount -o subvol=snapshots/snap-mounted {disk} {self.mnt_dir}
+        """)
+        self.addCleanupMount(mount_point)
+        self.addCleanupMount(self.mnt_dir)
+
+        def row(name: str) -> str:
+            return self.card_row("Storage", name=name)
+
+        self.login_and_go("/storage")
+
+        # Regular subvolumes and snapshots that are in use are on the overview, other snapshots are not
+        for name in ["data", "other", "snapshots", "snap-mounted", "snap-nested", "inner"]:
+            b.wait_visible(row(name))
+        for name in ["snap-1", "snap-2", "snap-snap", "snap-other"]:
+            b.wait_not_present(row(name))
+
+        # The parent lists all of them
+        self.click_card_row("Storage", name="snapshots")
+        for name in ["snap-1", "snap-2", "snap-snap", "snap-other", "snap-mounted", "snap-nested", "inner"]:
+            b.wait_visible(self.card_row("btrfs subvolume", name=name))
+
+        # Mounting a snapshot makes it appear on the overview
+        self.click_dropdown(self.card_row("btrfs subvolume", name="snap-2"), "Mount")
+        self.dialog({"mount_point": "/run/snap-2"})
+        self.addCleanupMount("/run/snap-2")
+        b.wait_visible(self.card_row("btrfs subvolume", location="/run/snap-2"))
+        b.go("#/")
+        b.wait_visible(self.card_row("Storage", location="/run/snap-2"))
+        b.wait_not_present(row("snap-1"))
+
+        # The origin lists its own snapshots, and they link back to their parent
+        self.click_card_row("Storage", name="data")
+        for name in ["snap-1", "snap-2", "snap-mounted", "snap-nested"]:
+            b.wait_visible(self.card_row("btrfs subvolume", name=name))
+        b.wait_not_present(self.card_row("btrfs subvolume", name="snap-other"))
+        self.click_card_row("btrfs subvolume", name="snap-1")
+        b.wait_text(self.card_desc("btrfs subvolume", "Name"), "snapshots/snap-1")
+        b.wait_text(self.card_desc("btrfs subvolume", "Snapshot origin"), "data")
+        b.wait_visible(self.card_row("btrfs subvolume", name="snap-snap"))
+        b.click(self.card_parent_link())
+        b.wait_text(self.card_desc("btrfs subvolume", "Name"), "snapshots")
+
+        # Without its origin, a snapshot is treated like a regular subvolume
+        b.go("#/")
+        self.click_dropdown(row("other"), "Delete")
+        self.confirm()
+        b.wait_not_present(row("other"))
+        b.wait_visible(row("snap-other"))
+
+        # Deleting the parent also deletes the snapshots that are not on the overview
+        self.click_dropdown(row("snapshots"), "Delete")
+        b.wait_in_text(".modal-footer-teardown", "snapshots/snap-1")
+        b.wait_in_text(".modal-footer-teardown", "snapshots/snap-snap")
+        self.confirm()
+        b.wait_not_present(row("snapshots"))
+        b.wait_visible(row("data"))
+        self.assertNotIn("snapshots", m.execute(f"btrfs subvolume list {mount_point}"))
+
     def testOverMounting(self):
         # Add a disk and make a btrfs with two subvolumes on it and
         # then try to mount one in a way that would hide the other.

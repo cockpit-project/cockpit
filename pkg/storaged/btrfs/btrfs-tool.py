@@ -126,6 +126,14 @@ def get_subvolume_info(mp):
     return subvols
 
 
+def get_toplevel_uuid(mp):
+    # The top-level subvolume always has id 5, but "btrfs subvolume list" doesn't include it.
+    output = subprocess.check_output(["btrfs", "subvolume", "show", "--rootid", "5", mp])
+    match = re.search(rb"^\s*UUID:\s+([0-9a-f-]{36})$", output, re.MULTILINE)
+    # Filesystems created by very old versions of mkfs.btrfs don't have a UUID here
+    return match[1].decode() if match else None
+
+
 def get_default_subvolume(mp):
     output = subprocess.check_output(["btrfs", "subvolume", "get-default", mp])
     match = re.match(rb"ID (\d+).*", output)
@@ -156,6 +164,7 @@ def poll(opt_mount):
             data = {'usages': get_usages(fs['uuid'])}
             if mp:
                 data['subvolumes'] = get_subvolume_info(mp)
+                data['toplevel_uuid'] = get_toplevel_uuid(mp)
                 data['default_subvolume'] = get_default_subvolume(mp)
             elif fs['uuid'] in mount_errors:
                 data['error'] = {'error': mount_errors[fs['uuid']]}

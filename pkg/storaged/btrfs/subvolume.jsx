@@ -20,7 +20,7 @@ import { StorageUsageBar } from "../storage-controls.jsx";
 import {
     encode_filename, decode_filename,
     get_fstab_config_with_client, reload_systemd,
-    flatten, teardown_active_usage,
+    flatten, teardown_active_usage, get_mount_points,
 } from "../utils.js";
 import { btrfs_usage, validate_subvolume_name, parse_subvol_from_options } from "./utils.jsx";
 import { at_boot_input, update_at_boot_input, mounting_dialog, mount_options } from "../filesystem/mounting-dialog.jsx";
@@ -435,7 +435,13 @@ function make_btrfs_subvolume_page(parent, volume, subvol, path_prefix, subvols)
             size: mounted && <StorageUsageBar stats={use} short />,
         });
 
-    const page = new_page(parent, card);
+    // There can be a lot of snapshots, and they are listed on the page
+    // of their origin already. So we keep them out of the overview,
+    // unless they are in use like a regular subvolume. For example, the
+    // root filesystem is a snapshot after a rollback with snapper.
+    const in_use = mount_point || get_mount_points(client, block_fsys, subvol).length > 0;
+
+    const page = new_page(parent, card, { hide_when_nested: snapshot_origin && !in_use });
     for (const sv of subvols) {
         if (sv.parent && (sv.parent === subvol.id || sv.parent === subvol.fake_id)) {
             make_btrfs_subvolume_page(page, volume, sv, subvol.pathname + "/", subvols);
@@ -459,7 +465,7 @@ const BtrfsSubvolumeCard = ({ card, volume, subvol, snapshot_origin, mismount_wa
                     <StorageDescription title={_("Snapshot origin")}>
                         <Button variant="link" isInline role="link"
                                    onClick={() => cockpit.location.go(["btrfs", volume.data.uuid, snapshot_origin.pathname])}>
-                            {snapshot_origin.pathname}
+                            {snapshot_origin.id === 5 ? "top-level" : snapshot_origin.pathname}
                         </Button>
                     </StorageDescription>
                     }

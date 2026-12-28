@@ -94,6 +94,12 @@ const _ = cockpit.gettext;
    A call to "new_page" will implicitly build the tree by inserting
    the new_page into the children of "parent_page".
 
+   If the "hide_when_nested" option is true, the page is only listed in
+   the table of its direct parent, but not in the tables of pages
+   further up, such as the overview. It is still listed there when it
+   has children that need to be shown, so that those don't appear
+   without their parent.
+
    The main React component for this application is StoragePage. It
    will find the correct page for the browser URL and display it,
    together with all the trimmings like the breadcrumb trail.
@@ -648,12 +654,17 @@ export const PageTable = ({ emptyCaption, aria_label, pages, crossrefs, sorted, 
         return things.slice().sort((a, b) => page_compare(accessor(a), accessor(b)));
     }
 
+    function has_row(page, level) {
+        return level === 0 || !page.options.hide_when_nested || page.children.some(p => has_row(p, level + 1));
+    }
+
     function make_page_rows(pages, level, last_has_border, key, sorted) {
-        const sorted_pages = sort(pages, p => p, sorted);
+        const sorted_pages = sort(pages.filter(p => has_row(p, level)), p => p, sorted);
         for (const p of sorted_pages) {
-            const is_last = (level === 0 || p === sorted_pages[pages.length - 1]);
+            const is_last = (level === 0 || p === sorted_pages[sorted_pages.length - 1]);
+            const has_child_rows = p.children.some(c => has_row(c, level + 1));
             const p_key = key + ":" + (p.key || p.name);
-            make_row(p, null, level, is_last && p.children.length === 0 && last_has_border, p_key);
+            make_row(p, null, level, is_last && !has_child_rows && last_has_border, p_key);
             make_page_rows(p.children, level + 1, is_last && last_has_border, p_key, p.options.sorted);
         }
     }

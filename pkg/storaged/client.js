@@ -296,7 +296,8 @@ function btrfs_update(data) {
             console.warn("Error polling btrfs", uuid, data[uuid].error);
         } else {
             if (data[uuid].subvolumes) {
-                uuids_subvols[uuid] = [{ pathname: "/", id: 5, parent: null }].concat(data[uuid].subvolumes);
+                const toplevel = { pathname: "/", id: 5, parent: null, uuid: data[uuid].toplevel_uuid };
+                uuids_subvols[uuid] = [toplevel].concat(data[uuid].subvolumes);
             }
             if (data[uuid].usages) {
                 uuids_usage[uuid] = data[uuid].usages;

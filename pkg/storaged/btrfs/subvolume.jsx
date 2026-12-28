@@ -459,7 +459,7 @@ const BtrfsSubvolumeCard = ({ card, volume, subvol, snapshot_origin, mismount_wa
                     <StorageDescription title={_("Snapshot origin")}>
                         <Button variant="link" isInline role="link"
                                    onClick={() => cockpit.location.go(["btrfs", volume.data.uuid, snapshot_origin.pathname])}>
-                            {snapshot_origin.pathname}
+                            {snapshot_origin.id === 5 ? "top-level" : snapshot_origin.pathname}
                         </Button>
                     </StorageDescription>
                     }

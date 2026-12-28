@@ -679,6 +679,16 @@ class TestStorageBtrfs(storagelib.StorageCase):
         b.click(self.card_button("btrfs subvolume", "subdir"))
         b.wait_text(self.card_desc("btrfs subvolume", "Name"), "subdir")
 
+        # Snapshots of the top-level subvolume work as well
+        b.click(self.card_parent_link())
+        b.wait_text(self.card_desc("btrfs subvolume", "Name"), "top-level")
+        b.wait_not_present(self.card_row("btrfs subvolume", table_index=2, name="snap-1"))
+        self.click_card_row("btrfs subvolume", table_index=2, name="snap-2")
+        b.wait_text(self.card_desc("btrfs subvolume", "Name"), "snapshots/snap-2")
+        b.wait_text(self.card_desc("btrfs subvolume", "Snapshot origin"), "top-level")
+        b.click(self.card_button("btrfs subvolume", "top-level"))
+        b.wait_text(self.card_desc("btrfs subvolume", "Name"), "top-level")
+
     def testOverMounting(self):
         # Add a disk and make a btrfs with two subvolumes on it and
         # then try to mount one in a way that would hide the other.

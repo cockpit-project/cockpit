@@ -501,8 +501,9 @@ class DBusChannel(Channel):
             logger.debug('ignored dbus request %s', message)
             return
 
-    def do_close(self):
-        for slot in self.matches:
+    def close(self, close_args=None):
+        # A failed name lookup closes the channel without going through do_close().
+        for slot in self.matches or ():
             slot.cancel()
         self.matches = []
-        self.close()
+        super().close(close_args)

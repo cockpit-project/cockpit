@@ -146,6 +146,32 @@ async def test_dbus_call_internal(bridge: Bridge, transport: MockTransport) -> N
 
 
 @pytest.mark.asyncio
+@pytest.mark.parametrize('owner', [':1.42', None])
+async def test_dbus_name_owner_cleanup(transport: MockTransport, owner: 'str | None') -> None:
+    with unittest.mock.patch.object(bus.Bus, 'default_user') as default_user:
+        client = default_user.return_value
+        if owner:
+            client.call_method_async = unittest.mock.AsyncMock(return_value=(owner,))
+        else:
+            client.call_method_async = unittest.mock.AsyncMock(side_effect=[
+                bus.BusError('org.freedesktop.DBus.Error.NameHasNoOwner', 'No owner'),
+                bus.BusError('org.freedesktop.DBus.Error.ServiceUnknown', 'Cannot start service'),
+            ])
+
+        channel = transport.send_open('dbus-json3', bus='session', name='org.example.Test')
+        await transport.assert_msg(channel, owner=owner)
+        if owner:
+            await transport.assert_msg('', command='ready', channel=channel)
+            client.add_match.return_value.cancel.assert_not_called()
+            await transport.check_close(channel)
+        else:
+            await transport.assert_msg('', command='close', channel=channel, problem='not-found')
+
+        client.add_match.assert_called_once()
+        client.add_match.return_value.cancel.assert_called_once_with()
+
+
+@pytest.mark.asyncio
 async def test_dbus_watch(bridge: Bridge, transport: MockTransport) -> None:
     my_object = test_iface()
     bridge.internal_bus.export('/foo', my_object)
